@@ -1,0 +1,24 @@
+{
+  // Bold stacked hours over minutes, with a vertical seconds meter.
+  "title": "Clock",
+  "look": "Stacked", "order": 4,
+  "x": -324, "y": 24,
+  "width": 300, "height": 214,
+  "updateMs": 250,
+  "background": { "color": "$panel", "radius": 18, "border": "$border" },
+
+  "measures": { "time": { "type": "time" } },
+
+  "elements": [
+    { "type": "text", "x": 20, "y": -6, "text": "{time:hh}", "size": 104, "weight": "black", "color": "$accent" },
+    { "type": "text", "x": 20, "y": 90, "text": "{time:mm}", "size": 104, "weight": "black" },
+
+    { "type": "text", "x": 280, "y": 26, "align": "right", "text": "{time:dddd}", "transform": "upper", "size": 12, "weight": "bold", "color": "$dim" },
+    { "type": "text", "x": 280, "y": 44, "align": "right", "text": "{time:MMM d}", "size": 22, "weight": "semibold" },
+    { "type": "text", "x": 280, "y": 74, "align": "right", "text": "{time:tt}", "size": 14, "weight": "semibold", "color": "$accent2" },
+
+    { "type": "bar", "x": 266, "y": 110, "w": 14, "h": 84, "vertical": true, "measure": "time", "field": "secondf", "max": 60,
+      "segments": 12, "gap": 3, "radius": 2, "color": "$accent", "color2": "$accent2" },
+    { "type": "text", "x": 254, "y": 168, "align": "right", "text": "{time:ss}", "size": 20, "weight": "semibold", "color": "$dim" }
+  ]
+}

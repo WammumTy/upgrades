@@ -1,0 +1,39 @@
+{
+  // Liquid Glass, dark: real glass that refracts your wallpaper at its edges, dimmed so white text stays legible.
+  // Inspired by Apple's Liquid Glass (WWDC25): lensing at the rim, specular highlights, adaptive dimming,
+  // concentric corners, and no glass-on-glass (things on the glass use light fills instead).
+  "name": "Liquid Glass Dark",
+  "description": "Frosted glass that bends the wallpaper behind it. White text.",
+  "order": 1,
+  "looks": "LiquidGlass",
+  "variables": {
+    "glassMode": "dark",       // dark = dim behind white text; light = brighten behind dark text
+    "glassVariant": "regular", // regular (frosted) or clear (see-through, dimmed); tray > Theme > Clear glass
+    "glassBlur": "14",         // frost, in pixels
+    "glassRefraction": "16",   // how far the edge bends the wallpaper
+    "glassBezel": "22",        // width of the curved rim
+    "glassHighlight": "1",     // rim light strength (0 = off)
+    "glassLightAngle": "-125", // where the light comes from (-90 = above, -135 = top-left)
+    "glassDim": "0.12",        // base darkening (more is added over bright wallpapers)
+    "glassSaturation": "1.4",
+    "glassTint": "",           // e.g. "#4060A0FF" to color the glass
+    "glassTextTint": "",          // e.g. "#802A2A30" for smoked glass lettering
+    "glassTextLift": "0.30",
+
+    "text": "#FFFFFFFF",
+    "dim": "#B8FFFFFF",
+    "faint": "#2EFFFFFF",      // tracks, dividers
+    "fill": "#24FFFFFF",       // chips and buttons sitting on the glass
+    "hover": "#45FFFFFF",
+    "onAccent": "#FF0B0B0D",   // text/icons drawn on an accent-filled button
+    "onAccentText": "#FF111114", // icons drawn on a $text-colored button
+    "accent": "#64D2FF",
+    "accent2": "#BF8CFF",
+    "warn": "#FF6961",
+    "shadow": "#40000000",     // text shadow for lettering on the glass
+    "wallText": "#FFFFFFFF",   // lettering straight on the wallpaper (no glass behind it)
+    "wallShadow": "#80000000",
+    "radius": "28",            // outer corners; inner shapes use radius - padding (concentric)
+    "innerRadius": "16"
+  }
+}

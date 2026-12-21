@@ -1,0 +1,25 @@
+{
+  // Rings of dots that light up as usage rises.
+  "title": "System",
+  "look": "LED", "order": 4,
+  "x": -324, "y": 186,
+  "width": 300, "height": 180,
+  "background": { "color": "#E6080A0E", "radius": 18, "border": "$border" },
+
+  "measures": {
+    "cpu": { "type": "cpu" },
+    "mem": { "type": "memory" }
+  },
+
+  "elements": [
+    { "type": "ticks", "x": 80, "y": 90, "radius": 62, "count": 32, "dots": true, "length": 0, "thickness": 7,
+      "measure": "cpu", "color": "#22FFFFFF", "activeColor": "$accent" },
+    { "type": "text", "x": 80, "y": 68, "align": "center", "text": "{cpu:0}", "size": 34, "weight": "light", "color": "$accent" },
+    { "type": "text", "x": 80, "y": 110, "align": "center", "text": "CPU %", "size": 10.5, "weight": "bold", "color": "$dim" },
+
+    { "type": "ticks", "x": 220, "y": 90, "radius": 62, "count": 32, "dots": true, "length": 0, "thickness": 7,
+      "measure": "mem", "color": "#22FFFFFF", "activeColor": "$accent2" },
+    { "type": "text", "x": 220, "y": 68, "align": "center", "text": "{mem:0}", "size": 34, "weight": "light", "color": "$accent2" },
+    { "type": "text", "x": 220, "y": 110, "align": "center", "text": "RAM %", "size": 10.5, "weight": "bold", "color": "$dim" }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  // No panel: just big shadowed text floating on your wallpaper.
+  "title": "Clock",
+  "look": "Minimal", "order": 5,
+  "x": -324, "y": 24,
+  "width": 300, "height": 168,
+  "updateMs": 500,
+
+  "measures": { "time": { "type": "time" } },
+
+  "elements": [
+    { "type": "text", "x": 150, "y": 0, "align": "center", "text": "{time:h:mm}", "size": 104, "weight": "light", "shadow": "#99000000" },
+    { "type": "text", "x": 150, "y": 134, "align": "center", "text": "{time:dddd  \u00B7  MMMM d}", "transform": "upper",
+      "size": 14, "weight": "semibold", "shadow": "#99000000" }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  // Liquid Glass: time and date on a glass card.
+  "title": "Clock",
+  "look": "Digital", "order": 2,
+  "autoLoad": true,
+  "x": -324, "y": 24,
+  "width": 300, "height": 150,
+  "updateMs": 1000,
+  "background": { "material": "glass", "radius": "$radius" },
+
+  "measures": { "time": { "type": "time" } },
+
+  "elements": [
+    { "type": "text", "x": 24, "y": 14, "text": "{time:h:mm}", "size": 66, "weight": "semibold", "color": "$text", "shadow": "$shadow" },
+    { "type": "text", "x": 276, "y": 30, "align": "right", "text": "{time:tt}", "size": 16, "weight": "semibold", "color": "$dim" },
+    { "type": "text", "x": 276, "y": 52, "align": "right", "text": ":{time:ss}", "size": 16, "color": "$dim" },
+    { "type": "rect", "x": 16, "y": 104, "w": 268, "h": 30, "radius": 15, "color": "$fill" },
+    { "type": "text", "x": 30, "y": 109, "text": "\uE787", "font": "$icons", "size": 13, "color": "$accent" },
+    { "type": "text", "x": 52, "y": 108, "text": "{time:dddd, MMMM d}", "size": 13.5, "weight": "semibold", "color": "$text" }
+  ]
+}

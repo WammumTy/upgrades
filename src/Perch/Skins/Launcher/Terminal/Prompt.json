@@ -1,0 +1,21 @@
+{
+  // Terminal: a single prompt line.
+  "title": "Launcher",
+  "look": "Prompt",
+  "order": 2,
+  "x": 24,
+  "y": 24,
+  "width": 300,
+  "height": 44,
+  "background": {"color": "$term", "radius": 6, "border": "$termBorder"},
+  "measures": {},
+  "elements": [
+    {"type": "text", "x": 12, "y": 13, "text": "$", "font": "$mono", "size": 13, "color": "$termDim"},
+    {"type": "text", "x": 28, "y": 13, "text": "[doc]", "font": "$mono", "size": 13, "weight": "bold", "color": "$termText", "hoverColor": "#FFFFFFFF", "onClick": "shell:Personal", "tooltip": "shell:Personal"},
+    {"type": "text", "x": 74, "y": 13, "text": "[dl]", "font": "$mono", "size": 13, "weight": "bold", "color": "$termText", "hoverColor": "#FFFFFFFF", "onClick": "shell:Downloads", "tooltip": "shell:Downloads"},
+    {"type": "text", "x": 112, "y": 13, "text": "[pc]", "font": "$mono", "size": 13, "weight": "bold", "color": "$termText", "hoverColor": "#FFFFFFFF", "onClick": "shell:MyComputerFolder", "tooltip": "shell:MyComputerFolder"},
+    {"type": "text", "x": 150, "y": 13, "text": "[calc]", "font": "$mono", "size": 13, "weight": "bold", "color": "$termText", "hoverColor": "#FFFFFFFF", "onClick": "calc.exe", "tooltip": "calc.exe"},
+    {"type": "text", "x": 204, "y": 13, "text": "[wt]", "font": "$mono", "size": 13, "weight": "bold", "color": "$termText", "hoverColor": "#FFFFFFFF", "onClick": "wt.exe", "tooltip": "wt.exe"},
+    {"type": "text", "x": 242, "y": 13, "text": "[cfg]", "font": "$mono", "size": 13, "weight": "bold", "color": "$termText", "hoverColor": "#FFFFFFFF", "onClick": "ms-settings:", "tooltip": "ms-settings:"}
+  ]
+}

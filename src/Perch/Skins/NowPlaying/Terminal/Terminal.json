@@ -1,0 +1,27 @@
+{
+  // Green-on-black player with text buttons.
+  "title": "Now Playing",
+  "look": "Window", "order": 1,
+  "x": -648, "y": 212,
+  "width": 300, "height": 150,
+  "background": { "color": "$term", "radius": 6, "border": "$termBorder" },
+
+  "measures": { "media": { "type": "media" } },
+
+  "elements": [
+    { "type": "text", "x": 16, "y": 12, "text": "user@desktop:~$ playing", "font": "$mono", "size": 12, "color": "$termDim" },
+    { "type": "text", "x": 16, "y": 34, "w": 268, "text": "> {media.title}", "font": "$mono", "size": 14, "weight": "bold", "color": "$termText" },
+    { "type": "text", "x": 16, "y": 56, "w": 268, "text": "  {media.artist}", "font": "$mono", "size": 12, "color": "$termText" },
+
+    { "type": "bar", "x": 16, "y": 84, "w": 180, "h": 10, "measure": "media", "segments": 20, "gap": 2, "radius": 0,
+      "color": "$termText", "bg": "$termFaint" },
+    { "type": "text", "x": 284, "y": 80, "align": "right", "text": "{media.position}/{media.duration}", "font": "$mono", "size": 11, "color": "$termDim" },
+
+    { "type": "text", "x": 16, "y": 112, "text": "[<<]", "font": "$mono", "size": 14, "weight": "bold", "color": "$termText",
+      "hoverColor": "#FFFFFFFF", "onClick": "media:prev", "tooltip": "Previous" },
+    { "type": "text", "x": 66, "y": 112, "text": "[play/pause]", "font": "$mono", "size": 14, "weight": "bold", "color": "$termText",
+      "hoverColor": "#FFFFFFFF", "onClick": "media:playpause" },
+    { "type": "text", "x": 190, "y": 112, "text": "[>>]", "font": "$mono", "size": 14, "weight": "bold", "color": "$termText",
+      "hoverColor": "#FFFFFFFF", "onClick": "media:next", "tooltip": "Next" }
+  ]
+}

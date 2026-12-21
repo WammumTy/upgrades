@@ -1,0 +1,30 @@
+{
+  // Two auto-scaling segmented meters.
+  "title": "Network",
+  "look": "Meters", "order": 3,
+  "x": -648, "y": 24,
+  "width": 300, "height": 156,
+  "background": { "color": "$panel", "radius": 18, "border": "$border" },
+
+  "measures": {
+    "down": { "type": "network", "direction": "in" },
+    "up":   { "type": "network", "direction": "out" }
+  },
+
+  "elements": [
+    { "type": "text", "x": 20, "y": 14, "text": "NETWORK", "size": 11, "weight": "bold", "color": "$dim" },
+    { "type": "text", "x": 280, "y": 14, "align": "right", "text": "peak {down.max:rate}", "size": 11, "color": "$dim" },
+
+    { "type": "text", "x": 20, "y": 40, "text": "Download", "size": 13, "weight": "semibold" },
+    { "type": "text", "x": 280, "y": 40, "align": "right", "text": "{down}", "size": 13, "weight": "semibold", "color": "$accent" },
+    { "type": "bar", "x": 20, "y": 64, "w": 260, "h": 12, "measure": "down", "segments": 26, "gap": 2, "radius": 2,
+      "color": "$accent", "color2": "$accent2" },
+
+    { "type": "text", "x": 20, "y": 88, "text": "Upload", "size": 13, "weight": "semibold" },
+    { "type": "text", "x": 280, "y": 88, "align": "right", "text": "{up}", "size": 13, "weight": "semibold", "color": "$accent2" },
+    { "type": "bar", "x": 20, "y": 112, "w": 260, "h": 12, "measure": "up", "segments": 26, "gap": 2, "radius": 2,
+      "color": "$accent2", "color2": "$accent" },
+
+    { "type": "text", "x": 20, "y": 132, "text": "Since boot  \u2193 {down.receivedTotal:bytes}   \u2191 {up.sentTotal:bytes}", "size": 10.5, "color": "$dim" }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  // Green-on-black traffic monitor.
+  "title": "Network",
+  "look": "Window", "order": 1,
+  "x": -648, "y": 24,
+  "width": 300, "height": 160,
+  "background": { "color": "$term", "radius": 6, "border": "$termBorder" },
+
+  "measures": {
+    "down": { "type": "network", "direction": "in" },
+    "up":   { "type": "network", "direction": "out" }
+  },
+
+  "elements": [
+    { "type": "text", "x": 16, "y": 12, "text": "user@desktop:~$ nettop", "font": "$mono", "size": 12, "color": "$termDim" },
+    { "type": "text", "x": 16, "y": 36, "text": "rx {down}", "font": "$mono", "size": 15, "weight": "bold", "color": "$termText" },
+    { "type": "text", "x": 160, "y": 36, "text": "tx {up}", "font": "$mono", "size": 15, "weight": "bold", "color": "$termText" },
+    { "type": "graph", "x": 16, "y": 64, "w": 268, "h": 60, "measures": ["down", "up"], "colors": ["$termText", "#9900D7FF"],
+      "grid": 2, "gridColor": "$termFaint", "thickness": 1.2 },
+    { "type": "text", "x": 16, "y": 132, "text": "total rx {down.receivedTotal:bytes}  tx {up.sentTotal:bytes}", "font": "$mono", "size": 11, "color": "$termDim" }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  // Round analog clock with a sweeping second hand.
+  "title": "Clock",
+  "look": "Analog", "order": 2,
+  "x": -324, "y": 24,
+  "width": 300, "height": 300,
+  "updateMs": 100,
+  "background": { "color": "$panel", "radius": 150, "border": "$border" },
+  "variables": { "cx": "150", "cy": "150" },
+
+  "measures": { "time": { "type": "time" } },
+
+  "elements": [
+    { "type": "ticks", "x": "$cx", "y": "$cy", "radius": 132, "count": 60, "length": 5, "thickness": 1.2,
+      "majorEvery": 5, "majorLength": 13, "majorThickness": 3.5 },
+
+    { "type": "text", "x": "$cx", "y": 38,  "align": "center", "text": "12", "size": 20, "weight": "semibold" },
+    { "type": "text", "x": 250, "y": 136, "align": "center", "text": "3",  "size": 20, "weight": "semibold" },
+    { "type": "text", "x": "$cx", "y": 234, "align": "center", "text": "6",  "size": 20, "weight": "semibold" },
+    { "type": "text", "x": 50,  "y": 136, "align": "center", "text": "9",  "size": 20, "weight": "semibold" },
+
+    { "type": "rect", "x": 112, "y": 188, "w": 76, "h": 24, "radius": 12, "color": "$faint" },
+    { "type": "text", "x": "$cx", "y": 191, "align": "center", "text": "{time:ddd d}", "size": 12, "weight": "semibold", "transform": "upper", "color": "$accent" },
+
+    { "type": "hand", "x": "$cx", "y": "$cy", "measure": "time", "field": "hourf",   "max": 12, "length": 66,  "tail": 12, "thickness": 7, "shadow": true },
+    { "type": "hand", "x": "$cx", "y": "$cy", "measure": "time", "field": "minutef", "max": 60, "length": 104, "tail": 14, "thickness": 4.5, "shadow": true },
+    { "type": "hand", "x": "$cx", "y": "$cy", "measure": "time", "field": "secondf", "max": 60, "length": 116, "tail": 24, "thickness": 1.6,
+      "color": "$accent", "cap": 6, "shadow": true },
+    { "type": "circle", "x": "$cx", "y": "$cy", "radius": 2.2, "color": "$panel" }
+  ]
+}

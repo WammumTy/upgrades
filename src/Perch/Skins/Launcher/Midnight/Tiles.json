@@ -1,0 +1,37 @@
+{
+  // Colorful app tiles.
+  "title": "Launcher",
+  "x": 24,
+  "y": 24,
+  "width": 300,
+  "look": "Tiles", "order": 2,
+  "height": 186,
+  "background": {"color": "$panel", "radius": 18, "border": "$border"},
+  "elements": [
+    {"type": "text", "x": 18, "y": 14, "text": "LAUNCH", "size": 11, "weight": "bold", "color": "$dim"},
+    {"type": "rect", "x": 16, "y": 40, "w": 61, "h": 61, "radius": 14, "color": "#3B82F6", "color2": "#6CA1F8", "gradientAngle": 315, "hoverColor": "#7FADF9", "onClick": "shell:Personal", "tooltip": "Documents"},
+    {"type": "text", "x": 46.5, "y": 49, "align": "center", "text": "\ue8a5", "font": "$icons", "size": 20, "color": "#FFFFFFFF"},
+    {"type": "text", "x": 46.5, "y": 78, "align": "center", "text": "Documents", "size": 10, "weight": "semibold", "color": "#F2FFFFFF"},
+    {"type": "rect", "x": 85, "y": 40, "w": 61, "h": 61, "radius": 14, "color": "#10B981", "color2": "#4BCAA0", "gradientAngle": 315, "hoverColor": "#63D1AD", "onClick": "shell:Downloads", "tooltip": "Downloads"},
+    {"type": "text", "x": 115.5, "y": 49, "align": "center", "text": "\ue896", "font": "$icons", "size": 20, "color": "#FFFFFFFF"},
+    {"type": "text", "x": 115.5, "y": 78, "align": "center", "text": "Downloads", "size": 10, "weight": "semibold", "color": "#F2FFFFFF"},
+    {"type": "rect", "x": 154, "y": 40, "w": 61, "h": 61, "radius": 14, "color": "#F59E0B", "color2": "#F7B648", "gradientAngle": 315, "hoverColor": "#F8BF60", "onClick": "shell:My Pictures", "tooltip": "Pictures"},
+    {"type": "text", "x": 184.5, "y": 49, "align": "center", "text": "\ue91b", "font": "$icons", "size": 20, "color": "#FFFFFFFF"},
+    {"type": "text", "x": 184.5, "y": 78, "align": "center", "text": "Pictures", "size": 10, "weight": "semibold", "color": "#F2FFFFFF"},
+    {"type": "rect", "x": 223, "y": 40, "w": 61, "h": 61, "radius": 14, "color": "#6366F1", "color2": "#8A8CF4", "gradientAngle": 315, "hoverColor": "#999BF5", "onClick": "shell:MyComputerFolder", "tooltip": "This PC"},
+    {"type": "text", "x": 253.5, "y": 49, "align": "center", "text": "\ue7f8", "font": "$icons", "size": 20, "color": "#FFFFFFFF"},
+    {"type": "text", "x": 253.5, "y": 78, "align": "center", "text": "This PC", "size": 10, "weight": "semibold", "color": "#F2FFFFFF"},
+    {"type": "rect", "x": 16, "y": 109, "w": 61, "h": 61, "radius": 14, "color": "#EC4899", "color2": "#F075B2", "gradientAngle": 315, "hoverColor": "#F288BC", "onClick": "calc.exe", "tooltip": "Calculator"},
+    {"type": "text", "x": 46.5, "y": 118, "align": "center", "text": "\ue8ef", "font": "$icons", "size": 20, "color": "#FFFFFFFF"},
+    {"type": "text", "x": 46.5, "y": 147, "align": "center", "text": "Calculator", "size": 10, "weight": "semibold", "color": "#F2FFFFFF"},
+    {"type": "rect", "x": 85, "y": 109, "w": 61, "h": 61, "radius": 14, "color": "#475569", "color2": "#757F8E", "gradientAngle": 315, "hoverColor": "#87909D", "onClick": "wt.exe", "tooltip": "Terminal"},
+    {"type": "text", "x": 115.5, "y": 118, "align": "center", "text": "\ue756", "font": "$icons", "size": 20, "color": "#FFFFFFFF"},
+    {"type": "text", "x": 115.5, "y": 147, "align": "center", "text": "Terminal", "size": 10, "weight": "semibold", "color": "#F2FFFFFF"},
+    {"type": "rect", "x": 154, "y": 109, "w": 61, "h": 61, "radius": 14, "color": "#8B5CF6", "color2": "#A884F8", "gradientAngle": 315, "hoverColor": "#B395F9", "onClick": "ms-settings:", "tooltip": "Settings"},
+    {"type": "text", "x": 184.5, "y": 118, "align": "center", "text": "\ue713", "font": "$icons", "size": 20, "color": "#FFFFFFFF"},
+    {"type": "text", "x": 184.5, "y": 147, "align": "center", "text": "Settings", "size": 10, "weight": "semibold", "color": "#F2FFFFFF"},
+    {"type": "rect", "x": 223, "y": 109, "w": 61, "h": 61, "radius": 14, "color": "#EF4444", "color2": "#F37272", "gradientAngle": 315, "hoverColor": "#F48585", "onClick": "shell:RecycleBinFolder", "tooltip": "Recycle Bin"},
+    {"type": "text", "x": 253.5, "y": 118, "align": "center", "text": "\ue74d", "font": "$icons", "size": 20, "color": "#FFFFFFFF"},
+    {"type": "text", "x": 253.5, "y": 147, "align": "center", "text": "Recycle Bin", "size": 10, "weight": "semibold", "color": "#F2FFFFFF"}
+  ]
+}

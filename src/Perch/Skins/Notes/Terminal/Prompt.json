@@ -1,0 +1,16 @@
+{
+  // Terminal: a single prompt line.
+  "title": "Notes",
+  "look": "Prompt",
+  "order": 2,
+  "x": 24,
+  "y": 24,
+  "width": 300,
+  "height": 44,
+  "updateMs": 2000,
+  "background": {"color": "$term", "radius": 6, "border": "$termBorder"},
+  "measures": {"notes": {"type": "file", "path": "notes.txt", "emptyText": "(empty)"}},
+  "elements": [
+    {"type": "text", "x": 12, "y": 13, "w": 276, "text": "$ head -1 notes.txt  {notes}", "font": "$mono", "size": 13, "color": "$termText", "onClick": "notes.txt", "hoverColor": "#FFFFFFFF"}
+  ]
+}

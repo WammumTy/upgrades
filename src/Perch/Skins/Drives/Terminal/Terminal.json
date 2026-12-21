@@ -1,0 +1,30 @@
+{
+  // df-style disk report.
+  "title": "Drives",
+  "look": "Window", "order": 1,
+  "x": -648, "y": 362,
+  "width": 300, "height": 132,
+  "background": { "color": "$term", "radius": 6, "border": "$termBorder" },
+
+  "measures": {
+    "c": { "type": "disk", "drive": "C:" },
+    "d": { "type": "disk", "drive": "D:" }
+  },
+
+  "elements": [
+    { "type": "text", "x": 16, "y": 12, "text": "user@desktop:~$ df -h", "font": "$mono", "size": 12, "color": "$termDim" },
+
+    { "type": "text", "x": 16, "y": 38, "text": "c: {c.label}", "font": "$mono", "size": 13, "weight": "bold", "color": "$termText",
+      "onClick": "C:\\", "hoverColor": "#FFFFFFFF" },
+    { "type": "text", "x": 284, "y": 38, "align": "right", "text": "{c.free:bytes} free", "font": "$mono", "size": 12, "color": "$termDim" },
+    { "type": "bar", "x": 16, "y": 60, "w": 220, "h": 9, "measure": "c", "segments": 25, "gap": 2, "radius": 0, "color": "$termText", "bg": "$termFaint", "warnAt": 90 },
+    { "type": "text", "x": 284, "y": 56, "align": "right", "text": "{c:0}%", "font": "$mono", "size": 12, "color": "$termText" },
+
+    { "type": "text", "x": 16, "y": 80, "text": "d: {d.label}", "font": "$mono", "size": 13, "weight": "bold", "color": "$termText",
+      "onClick": "D:\\", "hoverColor": "#FFFFFFFF", "showIf": "{d.present}" },
+    { "type": "text", "x": 284, "y": 80, "align": "right", "text": "{d.free:bytes} free", "font": "$mono", "size": 12, "color": "$termDim", "showIf": "{d.present}" },
+    { "type": "bar", "x": 16, "y": 102, "w": 220, "h": 9, "measure": "d", "segments": 25, "gap": 2, "radius": 0, "color": "$termText", "bg": "$termFaint",
+      "warnAt": 90, "showIf": "{d.present}" },
+    { "type": "text", "x": 284, "y": 98, "align": "right", "text": "{d:0}%", "font": "$mono", "size": 12, "color": "$termText", "showIf": "{d.present}" }
+  ]
+}

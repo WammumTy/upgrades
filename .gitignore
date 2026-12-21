@@ -1,0 +1,17 @@
+# Built app folder (source lives in src/)
+/Perch/
+*.exe
+*.dll
+*.pdb
+bin/
+obj/
+*.log
+
+# Secrets
+*.env
+.env*
+
+# IDE
+.vs/
+.vscode/
+*.user

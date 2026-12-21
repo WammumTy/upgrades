@@ -1,0 +1,35 @@
+{
+  // Shows whatever Windows media controls know about (Spotify, browsers, Media Player…) with playback buttons.
+  "title": "Now Playing",
+  "look": "Card", "order": 1,
+  "autoLoad": true,
+  "x": -648,
+  "y": 212,
+  "width": 300,
+  "height": 138,
+  "background": { "color": "$panel", "radius": 18, "border": "$border" },
+
+  "measures": {
+    "media": { "type": "media" }
+  },
+
+  "elements": [
+    { "type": "text", "x": 20, "y": 14, "text": "NOW PLAYING", "size": 11, "weight": "bold", "color": "$dim" },
+    { "type": "text", "x": "$width - 20", "y": 14, "align": "right", "text": "{media.app}", "size": 11, "color": "$dim" },
+
+    { "type": "text", "x": 20, "y": 34, "w": "$width - 40", "text": "{media.title}", "size": 17, "weight": "semibold" },
+    { "type": "text", "x": 20, "y": 58, "w": "$width - 40", "text": "{media.artist}", "size": 13, "color": "$dim" },
+
+    { "type": "rect", "x": 14, "y": 84, "w": 32, "h": 32, "radius": 16, "hoverColor": "$hover", "onClick": "media:prev", "tooltip": "Previous" },
+    { "type": "text", "x": 30, "y": 91, "align": "center", "text": "\uE892", "font": "$icons", "size": 14 },
+    { "type": "rect", "x": 50, "y": 84, "w": 32, "h": 32, "radius": 16, "hoverColor": "$hover", "onClick": "media:playpause", "tooltip": "Play / pause" },
+    { "type": "text", "x": 66, "y": 91, "align": "center", "text": "{media.playIcon}", "font": "$icons", "size": 14, "color": "$accent" },
+    { "type": "rect", "x": 86, "y": 84, "w": 32, "h": 32, "radius": 16, "hoverColor": "$hover", "onClick": "media:next", "tooltip": "Next" },
+    { "type": "text", "x": 102, "y": 91, "align": "center", "text": "\uE893", "font": "$icons", "size": 14 },
+
+    { "type": "text", "x": "$width - 20", "y": 93, "align": "right", "text": "{media.position} / {media.duration}", "size": 11, "color": "$dim",
+      "showIf": "{media.duration}" },
+    { "type": "bar", "x": 20, "y": 122, "w": "$width - 40", "h": 3, "measure": "media", "showIf": "{media.duration}",
+      "color": "$accent", "color2": "$accent2" }
+  ]
+}

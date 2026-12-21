@@ -1,0 +1,21 @@
+{
+  // Midnight: solid dark panels with bright accent colors.
+  "name": "Midnight",
+  "description": "Solid dark panels, cyan and violet accents.",
+  "order": 3,
+  "variables": {
+    "text": "#F4F6FA",
+    "dim": "#A6D5DCE6",
+    "faint": "#22FFFFFF",
+    "fill": "#22FFFFFF",
+    "hover": "#3DFFFFFF",
+    "onAccent": "#FF101216",
+    "accent": "#5BC0F8",
+    "accent2": "#A78BFA",
+    "warn": "#FF6B6B",
+    "panel": "#C8121418",
+    "border": "#1FFFFFFF",
+    "shadow": "#99000000",
+    "radius": "18"
+  }
+}

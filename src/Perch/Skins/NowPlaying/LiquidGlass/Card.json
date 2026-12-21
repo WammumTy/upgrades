@@ -1,0 +1,29 @@
+{
+  // Liquid Glass: track, artist, timeline and controls.
+  "title": "Now Playing",
+  "look": "Card", "order": 1,
+  "autoLoad": true,
+  "x": -648, "y": 212,
+  "width": 300, "height": 168,
+  "background": { "material": "glass", "radius": "$radius" },
+
+  "measures": { "media": { "type": "media" } },
+
+  "elements": [
+    { "type": "rect", "x": 14, "y": 14, "w": 52, "h": 52, "radius": 14, "color": "$accent", "color2": "$accent2", "gradientAngle": 315 },
+    { "type": "text", "x": 40, "y": 28, "align": "center", "text": "\uE8D6", "font": "$icons", "size": 20, "color": "$onAccent" },
+    { "type": "text", "x": 78, "y": 18, "w": 204, "text": "{media.title}", "size": 15.5, "weight": "semibold", "color": "$text" },
+    { "type": "text", "x": 78, "y": 41, "w": 204, "text": "{media.artist}", "size": 12.5, "color": "$dim" },
+
+    { "type": "bar", "x": 18, "y": 84, "w": 264, "h": 5, "measure": "media", "color": "$text", "bg": "$faint" },
+    { "type": "text", "x": 18, "y": 94, "text": "{media.position}", "size": 11, "color": "$dim" },
+    { "type": "text", "x": 282, "y": 94, "align": "right", "text": "{media.duration}", "size": 11, "color": "$dim" },
+
+    { "type": "circle", "x": 94, "y": 134, "radius": 18, "hoverColor": "$hover", "onClick": "media:prev", "tooltip": "Previous" },
+    { "type": "text", "x": 94, "y": 125, "align": "center", "text": "\uE892", "font": "$icons", "size": 16, "color": "$text" },
+    { "type": "circle", "x": 150, "y": 134, "radius": 22, "color": "$fill", "hoverColor": "$hover", "onClick": "media:playpause", "tooltip": "Play / pause" },
+    { "type": "text", "x": 151, "y": 124, "align": "center", "text": "{media.playIcon}", "font": "$icons", "size": 18, "color": "$text" },
+    { "type": "circle", "x": 206, "y": 134, "radius": 18, "hoverColor": "$hover", "onClick": "media:next", "tooltip": "Next" },
+    { "type": "text", "x": 206, "y": 125, "align": "center", "text": "\uE893", "font": "$icons", "size": 16, "color": "$text" }
+  ]
+}

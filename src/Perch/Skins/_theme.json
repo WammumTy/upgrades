@@ -1,0 +1,7 @@
+{
+  // Shared by every theme (a theme's own file in _themes\ wins where both set something).
+  // Fonts: "font" for text, "icons" for glyphs like "\uE713", "mono" for monospaced text.
+  "font": "Segoe UI Variable Display, Segoe UI",
+  "icons": "Segoe Fluent Icons, Segoe MDL2 Assets",
+  "mono": "Cascadia Mono, Consolas"
+}

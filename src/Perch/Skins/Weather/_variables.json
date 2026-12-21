@@ -1,0 +1,8 @@
+{
+  // Shared by every Weather look. Coordinates can be decimal (40.7128) or
+  // copied straight from Google Maps (40°42'46.0"N / 74°00'22.0"W).
+  "place": "Home",
+  "latitude": "",
+  "longitude": "",
+  "units": "fahrenheit"
+}

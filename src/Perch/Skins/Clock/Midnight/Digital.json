@@ -1,0 +1,25 @@
+{
+  // Big clock with a seconds sweep. For 24-hour time change "h:mm" to "HH:mm" and remove the AM/PM element.
+  "title": "Clock",
+  "look": "Digital", "order": 1,
+  "autoLoad": true,
+  "x": -324,
+  "y": 24,
+  "width": 300,
+  "height": 150,
+  "updateMs": 250,
+  "background": { "color": "$panel", "radius": 18, "border": "$border" },
+
+  "measures": {
+    "time": { "type": "time" }
+  },
+
+  "elements": [
+    { "type": "text", "x": 22, "y": 4, "text": "{time:h:mm}", "size": 68, "weight": "light" },
+    { "type": "text", "x": "$width - 22", "y": 26, "align": "right", "text": "{time:ss}", "size": 24, "weight": "semibold", "color": "$accent" },
+    { "type": "text", "x": "$width - 22", "y": 58, "align": "right", "text": "{time:tt}", "size": 14, "weight": "semibold", "color": "$dim" },
+    { "type": "text", "x": 24, "y": 96, "text": "{time:dddd, MMMM d}", "size": 15, "weight": "semibold" },
+    { "type": "bar", "x": 24, "y": 128, "w": "$width - 48", "h": 3, "measure": "time", "field": "secondf", "max": 60,
+      "color": "$accent", "color2": "$accent2" }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  // Terminal: green phosphor on black, monospaced.
+  "name": "Terminal",
+  "description": "Green-on-black command line.",
+  "order": 4,
+  "variables": {
+    "text": "#39FF14",
+    "dim": "#9939FF14",
+    "faint": "#2639FF14",
+    "fill": "#1A39FF14",
+    "hover": "#FFFFFFFF",
+    "accent": "#39FF14",
+    "accent2": "#39FF14",
+    "warn": "#FF5555",
+    "term": "#F20A0F0B",
+    "termBorder": "#4439FF14",
+    "termText": "#39FF14",
+    "termDim": "#9939FF14",
+    "termFaint": "#2639FF14",
+    "panel": "#F20A0F0B",
+    "border": "#4439FF14",
+    "radius": "6"
+  }
+}

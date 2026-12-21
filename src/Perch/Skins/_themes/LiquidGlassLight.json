@@ -1,0 +1,36 @@
+{
+  // Liquid Glass, light: the same glass looks, brightened like frosted white glass, with dark text.
+  "name": "Liquid Glass Light",
+  "description": "Bright frosted glass that bends the wallpaper behind it. Dark text.",
+  "order": 2,
+  "looks": "LiquidGlass",
+  "variables": {
+    "glassMode": "light",
+    "glassVariant": "regular",
+    "glassBlur": "14",
+    "glassRefraction": "16",
+    "glassBezel": "22",
+    "glassHighlight": "1",
+    "glassLightAngle": "-125",
+    "glassTint": "",
+    "glassSaturation": "1.4",
+    "glassTextTint": "",
+    "glassTextLift": "0.55",   // glass lettering is bright frosted glass in light mode
+
+    "text": "#F0111114",
+    "dim": "#9E1C1C22",
+    "faint": "#1F000000",
+    "fill": "#59FFFFFF",
+    "hover": "#8CFFFFFF",
+    "onAccent": "#FFFFFFFF",
+    "onAccentText": "#FFFFFFFF", // icons drawn on a $text-colored button
+    "accent": "#0A84FF",
+    "accent2": "#A855F7",
+    "warn": "#FF3B30",
+    "shadow": "#00000000",
+    "wallText": "#FFFFFFFF",
+    "wallShadow": "#80000000",
+    "radius": "28",
+    "innerRadius": "16"
+  }
+}

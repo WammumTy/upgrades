@@ -1,0 +1,16 @@
+{
+  // Terminal: a single prompt line.
+  "title": "Network",
+  "look": "Prompt",
+  "order": 2,
+  "x": 24,
+  "y": 24,
+  "width": 300,
+  "height": 44,
+  "updateMs": 1000,
+  "background": {"color": "$term", "radius": 6, "border": "$termBorder"},
+  "measures": {"down": {"type": "network", "direction": "in"}, "up": {"type": "network", "direction": "out"}},
+  "elements": [
+    {"type": "text", "x": 12, "y": 13, "w": 276, "text": "$ net  rx {down:rate}  tx {up:rate}", "font": "$mono", "size": 13, "color": "$termText"}
+  ]
+}

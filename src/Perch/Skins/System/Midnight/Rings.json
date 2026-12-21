@@ -1,0 +1,39 @@
+{
+  // CPU + memory rings with a CPU history graph.
+  "title": "System",
+  "look": "Rings", "order": 1,
+  "autoLoad": true,
+  "x": -324,
+  "y": 186,
+  "width": 300,
+  "height": 252,
+  "background": { "color": "$panel", "radius": 18, "border": "$border" },
+
+  "measures": {
+    "cpu":    { "type": "cpu" },
+    "mem":    { "type": "memory" },
+    "uptime": { "type": "uptime" }
+  },
+
+  "elements": [
+    { "type": "text", "x": 20, "y": 14, "text": "SYSTEM", "size": 11, "weight": "bold", "color": "$dim" },
+    { "type": "text", "x": "$width - 20", "y": 14, "align": "right", "text": "up {uptime}", "size": 11, "color": "$dim",
+      "tooltip": "Time since Windows started" },
+
+    { "type": "ring", "x": 80, "y": 100, "radius": 44, "thickness": 9, "measure": "cpu",
+      "color": "$accent", "color2": "$accent2", "warnAt": 90, "tooltip": "Processor usage" },
+    { "type": "text", "x": 80, "y": 80, "align": "center", "text": "{cpu:0}%", "size": 22, "weight": "semibold" },
+    { "type": "text", "x": 80, "y": 108, "align": "center", "text": "CPU", "size": 11, "weight": "semibold", "color": "$dim" },
+
+    { "type": "ring", "x": 220, "y": 100, "radius": 44, "thickness": 9, "measure": "mem",
+      "color": "$accent2", "color2": "$accent", "warnAt": 90, "tooltip": "{mem.free:bytes} free" },
+    { "type": "text", "x": 220, "y": 80, "align": "center", "text": "{mem:0}%", "size": 22, "weight": "semibold" },
+    { "type": "text", "x": 220, "y": 108, "align": "center", "text": "RAM", "size": 11, "weight": "semibold", "color": "$dim" },
+
+    { "type": "text", "x": 80, "y": 156, "align": "center", "text": "{cpu.cores:0} threads", "size": 11, "color": "$dim" },
+    { "type": "text", "x": 220, "y": 156, "align": "center", "text": "{mem.used:bytes} / {mem.total:bytes}", "size": 11, "color": "$dim" },
+
+    { "type": "graph", "x": 20, "y": 184, "w": "$width - 40", "h": 48, "measure": "cpu", "max": 100,
+      "grid": 1, "bg": "$faint", "radius": 6, "tooltip": "CPU over the last minute and a half" }
+  ]
+}

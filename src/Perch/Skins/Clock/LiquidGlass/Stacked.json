@@ -1,0 +1,20 @@
+{
+  // Liquid Glass: hours over minutes, big and bold, on a glass slab.
+  "title": "Clock",
+  "look": "Stacked", "order": 4,
+  "autoLoad": true,
+  "x": -324, "y": 24,
+  "width": 300, "height": 236,
+  "updateMs": 1000,
+  "background": { "material": "glass", "radius": "$radius" },
+
+  "measures": { "time": { "type": "time" } },
+
+  "elements": [
+    { "type": "text", "x": 24, "y": 20, "text": "{time:dddd}", "transform": "upper", "size": 12, "weight": "bold", "color": "$dim" },
+    { "type": "text", "x": 24, "y": 38, "text": "{time:MMMM d}", "size": 20, "weight": "semibold", "color": "$text" },
+    { "type": "text", "x": 24, "y": 196, "text": "{time:tt}", "size": 15, "weight": "bold", "color": "$accent" },
+    { "type": "text", "x": 282, "y": 0, "align": "right", "text": "{time:hh}", "size": 112, "weight": "black", "color": "$text", "shadow": "$shadow", "lineHeight": 112 },
+    { "type": "text", "x": 282, "y": 102, "align": "right", "text": "{time:mm}", "size": 112, "weight": "black", "color": "$accent", "lineHeight": 112 }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  // htop-style text meters.
+  "title": "System",
+  "look": "Window", "order": 1,
+  "x": -324, "y": 186,
+  "width": 300, "height": 182,
+  "background": { "color": "$term", "radius": 6, "border": "$termBorder" },
+
+  "measures": {
+    "cpu":    { "type": "cpu" },
+    "mem":    { "type": "memory" },
+    "uptime": { "type": "uptime" }
+  },
+
+  "elements": [
+    { "type": "text", "x": 16, "y": 12, "text": "user@desktop:~$ top", "font": "$mono", "size": 12, "color": "$termDim" },
+
+    { "type": "text", "x": 16, "y": 38, "text": "cpu", "font": "$mono", "size": 13, "color": "$termText" },
+    { "type": "bar", "x": 54, "y": 42, "w": 180, "h": 11, "measure": "cpu", "segments": 24, "gap": 2, "radius": 0,
+      "color": "$termText", "bg": "$termFaint", "warnAt": 90 },
+    { "type": "text", "x": 284, "y": 38, "align": "right", "text": "{cpu:0}%", "font": "$mono", "size": 13, "color": "$termText" },
+
+    { "type": "text", "x": 16, "y": 62, "text": "mem", "font": "$mono", "size": 13, "color": "$termText" },
+    { "type": "bar", "x": 54, "y": 66, "w": 180, "h": 11, "measure": "mem", "segments": 24, "gap": 2, "radius": 0,
+      "color": "$termText", "bg": "$termFaint", "warnAt": 90 },
+    { "type": "text", "x": 284, "y": 62, "align": "right", "text": "{mem:0}%", "font": "$mono", "size": 13, "color": "$termText" },
+
+    { "type": "text", "x": 16, "y": 86, "text": "up  {uptime}   {mem.used:bytes}/{mem.total:bytes}", "font": "$mono", "size": 12, "color": "$termDim" },
+
+    { "type": "graph", "x": 16, "y": 112, "w": 268, "h": 54, "measure": "cpu", "max": 100, "color": "$termText",
+      "grid": 2, "gridColor": "$termFaint", "thickness": 1.2 }
+  ]
+}

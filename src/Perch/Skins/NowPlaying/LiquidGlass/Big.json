@@ -1,0 +1,29 @@
+{
+  // Liquid Glass: large title and big round controls.
+  "title": "Now Playing",
+  "look": "Big", "order": 3,
+  "autoLoad": true,
+  "x": -648, "y": 212,
+  "width": 300, "height": 236,
+  "background": { "material": "glass", "radius": "$radius" },
+
+  "measures": { "media": { "type": "media" } },
+
+  "elements": [
+    { "type": "text", "x": 22, "y": 20, "text": "\uE8D6", "font": "$icons", "size": 13, "color": "$accent" },
+    { "type": "text", "x": 42, "y": 18, "text": "{media.app}", "transform": "upper", "size": 11, "weight": "bold", "color": "$dim" },
+    { "type": "text", "x": 22, "y": 40, "w": 256, "h": 60, "wrap": true, "text": "{media.title}", "size": 22, "weight": "bold", "lineHeight": 28, "color": "$text" },
+    { "type": "text", "x": 22, "y": 100, "w": 256, "text": "{media.artist}", "size": 14, "color": "$dim" },
+
+    { "type": "bar", "x": 22, "y": 136, "w": 256, "h": 5, "measure": "media", "color": "$text", "bg": "$faint" },
+    { "type": "text", "x": 22, "y": 146, "text": "{media.position}", "size": 11, "color": "$dim" },
+    { "type": "text", "x": 278, "y": 146, "align": "right", "text": "{media.duration}", "size": 11, "color": "$dim" },
+
+    { "type": "circle", "x": 86, "y": 194, "radius": 22, "color": "$fill", "hoverColor": "$hover", "onClick": "media:prev", "tooltip": "Previous" },
+    { "type": "text", "x": 86, "y": 185, "align": "center", "text": "\uE892", "font": "$icons", "size": 16, "color": "$text" },
+    { "type": "circle", "x": 150, "y": 194, "radius": 28, "color": "$text", "hoverColor": "$accent", "onClick": "media:playpause", "tooltip": "Play / pause" },
+    { "type": "text", "x": 151, "y": 183, "align": "center", "text": "{media.playIcon}", "font": "$icons", "size": 19, "color": "$onAccentText" },
+    { "type": "circle", "x": 214, "y": 194, "radius": 22, "color": "$fill", "hoverColor": "$hover", "onClick": "media:next", "tooltip": "Next" },
+    { "type": "text", "x": 214, "y": 185, "align": "center", "text": "\uE893", "font": "$icons", "size": 16, "color": "$text" }
+  ]
+}

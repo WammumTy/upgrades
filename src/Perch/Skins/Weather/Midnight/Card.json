@@ -1,0 +1,41 @@
+{
+  // Weather from Open-Meteo (free, no account or API key). Refreshes every 15 minutes.
+  // Your location is in _variables.json in this folder (shared by every Weather look).
+  "title": "Weather",
+  "look": "Card", "order": 1,
+  "autoLoad": true,
+  "x": 24,
+  "y": 232,
+  "width": 300,
+  "height": 204,
+  "background": { "color": "$panel", "radius": 18, "border": "$border" },
+
+  "measures": {
+    "weather": { "type": "weather", "latitude": "$latitude", "longitude": "$longitude", "units": "$units" }
+  },
+
+  "elements": [
+    { "type": "text", "x": 20, "y": 14, "text": "$place", "transform": "upper", "size": 11, "weight": "bold", "color": "$dim" },
+    { "type": "text", "x": "$width - 20", "y": 14, "align": "right", "text": "{weather.updated:h:mm tt}", "size": 11, "color": "$dim",
+      "tooltip": "Last updated" },
+
+    { "type": "text", "x": 18, "y": 28, "text": "{weather:0}\u00B0", "size": 54, "weight": "light" },
+    { "type": "text", "x": "$width - 24", "y": 36, "align": "right", "text": "{weather.icon}", "font": "Segoe UI Symbol", "size": 44, "color": "$accent" },
+
+    { "type": "text", "x": 20, "y": 100, "w": "$width - 40", "text": "{weather.desc}", "size": 14, "weight": "semibold", "wrap": true, "h": 40 },
+    { "type": "text", "x": 20, "y": 122, "w": "$width - 40", "size": 11, "color": "$dim", "showIf": "{weather.loaded}",
+      "text": "H {weather.high:0}\u00B0  L {weather.low:0}\u00B0   \u00B7   Feels {weather.feels:0}\u00B0   \u00B7   {weather.humidity:0}%   \u00B7   {weather.wind:0} {weather.windUnit}" },
+
+    { "type": "line", "x1": 20, "y1": 148, "x2": "$width - 20", "y2": 148, "showIf": "{weather.loaded}" },
+
+    { "type": "text", "x": 60,  "y": 156, "align": "center", "text": "{weather.day1Name}", "size": 11, "weight": "semibold", "color": "$dim" },
+    { "type": "text", "x": 60,  "y": 174, "align": "center", "text": "{weather.day1Icon} {weather.day1High:0}\u00B0 / {weather.day1Low:0}\u00B0", "size": 12,
+      "showIf": "{weather.loaded}", "tooltip": "{weather.day1Desc}" },
+    { "type": "text", "x": 150, "y": 156, "align": "center", "text": "{weather.day2Name}", "size": 11, "weight": "semibold", "color": "$dim" },
+    { "type": "text", "x": 150, "y": 174, "align": "center", "text": "{weather.day2Icon} {weather.day2High:0}\u00B0 / {weather.day2Low:0}\u00B0", "size": 12,
+      "showIf": "{weather.loaded}", "tooltip": "{weather.day2Desc}" },
+    { "type": "text", "x": 240, "y": 156, "align": "center", "text": "{weather.day3Name}", "size": 11, "weight": "semibold", "color": "$dim" },
+    { "type": "text", "x": 240, "y": 174, "align": "center", "text": "{weather.day3Icon} {weather.day3High:0}\u00B0 / {weather.day3Low:0}\u00B0", "size": 12,
+      "showIf": "{weather.loaded}", "tooltip": "{weather.day3Desc}" }
+  ]
+}

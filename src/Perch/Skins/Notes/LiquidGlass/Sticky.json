@@ -1,0 +1,18 @@
+{
+  // Liquid Glass: amber-tinted glass, like a sticky note made of glass. Click it to edit.
+  "title": "Notes",
+  "look": "Sticky", "order": 2,
+  "x": 24, "y": 452,
+  "width": 300, "height": 240,
+  "background": { "material": "glass", "radius": "$radius", "tint": "#FFFFC531", "tintAmount": 0.55, "lift": 0.18, "dim": 0 },
+
+  "measures": {
+    "notes": { "type": "file", "path": "notes.txt", "emptyText": "Click to write a note." }
+  },
+
+  "elements": [
+    { "type": "rect", "x": 0, "y": 0, "w": 300, "h": 240, "onClick": "notes.txt", "tooltip": "Click to edit notes.txt" },
+    { "type": "text", "x": 24, "y": 24, "w": 252, "h": 196, "wrap": true, "lineHeight": 24,
+      "text": "{notes}", "font": "Segoe Print, Ink Free, Segoe UI", "size": 14, "color": "#E62A1E05" }
+  ]
+}

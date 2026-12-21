@@ -1,0 +1,37 @@
+{
+  // Today plus a 3-day forecast with outline icons.
+  "title": "Weather",
+  "look": "Forecast", "order": 3,
+  "x": 24, "y": 232,
+  "width": 300, "height": 196,
+  "background": { "color": "$panel", "radius": 18, "border": "$border" },
+
+  "measures": {
+    "weather": { "type": "weather", "latitude": "$latitude", "longitude": "$longitude", "units": "$units" }
+  },
+
+  "elements": [
+    { "type": "text", "x": 20, "y": 17, "text": "\uE7B7", "font": "$icons", "size": 12 },
+    { "type": "text", "x": 38, "y": 16, "text": "$place", "transform": "upper", "size": 11.5, "weight": "bold" },
+    { "type": "text", "x": 280, "y": 12, "align": "right", "text": "{weather:0}\u00B0", "size": 30, "weight": "semilight" },
+    { "type": "text", "x": 20, "y": 36, "w": 190, "text": "{weather.desc}", "size": 13 },
+
+    { "type": "rect", "x": 14,  "y": 68, "w": 84, "h": 112, "radius": 14, "color": "$faint", "tooltip": "{weather.day1Desc}" },
+    { "type": "text", "x": 56,  "y": 78, "align": "center", "text": "{weather.day1Name}", "size": 12, "weight": "bold" },
+    { "type": "text", "x": 56,  "y": 102, "align": "center", "text": "{weather.day1Glyph}", "font": "Segoe UI Symbol, Segoe Fluent Icons", "size": 26 },
+    { "type": "text", "x": 56,  "y": 140, "align": "center", "text": "{weather.day1High:0}\u00B0", "size": 15, "weight": "semibold" },
+    { "type": "text", "x": 56,  "y": 158, "align": "center", "text": "{weather.day1Low:0}\u00B0", "size": 11.5, "color": "#B3FFFFFF" },
+
+    { "type": "rect", "x": 108, "y": 68, "w": 84, "h": 112, "radius": 14, "color": "$faint", "tooltip": "{weather.day2Desc}" },
+    { "type": "text", "x": 150, "y": 78, "align": "center", "text": "{weather.day2Name}", "size": 12, "weight": "bold" },
+    { "type": "text", "x": 150, "y": 102, "align": "center", "text": "{weather.day2Glyph}", "font": "Segoe UI Symbol, Segoe Fluent Icons", "size": 26 },
+    { "type": "text", "x": 150, "y": 140, "align": "center", "text": "{weather.day2High:0}\u00B0", "size": 15, "weight": "semibold" },
+    { "type": "text", "x": 150, "y": 158, "align": "center", "text": "{weather.day2Low:0}\u00B0", "size": 11.5, "color": "#B3FFFFFF" },
+
+    { "type": "rect", "x": 202, "y": 68, "w": 84, "h": 112, "radius": 14, "color": "$faint", "tooltip": "{weather.day3Desc}" },
+    { "type": "text", "x": 244, "y": 78, "align": "center", "text": "{weather.day3Name}", "size": 12, "weight": "bold" },
+    { "type": "text", "x": 244, "y": 102, "align": "center", "text": "{weather.day3Glyph}", "font": "Segoe UI Symbol, Segoe Fluent Icons", "size": 26 },
+    { "type": "text", "x": 244, "y": 140, "align": "center", "text": "{weather.day3High:0}\u00B0", "size": 15, "weight": "semibold" },
+    { "type": "text", "x": 244, "y": 158, "align": "center", "text": "{weather.day3Low:0}\u00B0", "size": 11.5, "color": "#B3FFFFFF" }
+  ]
+}

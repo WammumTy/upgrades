@@ -1,0 +1,30 @@
+{
+  // Liquid Glass: download/upload speeds and a live graph.
+  "title": "Network",
+  "look": "Graph", "order": 1,
+  "autoLoad": true,
+  "x": -324, "y": 420,
+  "width": 300, "height": 184,
+  "background": { "material": "glass", "radius": "$radius" },
+
+  "measures": {
+    "down": { "type": "network", "direction": "in" },
+    "up":   { "type": "network", "direction": "out" }
+  },
+
+  "elements": [
+    { "type": "circle", "x": 34, "y": 36, "radius": 15, "color": "$accent" },
+    { "type": "text", "x": 34, "y": 28, "align": "center", "text": "\uE896", "font": "$icons", "size": 14, "color": "$onAccent" },
+    { "type": "text", "x": 56, "y": 16, "text": "{down:rate}", "size": 17, "weight": "semibold", "color": "$text" },
+    { "type": "text", "x": 56, "y": 38, "text": "Download", "size": 11, "color": "$dim" },
+
+    { "type": "circle", "x": 176, "y": 36, "radius": 15, "color": "$accent2" },
+    { "type": "text", "x": 176, "y": 28, "align": "center", "text": "\uE898", "font": "$icons", "size": 14, "color": "$onAccent" },
+    { "type": "text", "x": 198, "y": 16, "text": "{up:rate}", "size": 17, "weight": "semibold", "color": "$text" },
+    { "type": "text", "x": 198, "y": 38, "text": "Upload", "size": 11, "color": "$dim" },
+
+    { "type": "graph", "x": 12, "y": 64, "w": 276, "h": 84, "measures": ["down", "up"], "colors": ["$accent", "$accent2"], "fill": true,
+      "bg": "$fill", "radius": "$innerRadius", "tooltip": "Peak in view: {down.max:rate}" },
+    { "type": "text", "x": 22, "y": 156, "text": "Since boot  \u2193 {down.receivedTotal:bytes}   \u2191 {up.sentTotal:bytes}", "size": 11, "color": "$dim" }
+  ]
+}
