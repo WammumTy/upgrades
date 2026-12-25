@@ -10,16 +10,22 @@ using System.Windows.Media;
 
 namespace Perch;
 
-/// <summary>Perch is portable: skins, settings and the log live next to Perch.exe.</summary>
+/// <summary>
+/// Portable copy: skins, settings and the log live next to Perch.exe.
+/// Installed copy (setup leaves an installed.txt): they live in %APPDATA%\Perch, so updates never touch them.
+/// </summary>
 static class Paths
 {
+    /// <summary>The folder Perch.exe is in.</summary>
+    public static string App { get; } = AppContext.BaseDirectory.TrimEnd('\\', '/');
+    public static bool Installed { get; } = File.Exists(Path.Combine(App, "installed.txt"));
     public static string Root { get; } = ResolveRoot();
 
     static string ResolveRoot()
     {
         var env = Environment.GetEnvironmentVariable("PERCH_HOME");
         if (!string.IsNullOrWhiteSpace(env)) return env;
-        return AppContext.BaseDirectory.TrimEnd('\\', '/');
+        return Installed ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Perch") : App;
     }
 
     public static string Skins => Path.Combine(Root, "Skins");

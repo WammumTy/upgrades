@@ -1,0 +1,113 @@
+<Window x:Class="PerchSetup.SetupWindow" x:ClassModifier="internal"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Perch Setup" Width="560" Height="420" ResizeMode="CanMinimize" WindowStartupLocation="CenterScreen"
+        Icon="/PerchSetup;component/perch.ico" Background="#FF15171C" Foreground="#FFF4F6FA" FontFamily="Segoe UI" FontSize="14"
+        UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+  <Window.Resources>
+    <Style TargetType="Button">
+      <Setter Property="Foreground" Value="#FFF4F6FA"/>
+      <Setter Property="Background" Value="#FF2A2E37"/>
+      <Setter Property="BorderBrush" Value="#FF3D424E"/>
+      <Setter Property="Padding" Value="20,9"/>
+      <Setter Property="MinWidth" Value="96"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="B" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="Opacity" Value="0.85"/></Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="B" Property="BorderBrush" Value="#FFFFFFFF"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="Primary" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="Background" Value="#FF5BC0F8"/>
+      <Setter Property="BorderBrush" Value="#FF5BC0F8"/>
+      <Setter Property="Foreground" Value="#FF0B1016"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style x:Key="Choice" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="HorizontalContentAlignment" Value="Left"/>
+      <Setter Property="Padding" Value="20,14"/>
+      <Setter Property="Margin" Value="0,0,0,10"/>
+    </Style>
+    <Style TargetType="CheckBox">
+      <Setter Property="Foreground" Value="#FFF4F6FA"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+    </Style>
+    <Style x:Key="Heading" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="24"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <Style x:Key="Body" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="#FFAEB6C2"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+      <Setter Property="Margin" Value="0,8,0,0"/>
+    </Style>
+  </Window.Resources>
+
+  <Grid Margin="32,28">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+    <Image x:Name="Logo" Width="48" Height="48" HorizontalAlignment="Left" Margin="0,0,0,18"/>
+
+    <!-- 1. Welcome -->
+    <DockPanel x:Name="WelcomePage" Grid.Row="1" Visibility="Collapsed" LastChildFill="False">
+      <TextBlock x:Name="WelcomeTitle" DockPanel.Dock="Top" Style="{StaticResource Heading}"/>
+      <TextBlock x:Name="WelcomeText" DockPanel.Dock="Top" Style="{StaticResource Body}"/>
+      <TextBlock DockPanel.Dock="Top" Text="Install in" Margin="0,20,0,6"/>
+      <DockPanel DockPanel.Dock="Top">
+        <Button x:Name="Browse" DockPanel.Dock="Right" Content="Change…" Margin="10,0,0,0" Padding="14,7" MinWidth="0" Click="OnBrowse"/>
+        <Border Background="#FF0E1014" BorderBrush="#FF3D424E" BorderThickness="1" CornerRadius="8" Padding="12,8">
+          <TextBlock x:Name="DirText" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+        </Border>
+      </DockPanel>
+      <CheckBox x:Name="DesktopBox" DockPanel.Dock="Top" Content="Add a desktop shortcut" Margin="0,16,0,0"/>
+      <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right">
+        <Button Content="Cancel" IsCancel="True" Click="OnClose" Margin="0,0,10,0"/>
+        <Button x:Name="NextButton" Content="Next" Style="{StaticResource Primary}" Click="OnNext"/>
+      </StackPanel>
+    </DockPanel>
+
+    <!-- 2. The startup question -->
+    <DockPanel x:Name="StartupPage" Grid.Row="1" Visibility="Collapsed" LastChildFill="False">
+      <TextBlock DockPanel.Dock="Top" Style="{StaticResource Heading}" Text="Run Perch at startup?"/>
+      <TextBlock DockPanel.Dock="Top" Style="{StaticResource Body}" Margin="0,8,0,18"
+                 Text="Your widgets can appear on their own each time you sign in to Windows. You can change this later from the Perch tray icon."/>
+      <Button x:Name="YesButton" DockPanel.Dock="Top" Style="{StaticResource Choice}" Content="Yes, run Perch at startup" Click="OnStartupYes"/>
+      <Button x:Name="NoButton" DockPanel.Dock="Top" Style="{StaticResource Choice}" Content="No, I'll open it myself" Click="OnStartupNo"/>
+      <Button DockPanel.Dock="Bottom" HorizontalAlignment="Left" Content="Back" Click="OnBack"/>
+    </DockPanel>
+
+    <!-- 3. Working -->
+    <StackPanel x:Name="WorkPage" Grid.Row="1" Visibility="Collapsed">
+      <TextBlock x:Name="WorkTitle" Style="{StaticResource Heading}"/>
+      <ProgressBar x:Name="Progress" Height="6" Maximum="1" Margin="0,24,0,0" Background="#FF2A2E37" Foreground="#FF5BC0F8" BorderThickness="0"/>
+    </StackPanel>
+
+    <!-- 4. Uninstall -->
+    <DockPanel x:Name="RemovePage" Grid.Row="1" Visibility="Collapsed" LastChildFill="False">
+      <TextBlock DockPanel.Dock="Top" Style="{StaticResource Heading}" Text="Uninstall Perch?"/>
+      <TextBlock DockPanel.Dock="Top" Style="{StaticResource Body}" Text="This removes the app and its shortcuts. Your widgets, notes and settings are kept in case you reinstall, unless you tick the box below."/>
+      <CheckBox x:Name="DeleteDataBox" DockPanel.Dock="Top" Margin="0,20,0,0" Content="Also delete my widgets, notes and settings"/>
+      <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right">
+        <Button Content="Cancel" IsCancel="True" Click="OnClose" Margin="0,0,10,0"/>
+        <Button Content="Uninstall" Style="{StaticResource Primary}" Click="OnUninstall"/>
+      </StackPanel>
+    </DockPanel>
+
+    <!-- 5. Finished, or what went wrong -->
+    <DockPanel x:Name="DonePage" Grid.Row="1" Visibility="Collapsed" LastChildFill="False">
+      <TextBlock x:Name="DoneTitle" DockPanel.Dock="Top" Style="{StaticResource Heading}"/>
+      <TextBlock x:Name="DoneText" DockPanel.Dock="Top" Style="{StaticResource Body}"/>
+      <CheckBox x:Name="LaunchBox" DockPanel.Dock="Top" Margin="0,20,0,0" Content="Open Perch now" IsChecked="True" Visibility="Collapsed"/>
+      <Button x:Name="FinishButton" DockPanel.Dock="Bottom" HorizontalAlignment="Right" Content="Finish" Style="{StaticResource Primary}" Click="OnFinish"/>
+    </DockPanel>
+  </Grid>
+</Window>

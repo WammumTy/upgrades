@@ -14,19 +14,19 @@
   "elements": [
     { "type": "text", "x": 22, "y": 18, "text": "$place", "size": 15, "weight": "semibold", "color": "$text" },
     { "type": "text", "x": 22, "y": 32, "text": "{weather:0}\u00B0", "size": 56, "weight": "light", "color": "$text", "shadow": "$shadow" },
-    { "type": "text", "x": 278, "y": 22, "align": "right", "text": "{weather.glyph}", "font": "Segoe UI Symbol, Segoe Fluent Icons", "size": 30, "color": "$text" },
+    { "type": "text", "x": 278, "y": 22, "align": "right", "text": "{weather.glyph}", "font": "Segoe UI Symbol, Segoe Fluent Icons, Segoe MDL2 Assets", "size": 30, "color": "$text" },
     { "type": "text", "x": 128, "y": 74, "align": "right", "w": 150, "text": "{weather.desc}", "size": 13, "weight": "semibold", "color": "$text" },
     { "type": "text", "x": 128, "y": 94, "align": "right", "w": 150, "text": "H:{weather.high:0}\u00B0  L:{weather.low:0}\u00B0", "size": 12.5, "color": "$dim", "showIf": "{weather.loaded}" },
 
     { "type": "rect", "x": 12, "y": 124, "w": 276, "h": 72, "radius": "$innerRadius", "color": "$fill" },
     { "type": "text", "x": 58,  "y": 132, "align": "center", "text": "{weather.day1Name}", "size": 11.5, "weight": "bold", "color": "$dim" },
-    { "type": "text", "x": 58,  "y": 149, "align": "center", "text": "{weather.day1Glyph}", "font": "Segoe UI Symbol, Segoe Fluent Icons", "size": 16, "color": "$text", "tooltip": "{weather.day1Desc}" },
+    { "type": "text", "x": 58,  "y": 149, "align": "center", "text": "{weather.day1Glyph}", "font": "Segoe UI Symbol, Segoe Fluent Icons, Segoe MDL2 Assets", "size": 16, "color": "$text", "tooltip": "{weather.day1Desc}" },
     { "type": "text", "x": 58,  "y": 172, "align": "center", "text": "{weather.day1High:0}\u00B0 / {weather.day1Low:0}\u00B0", "size": 11.5, "weight": "semibold", "color": "$text" },
     { "type": "text", "x": 150, "y": 132, "align": "center", "text": "{weather.day2Name}", "size": 11.5, "weight": "bold", "color": "$dim" },
-    { "type": "text", "x": 150, "y": 149, "align": "center", "text": "{weather.day2Glyph}", "font": "Segoe UI Symbol, Segoe Fluent Icons", "size": 16, "color": "$text", "tooltip": "{weather.day2Desc}" },
+    { "type": "text", "x": 150, "y": 149, "align": "center", "text": "{weather.day2Glyph}", "font": "Segoe UI Symbol, Segoe Fluent Icons, Segoe MDL2 Assets", "size": 16, "color": "$text", "tooltip": "{weather.day2Desc}" },
     { "type": "text", "x": 150, "y": 172, "align": "center", "text": "{weather.day2High:0}\u00B0 / {weather.day2Low:0}\u00B0", "size": 11.5, "weight": "semibold", "color": "$text" },
     { "type": "text", "x": 242, "y": 132, "align": "center", "text": "{weather.day3Name}", "size": 11.5, "weight": "bold", "color": "$dim" },
-    { "type": "text", "x": 242, "y": 149, "align": "center", "text": "{weather.day3Glyph}", "font": "Segoe UI Symbol, Segoe Fluent Icons", "size": 16, "color": "$text", "tooltip": "{weather.day3Desc}" },
+    { "type": "text", "x": 242, "y": 149, "align": "center", "text": "{weather.day3Glyph}", "font": "Segoe UI Symbol, Segoe Fluent Icons, Segoe MDL2 Assets", "size": 16, "color": "$text", "tooltip": "{weather.day3Desc}" },
     { "type": "text", "x": 242, "y": 172, "align": "center", "text": "{weather.day3High:0}\u00B0 / {weather.day3Low:0}\u00B0", "size": 11.5, "weight": "semibold", "color": "$text" }
   ]
 }

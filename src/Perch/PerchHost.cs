@@ -83,7 +83,7 @@ sealed class PerchHost(Application app)
         Log.Info($"Perch started with {windows.Count} skin(s) from {Paths.Skins}");
 
         if (firstRun)
-            Notify("Perch is running", "Drag widgets to move them. Right-click a widget or this tray icon for options.");
+            Notify("Perch is running", "Drag widgets to move them. Right-click a widget or this tray icon for options. Click the Weather widget to set your city.");
         else if (windows.Count == 0)
             Notify("Perch is running", "No skins are loaded. Click the tray icon \u2192 Skins to load one.");
     }
@@ -484,6 +484,18 @@ sealed class PerchHost(Application app)
         }
     }
 
+    LocationDialog? locationDialog;
+
+    /// <summary>Opens the city picker. Saving writes Skins\Weather\_variables.json, which hot reload picks up.</summary>
+    public void SetWeatherLocation()
+    {
+        if (locationDialog != null) { locationDialog.Activate(); return; }
+        locationDialog = new LocationDialog(Path.Combine(Paths.Skins, "Weather", "_variables.json"));
+        locationDialog.Closed += (_, _) => locationDialog = null;
+        locationDialog.Show();
+        locationDialog.Activate();
+    }
+
     // ---------------------------------------------------------------- settings
 
     public void SaveSoon()
@@ -629,6 +641,7 @@ sealed class PerchHost(Application app)
                 foreach (var w in windows.Values) { w.State.ClickThrough = false; w.ApplyClickThrough(); }
                 SaveSoon();
             }));
+        items.Add(Menus.Item("Set weather location…", SetWeatherLocation, enabled: Directory.Exists(Path.Combine(Paths.Skins, "Weather"))));
         items.Add(new WF.ToolStripSeparator());
         items.Add(Menus.Item("Create new skin…", CreateSkin));
         items.Add(Menus.Item("Edit shared colors…", () => OpenInEditor(Paths.Theme)));

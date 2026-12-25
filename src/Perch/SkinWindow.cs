@@ -214,6 +214,7 @@ sealed class SkinWindow : Window
             return;
         }
         if (Skin.HitTest(e.GetPosition(surface)) is { OnClick: string action }) host.RunAction(action, Skin);
+        else if (Skin.NeedsLocation) host.SetWeatherLocation();
     }
 
     void SetHover(Element? el)

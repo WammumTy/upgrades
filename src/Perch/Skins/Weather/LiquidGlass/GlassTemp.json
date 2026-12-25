@@ -12,7 +12,7 @@
 
   "elements": [
     { "type": "text", "x": 10, "y": -6, "text": "{weather:0}\u00B0", "size": 128, "weight": "bold", "material": "glass" },
-    { "type": "text", "x": 286, "y": 22, "align": "right", "text": "{weather.glyph}", "font": "Segoe UI Symbol, Segoe Fluent Icons", "size": 40, "color": "$wallText", "shadow": "$wallShadow" },
+    { "type": "text", "x": 286, "y": 22, "align": "right", "text": "{weather.glyph}", "font": "Segoe UI Symbol, Segoe Fluent Icons, Segoe MDL2 Assets", "size": 40, "color": "$wallText", "shadow": "$wallShadow" },
     { "type": "text", "x": 16, "y": 142, "w": 270, "text": "$place  \u00B7  {weather.desc}  \u00B7  H:{weather.high:0}\u00B0 L:{weather.low:0}\u00B0", "size": 13.5, "weight": "semibold",
       "color": "$wallText", "shadow": "$wallShadow" }
   ]

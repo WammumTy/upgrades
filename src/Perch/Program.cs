@@ -19,6 +19,8 @@ static class Program
             return Snapshot.Run(System.IO.Path.GetFullPath(args[1]), rest.ElementAtOrDefault(0), rest.ElementAtOrDefault(1), clear);
         }
 
+        // Setup and the uninstaller signal this to close Perch cleanly before replacing or removing its files.
+        using var exitSignal = new EventWaitHandle(false, EventResetMode.AutoReset, @"Local\Perch.Widgets.Exit");
         using var mutex = new Mutex(true, @"Local\Perch.Widgets.SingleInstance", out bool first);
         if (!first)
         {
@@ -38,7 +40,12 @@ static class Program
         AppDomain.CurrentDomain.UnhandledException += (_, e) => Log.Error(e.ExceptionObject?.ToString() ?? "unknown error");
         TaskScheduler.UnobservedTaskException += (_, e) => { Log.Error(e.Exception, "task"); e.SetObserved(); };
 
-        app.Startup += (_, _) => host.Start();
+        app.Startup += (_, _) =>
+        {
+            Defaults.Sync();
+            host.Start();
+            ThreadPool.RegisterWaitForSingleObject(exitSignal, (_, _) => app.Dispatcher.BeginInvoke(host.Exit), null, Timeout.Infinite, true);
+        };
         app.Exit += (_, _) => host.Shutdown();
         return app.Run();
     }

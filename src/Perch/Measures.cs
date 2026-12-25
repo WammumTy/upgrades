@@ -423,6 +423,9 @@ sealed class WeatherMeasure : Measure
     string lat = "", lon = "";
     bool fahrenheit, busy, loaded;
 
+    /// <summary>No usable coordinates yet: clicking the widget opens the location picker.</summary>
+    public bool NeedsLocation { get; private set; }
+
     static HttpClient CreateClient()
     {
         var c = new HttpClient { Timeout = TimeSpan.FromSeconds(20) };
@@ -445,16 +448,14 @@ sealed class WeatherMeasure : Measure
         Fields["loaded"] = false;
         Fields["desc"] = "Loading weather…";
         Fields["icon"] = "";
+        NeedsLocation = !double.TryParse(lat, NumberStyles.Float, CultureInfo.InvariantCulture, out _) ||
+                        !double.TryParse(lon, NumberStyles.Float, CultureInfo.InvariantCulture, out _);
+        if (NeedsLocation) Fields["desc"] = "Click to set city";
     }
 
     protected override void Update()
     {
-        if (!double.TryParse(lat, NumberStyles.Float, CultureInfo.InvariantCulture, out _) ||
-            !double.TryParse(lon, NumberStyles.Float, CultureInfo.InvariantCulture, out _))
-        {
-            Fields["desc"] = "Set your latitude & longitude in this skin's skin.json";
-            return;
-        }
+        if (NeedsLocation) return;
         if (!busy) _ = FetchAsync();
     }
 

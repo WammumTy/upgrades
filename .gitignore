@@ -1,5 +1,6 @@
 # Built app folder (source lives in src/)
 /Perch/
+/dist/
 *.exe
 *.dll
 *.pdb

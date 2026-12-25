@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    One program, two jobs:
+      PerchSetup.exe  built with -p:Payload=app.zip, carries Perch inside it
+      Uninstall.exe   the same code without a payload; ships in the install folder
+    .NET Framework 4.8 because it is part of Windows, so setup needs nothing installed first.
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <PlatformTarget>x64</PlatformTarget>
+    <AssemblyName>PerchSetup</AssemblyName>
+    <RootNamespace>PerchSetup</RootNamespace>
+    <Product>Perch</Product>
+    <Description>Perch Setup</Description>
+    <ApplicationIcon>..\Perch\perch.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <DebugType>none</DebugType>
+    <GenerateSupportedRuntime>true</GenerateSupportedRuntime>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="System.IO.Compression" />
+    <Resource Include="..\Perch\perch.ico" Link="perch.ico" />
+    <EmbeddedResource Include="$(Payload)" LogicalName="payload.zip" Condition="'$(Payload)' != ''" />
+  </ItemGroup>
+
+</Project>

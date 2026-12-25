@@ -52,6 +52,9 @@ sealed class Skin
 
     internal void NoteGlass() => UsesGlass = true;
 
+    /// <summary>Shows weather but no location has been picked yet.</summary>
+    public bool NeedsLocation => Measures.Values.Any(m => m is WeatherMeasure { NeedsLocation: true });
+
     /// <summary>Loads one look. <paramref name="relPath"/> is relative to the skin folder, e.g. "LiquidGlass\Analog.json".</summary>
     public static Skin Load(string folder, IReadOnlyDictionary<string, string> vars, string relPath, ThemeInfo? theme = null)
     {

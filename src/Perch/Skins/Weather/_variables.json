@@ -1,7 +1,7 @@
 {
-  // Shared by every Weather look. Coordinates can be decimal (40.7128) or
-  // copied straight from Google Maps (40°42'46.0"N / 74°00'22.0"W).
-  "place": "Home",
+  // Shared by every Weather look. Easiest way to fill this in: tray icon > "Set weather location...".
+  // Coordinates can be decimal (40.7128) or copied straight from Google Maps (40°42'46.0"N / 74°00'22.0"W).
+  "place": "Weather",
   "latitude": "",
   "longitude": "",
   "units": "fahrenheit"

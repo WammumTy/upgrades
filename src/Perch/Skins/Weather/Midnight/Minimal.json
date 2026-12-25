@@ -11,7 +11,7 @@
 
   "elements": [
     { "type": "text", "x": 8, "y": -8, "text": "{weather:0}\u00B0", "size": 120, "weight": "thin", "shadow": "#99000000" },
-    { "type": "text", "x": 286, "y": 28, "align": "right", "text": "{weather.glyph}", "font": "Segoe UI Symbol, Segoe Fluent Icons", "size": 44, "shadow": "#99000000" },
+    { "type": "text", "x": 286, "y": 28, "align": "right", "text": "{weather.glyph}", "font": "Segoe UI Symbol, Segoe Fluent Icons, Segoe MDL2 Assets", "size": 44, "shadow": "#99000000" },
     { "type": "text", "x": 16, "y": 146, "w": 270, "text": "{weather.desc}", "transform": "upper", "size": 15, "weight": "bold", "shadow": "#99000000" },
     { "type": "text", "x": 16, "y": 170, "w": 270, "text": "$place  \u00B7  H {weather.high:0}\u00B0  L {weather.low:0}\u00B0", "size": 12.5, "shadow": "#99000000",
       "showIf": "{weather.loaded}" }
