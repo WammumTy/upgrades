@@ -1,7 +1,7 @@
 {
-  // Midnight: solid dark panels with bright accent colors.
+  // Midnight: solid dark panels. The accent color is picked in Perch > Appearance.
   "name": "Midnight",
-  "description": "Solid dark panels, cyan and violet accents.",
+  "description": "Solid dark panels.",
   "order": 3,
   "variables": {
     "text": "#F4F6FA",
@@ -16,6 +16,8 @@
     "panel": "#C8121418",
     "border": "#1FFFFFFF",
     "shadow": "#99000000",
+    "wallText": "#FFFFFFFF",   // lettering straight on the wallpaper
+    "wallShadow": "#99000000",
     "radius": "18"
   }
 }

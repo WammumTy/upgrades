@@ -1,21 +1,20 @@
 {
-  // Liquid Glass: your notes.txt on a glass card. Click the pencil to edit.
+  // Card: your notes. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
   "title": "Notes",
   "look": "Card", "order": 1,
-  "x": 24, "y": 452,
-  "width": 300, "height": 224,
-  "background": { "material": "glass", "radius": "$radius" },
+  "x": -624, "y": 544,
+  "width": 300, "height": 216,
+  "background": {"material": "glass", "radius": "$radius"},
 
   "measures": {
-    "notes": { "type": "file", "path": "notes.txt", "emptyText": "Click the pencil to write a note." }
+    "notes": {"type": "file", "path": "notes.txt", "emptyText": "Click to write a note."}
   },
 
   "elements": [
-    { "type": "text", "x": 22, "y": 21, "text": "\uE70B", "font": "$icons", "size": 15, "color": "$accent" },
-    { "type": "text", "x": 46, "y": 18, "text": "Notes", "size": 16, "weight": "semibold", "color": "$text" },
-    { "type": "circle", "x": 266, "y": 30, "radius": 16, "color": "$fill", "hoverColor": "$hover", "onClick": "notes.txt", "tooltip": "Edit notes.txt" },
-    { "type": "text", "x": 266, "y": 22, "align": "center", "text": "\uE70F", "font": "$icons", "size": 13, "color": "$text" },
-    { "type": "rect", "x": 12, "y": 58, "w": 276, "h": 154, "radius": "$innerRadius", "color": "$fill" },
-    { "type": "text", "x": 26, "y": 68, "w": 248, "h": 136, "wrap": true, "lineHeight": 21, "text": "{notes}", "size": 13.5, "color": "$text" }
+    {"type": "text", "x": 27, "y": 19, "text": "\uE70B", "size": 14, "color": "$accent", "align": "center", "font": "$icons"},
+    {"type": "text", "x": 42, "y": 17, "text": "Notes", "size": 13, "color": "$text", "weight": "semibold", "w": 200},
+    {"type": "circle", "x": 268, "y": 26, "radius": 14, "hoverColor": "$hover", "onClick": "notes.txt", "tooltip": "Edit notes.txt"},
+    {"type": "text", "x": 268, "y": 19.5, "text": "\uE70F", "size": 13, "color": "$text", "align": "center", "font": "$icons"},
+    {"type": "text", "x": 20, "y": 48, "text": "{notes}", "size": 13, "color": "$text", "w": 260, "h": 150, "wrap": true, "lineHeight": 20}
   ]
 }

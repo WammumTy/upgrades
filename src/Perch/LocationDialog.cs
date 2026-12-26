@@ -27,22 +27,20 @@ sealed class LocationDialog : Window
     readonly TextBox query = new() { MinWidth = 250 };
     readonly Button search = new() { Content = "Search", IsDefault = true, Margin = new Thickness(8, 0, 0, 0) };
     readonly ListBox results = new() { Height = 170, Margin = new Thickness(0, 12, 0, 0) };
-    readonly TextBlock status = new() { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 8, 0, 0), Opacity = 0.75 };
-    readonly RadioButton fahrenheit = new() { Content = "\u00B0F, mph", GroupName = "units", MinWidth = 0 };
-    readonly RadioButton celsius = new() { Content = "\u00B0C, km/h", GroupName = "units", MinWidth = 0, Margin = new Thickness(16, 0, 0, 0) };
-    readonly Button save = new() { Content = "Save", IsEnabled = false, MinWidth = 80 };
+    readonly TextBlock status = Ui.Text("", 13, dim: true, margin: new Thickness(0, 8, 0, 0));
+    readonly RadioButton fahrenheit = new() { Content = "\u00B0F, mph", GroupName = "units", Style = (Style)Ui.Res["Choice"] };
+    readonly RadioButton celsius = new() { Content = "\u00B0C, km/h", GroupName = "units", Style = (Style)Ui.Res["Choice"] };
+    readonly Button save = new() { Content = "Save", IsEnabled = false, MinWidth = 80, Style = (Style)Ui.Res["Primary"] };
 
     public LocationDialog(string file)
     {
         this.file = file;
-        Title = "Weather location";
-        Width = 420;
+        Title = "Weather city";
+        Width = 440;
         SizeToContent = SizeToContent.Height;
         ResizeMode = ResizeMode.NoResize;
         WindowStartupLocation = WindowStartupLocation.CenterScreen;
-#pragma warning disable WPF0001 // the built-in Windows 11 style
-        ThemeMode = ThemeMode.System;
-#pragma warning restore WPF0001
+        Ui.Style(this);
 
         bool metric = RegionInfo.CurrentRegion.IsMetric;
         if (ReadCurrent() is { } cur && Json.AsString(cur["latitude"]).Length > 0)

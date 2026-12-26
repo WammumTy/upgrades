@@ -1,0 +1,18 @@
+{
+  // Card: your notes. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "Notes",
+  "look": "Card", "order": 1,
+  "x": -624, "y": 544,
+  "width": 300, "height": 216,
+  "background": {"color": "$term", "radius": 6, "border": "$border"},
+
+  "measures": {
+    "notes": {"type": "file", "path": "notes.txt", "emptyText": "Click to write a note."}
+  },
+
+  "elements": [
+    {"type": "text", "x": 16, "y": 14, "text": "$ cat notes.txt", "size": 13, "color": "$dim", "font": "$mono"},
+    {"type": "text", "x": 284, "y": 14, "text": "[edit]", "size": 13, "color": "$text", "font": "$mono", "align": "right", "onClick": "notes.txt", "tooltip": "Edit notes.txt", "hoverColor": "#FFFFFFFF", "weight": "bold"},
+    {"type": "text", "x": 16, "y": 42, "text": "{notes}", "size": 13, "color": "$text", "font": "$mono", "w": 268, "h": 158, "wrap": true, "lineHeight": 19}
+  ]
+}

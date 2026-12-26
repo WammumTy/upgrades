@@ -1,0 +1,28 @@
+{
+  // Card: song and controls. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "Now Playing",
+  "look": "Card", "order": 1,
+  "autoLoad": true,
+  "x": -624, "y": 12,
+  "width": 300, "height": 140,
+  "updateMs": 500,
+  "background": {"color": "$term", "radius": 6, "border": "$border"},
+
+  "measures": {
+    "np": {"type": "media", "interval": 500, "emptyText": "Nothing playing"}
+  },
+
+  "elements": [
+    {"type": "text", "x": 16, "y": 14, "text": "user@desktop:~$ play", "size": 13, "color": "$dim", "font": "$mono"},
+    {"type": "text", "x": 16, "y": 40, "text": "> {np.title}", "size": 13, "color": "$text", "font": "$mono", "w": 268, "weight": "bold", "tooltip": "{np.title}  {np.artist}"},
+    {"type": "text", "x": 16, "y": 60, "text": "  {np.artist}", "size": 13, "color": "$dim", "font": "$mono", "w": 268},
+    {"type": "bar", "x": 16, "y": 88, "w": 160, "h": 9, "measure": "np", "segments": 20, "gap": 2, "radius": 0, "color": "$text", "bg": "$faint", "onClick": "media:seek", "tooltip": "Click to jump", "showIf": "{np.canSeek}"},
+    {"type": "bar", "x": 16, "y": 88, "w": 160, "h": 9, "measure": "np", "segments": 20, "gap": 2, "radius": 0, "color": "$text", "bg": "$faint", "showIf": "{np.duration}", "hideIf": "{np.canSeek}"},
+    {"type": "text", "x": 284, "y": 84, "text": "{np.position}/{np.duration}", "size": 13, "color": "$dim", "font": "$mono", "align": "right", "showIf": "{np.duration}"},
+    {"type": "text", "x": 16, "y": 110, "text": "[<<]", "size": 13, "color": "$text", "font": "$mono", "onClick": "media:prev", "tooltip": "Previous", "showIf": "{np.canPrev}", "hoverColor": "#FFFFFFFF", "weight": "bold"},
+    {"type": "text", "x": 58, "y": 110, "text": "[play/pause]", "size": 13, "color": "$text", "font": "$mono", "onClick": "media:playpause", "hoverColor": "#FFFFFFFF", "weight": "bold", "showIf": "{np.app}"},
+    {"type": "text", "x": 158, "y": 110, "text": "[>>]", "size": 13, "color": "$text", "font": "$mono", "onClick": "media:next", "tooltip": "Next", "showIf": "{np.canNext}", "hoverColor": "#FFFFFFFF", "weight": "bold"},
+    {"type": "text", "x": 284, "y": 110, "text": "[open]", "size": 13, "color": "$text", "font": "$mono", "align": "right", "onClick": "media:open", "tooltip": "Open {np.app}", "hoverColor": "#FFFFFFFF", "weight": "bold", "showIf": "{np.app}"},
+    {"type": "text", "x": 16, "y": 110, "text": "[open spotify]", "size": 13, "color": "$text", "font": "$mono", "onClick": "media:open", "showIf": "{np.hasSpotify}", "hideIf": "{np.app}", "hoverColor": "#FFFFFFFF", "weight": "bold"}
+  ]
+}

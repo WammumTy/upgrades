@@ -320,7 +320,7 @@ static class Native
     public const long WS_EX_TRANSPARENT = 0x20;
     public const long WS_EX_TOOLWINDOW = 0x80;
     public const long WS_EX_APPWINDOW = 0x40000;
-    public const int WM_WINDOWPOSCHANGING = 0x0046;
+    public const int WM_WINDOWPOSCHANGING = 0x0046, WM_SYSCOMMAND = 0x0112, SC_CLOSE = 0xF060;
     public const uint SWP_NOSIZE = 0x1, SWP_NOMOVE = 0x2, SWP_NOZORDER = 0x4, SWP_NOACTIVATE = 0x10;
     public static readonly IntPtr HWND_BOTTOM = new(1);
 
@@ -353,10 +353,18 @@ static class Native
     [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern IntPtr FindWindow(string? cls, string? name);
     [DllImport("user32.dll")] public static extern bool GetCursorPos(out POINT p);
     [DllImport("user32.dll")] public static extern bool DestroyIcon(IntPtr hIcon);
+    [DllImport("user32.dll")] public static extern bool AllowSetForegroundWindow(int pid);
     [DllImport("kernel32.dll")] public static extern bool GetSystemTimes(out long idle, out long kernel, out long user);
     [DllImport("kernel32.dll")] public static extern bool GlobalMemoryStatusEx(ref MEMORYSTATUSEX status);
     [DllImport("kernel32.dll")] public static extern bool GetSystemPowerStatus(out SYSTEM_POWER_STATUS status);
     [DllImport("ntdll.dll")] static extern int NtQuerySystemInformation(int cls, [Out] SPPI[] buffer, int length, out int returned);
+
+    [StructLayout(LayoutKind.Sequential)] struct RECT { public int Left, Top, Right, Bottom; }
+    [DllImport("user32.dll")] static extern bool GetWindowRect(IntPtr hWnd, out RECT r);
+
+    /// <summary>Where the main taskbar is, in screen pixels.</summary>
+    public static System.Drawing.Rectangle? TaskbarRect() =>
+        FindWindow("Shell_TrayWnd", null) is var h && h != IntPtr.Zero && GetWindowRect(h, out var r) ? System.Drawing.Rectangle.FromLTRB(r.Left, r.Top, r.Right, r.Bottom) : null;
 
     public static void SetExStyle(IntPtr hwnd, long add, long remove)
     {

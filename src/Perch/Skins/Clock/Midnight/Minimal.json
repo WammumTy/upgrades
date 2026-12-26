@@ -1,16 +1,17 @@
 {
-  // No panel: just big shadowed text floating on your wallpaper.
+  // Minimal: only the time, straight on the wallpaper. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
   "title": "Clock",
   "look": "Minimal", "order": 5,
-  "x": -324, "y": 24,
-  "width": 300, "height": 168,
-  "updateMs": 500,
+  "autoLoad": true,
+  "x": -312, "y": 12,
+  "width": 300, "height": 140,
 
-  "measures": { "time": { "type": "time" } },
+  "measures": {
+    "time": {"type": "time"}
+  },
 
   "elements": [
-    { "type": "text", "x": 150, "y": 0, "align": "center", "text": "{time:h:mm}", "size": 104, "weight": "light", "shadow": "#99000000" },
-    { "type": "text", "x": 150, "y": 134, "align": "center", "text": "{time:dddd  \u00B7  MMMM d}", "transform": "upper",
-      "size": 14, "weight": "semibold", "shadow": "#99000000" }
+    {"type": "text", "x": 150, "y": 2, "text": "{time:dddd, MMMM d}", "size": 16, "color": "$wallText", "shadow": "$wallShadow", "weight": "semibold", "align": "center"},
+    {"type": "text", "x": 150, "y": 4, "text": "{time:h:mm}", "size": 108, "weight": "light", "align": "center", "color": "$wallText", "shadow": "$wallShadow"}
   ]
 }

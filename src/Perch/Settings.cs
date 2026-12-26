@@ -32,40 +32,68 @@ public sealed class AppSettings
     public string Theme { get; set; } = Themes.DefaultId;
     /// <summary>Use Apple-style "clear" glass (more transparent, dimmed) instead of the frosted "regular" glass.</summary>
     public bool ClearGlass { get; set; }
+    /// <summary>The one color for every widget: "#RRGGBB", "wallpaper", or "theme" for whatever the theme file says.</summary>
+    public string Accent { get; set; } = Perch.Accent.Default;
+    /// <summary>The same for the Terminal theme ("theme" = its green).</summary>
+    public string TerminalAccent { get; set; } = Perch.Accent.FromTheme;
+    /// <summary>Settings from before this number are carried over once (see Upgrade.cs).</summary>
+    public int Version { get; set; }
+    public const int CurrentVersion = 2;
+    /// <summary>"Hide all" is on.</summary>
+    public bool Hidden { get; set; }
+    /// <summary>The page the popup was on, and the widget whose options were open.</summary>
+    public string? Page { get; set; }
+    public string? OpenWidget { get; set; }
     public Dictionary<string, SkinState> Skins { get; set; } = new(StringComparer.OrdinalIgnoreCase);
 
     static readonly JsonSerializerOptions Options = new() { WriteIndented = true };
 
-    public static bool Exists => File.Exists(Paths.Settings);
+    /// <summary>The previous good save, used if settings.json can't be read.</summary>
+    static string Backup => Paths.Settings + ".bak";
+    string? written;
 
-    public static AppSettings Load()
+    public static bool Exists => File.Exists(Paths.Settings) || File.Exists(Backup);
+
+    public static AppSettings Load() => Read(Paths.Settings, good: true) ?? Read(Backup) ?? new AppSettings();
+
+    static AppSettings? Read(string file, bool good = false)
     {
         try
         {
-            if (File.Exists(Paths.Settings))
+            if (File.Exists(file))
             {
-                var s = JsonSerializer.Deserialize<AppSettings>(File.ReadAllText(Paths.Settings), Options);
+                var text = File.ReadAllText(file);
+                var s = JsonSerializer.Deserialize<AppSettings>(text, Options);
                 if (s != null)
                 {
                     s.Skins = new Dictionary<string, SkinState>(s.Skins ?? new(), StringComparer.OrdinalIgnoreCase);
                     foreach (var st in s.Skins.Values)
                         st.Looks = new Dictionary<string, string>(st.Looks ?? new(), StringComparer.OrdinalIgnoreCase);
                     if (string.IsNullOrWhiteSpace(s.Theme)) s.Theme = Themes.DefaultId;
+                    if (good) s.written = text;
                     return s;
                 }
             }
         }
-        catch (Exception ex) { Log.Error(ex, "loading settings.json"); }
-        return new AppSettings();
+        catch (Exception ex) { Log.Error(ex, "loading " + Path.GetFileName(file)); }
+        return null;
     }
 
     public void Save()
     {
         try
         {
+            var json = JsonSerializer.Serialize(this, Options);
+            if (json == written && File.Exists(Paths.Settings)) return;
             var tmp = Paths.Settings + ".tmp";
-            File.WriteAllText(tmp, JsonSerializer.Serialize(this, Options));
+            using (var f = new FileStream(tmp, FileMode.Create, FileAccess.Write))
+            {
+                f.Write(System.Text.Encoding.UTF8.GetBytes(json));
+                f.Flush(flushToDisk: true); // safe even if the power goes out right after
+            }
+            if (written != null && File.Exists(Paths.Settings)) File.Copy(Paths.Settings, Backup, overwrite: true); // it was read or written fine
             File.Move(tmp, Paths.Settings, overwrite: true);
+            written = json;
         }
         catch (Exception ex) { Log.Error(ex, "saving settings.json"); }
     }

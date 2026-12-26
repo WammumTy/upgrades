@@ -8,7 +8,7 @@ static class Menus
 {
     public static WF.ToolStripMenuItem Item(string text, Action onClick, bool isChecked = false, bool enabled = true)
     {
-        var item = new WF.ToolStripMenuItem(text) { Checked = isChecked, Enabled = enabled };
+        var item = new WF.ToolStripMenuItem(text) { Checked = isChecked, Enabled = enabled, Padding = Space };
         item.Click += (_, _) =>
         {
             try { onClick(); }
@@ -21,22 +21,37 @@ static class Menus
     {
         Enabled = false,
         Tag = "header",
-        Font = new SD.Font("Segoe UI", 9f, SD.FontStyle.Bold),
+        Padding = Space,
+        Font = new SD.Font("Segoe UI", 9.5f, SD.FontStyle.Bold),
     };
 
     public static WF.ToolStripMenuItem Sub(string text, params WF.ToolStripItem[] items)
     {
-        var m = new WF.ToolStripMenuItem(text);
+        var m = new WF.ToolStripMenuItem(text) { Padding = Space };
         m.DropDownItems.AddRange(items);
+        Style(m.DropDown);
         return m;
     }
 
-    public static SD.Icon CreateTrayIcon()
+    static readonly WF.Padding Space = new(0, 4, 0, 4);
+
+    /// <summary>Same background, font and rounded corners as the Perch window.</summary>
+    public static void Style(WF.ToolStripDropDown menu)
     {
-        using var bmp = new SD.Bitmap(32, 32);
+        menu.Font = new SD.Font("Segoe UI", 9.5f);
+        menu.BackColor = Ui.Gdi("Side");
+        menu.Opening += (_, _) => menu.BackColor = Ui.Gdi("Side");
+        menu.HandleCreated += (_, _) => Ui.Round(menu.Handle);
+    }
+
+    /// <summary>Three bars on a rounded square, in the chosen color.</summary>
+    public static SD.Icon CreateTrayIcon(int size = 32)
+    {
+        using var bmp = new SD.Bitmap(size, size);
         using (var g = SD.Graphics.FromImage(bmp))
         {
             g.SmoothingMode = SD.Drawing2D.SmoothingMode.AntiAlias;
+            g.ScaleTransform(size / 32f, size / 32f);
             using var path = new SD.Drawing2D.GraphicsPath();
             const float r = 9, x = 1, y = 1, w = 30, h = 30;
             path.AddArc(x, y, r * 2, r * 2, 180, 90);
@@ -44,13 +59,12 @@ static class Menus
             path.AddArc(x + w - r * 2, y + h - r * 2, r * 2, r * 2, 0, 90);
             path.AddArc(x, y + h - r * 2, r * 2, r * 2, 90, 90);
             path.CloseFigure();
-            using var bg = new SD.Drawing2D.LinearGradientBrush(new SD.Rectangle(0, 0, 32, 32),
-                SD.Color.FromArgb(91, 192, 248), SD.Color.FromArgb(167, 139, 250), 45f);
-            g.FillPath(bg, path);
-            using var white = new SD.SolidBrush(SD.Color.White);
-            g.FillRectangle(white, 8, 17, 4, 8);
-            g.FillRectangle(white, 14, 10, 4, 15);
-            g.FillRectangle(white, 20, 14, 4, 11);
+            using var back = new SD.SolidBrush(Ui.Gdi("Accent"));
+            g.FillPath(back, path);
+            using var bars = new SD.SolidBrush(Ui.Gdi("OnAccent"));
+            g.FillRectangle(bars, 8, 17, 4, 8);
+            g.FillRectangle(bars, 14, 10, 4, 15);
+            g.FillRectangle(bars, 20, 14, 4, 11);
         }
         var handle = bmp.GetHicon();
         var icon = (SD.Icon)SD.Icon.FromHandle(handle).Clone();
@@ -59,46 +73,49 @@ static class Menus
     }
 }
 
-sealed class DarkColors : WF.ProfessionalColorTable
+/// <summary>Draws menus in the shared Perch style.</summary>
+sealed class MenuRenderer : WF.ToolStripRenderer
 {
-    static readonly SD.Color Bg = SD.Color.FromArgb(32, 33, 37);
-    static readonly SD.Color Hover = SD.Color.FromArgb(56, 59, 66);
-    static readonly SD.Color Line = SD.Color.FromArgb(68, 70, 76);
+    protected override void OnRenderToolStripBackground(WF.ToolStripRenderEventArgs e) => e.Graphics.Clear(Ui.Gdi("Side"));
 
-    public override SD.Color ToolStripDropDownBackground => Bg;
-    public override SD.Color ImageMarginGradientBegin => Bg;
-    public override SD.Color ImageMarginGradientMiddle => Bg;
-    public override SD.Color ImageMarginGradientEnd => Bg;
-    public override SD.Color MenuBorder => Line;
-    public override SD.Color MenuItemBorder => Hover;
-    public override SD.Color MenuItemSelected => Hover;
-    public override SD.Color MenuItemSelectedGradientBegin => Hover;
-    public override SD.Color MenuItemSelectedGradientEnd => Hover;
-    public override SD.Color MenuItemPressedGradientBegin => Hover;
-    public override SD.Color MenuItemPressedGradientMiddle => Hover;
-    public override SD.Color MenuItemPressedGradientEnd => Hover;
-    public override SD.Color SeparatorDark => Line;
-    public override SD.Color SeparatorLight => Line;
-    public override SD.Color CheckBackground => Bg;
-    public override SD.Color CheckSelectedBackground => Hover;
-    public override SD.Color CheckPressedBackground => Hover;
-}
+    protected override void OnRenderToolStripBorder(WF.ToolStripRenderEventArgs e)
+    {
+        using var pen = new SD.Pen(Ui.Gdi("Line"));
+        e.Graphics.DrawRectangle(pen, 0, 0, e.ToolStrip.Width - 1, e.ToolStrip.Height - 1);
+    }
 
-sealed class DarkRenderer : WF.ToolStripProfessionalRenderer
-{
-    public DarkRenderer() : base(new DarkColors()) { RoundedEdges = false; }
+    protected override void OnRenderMenuItemBackground(WF.ToolStripItemRenderEventArgs e)
+    {
+        if (!e.Item.Enabled || !(e.Item.Selected || e.Item.Pressed)) return;
+        var g = e.Graphics;
+        g.SmoothingMode = SD.Drawing2D.SmoothingMode.AntiAlias;
+        var r = new SD.RectangleF(4, 1, e.Item.Width - 8, e.Item.Height - 2);
+        const float d = 12;
+        using var path = new SD.Drawing2D.GraphicsPath();
+        path.AddArc(r.X, r.Y, d, d, 180, 90);
+        path.AddArc(r.Right - d, r.Y, d, d, 270, 90);
+        path.AddArc(r.Right - d, r.Bottom - d, d, d, 0, 90);
+        path.AddArc(r.X, r.Bottom - d, d, d, 90, 90);
+        path.CloseFigure();
+        using var brush = new SD.SolidBrush(Ui.Gdi("Hover"));
+        g.FillPath(brush, path);
+    }
+
+    protected override void OnRenderSeparator(WF.ToolStripSeparatorRenderEventArgs e)
+    {
+        using var pen = new SD.Pen(Ui.Gdi("Line"));
+        e.Graphics.DrawLine(pen, 10, e.Item.Height / 2, e.Item.Width - 10, e.Item.Height / 2);
+    }
 
     protected override void OnRenderItemText(WF.ToolStripItemTextRenderEventArgs e)
     {
-        e.TextColor = (e.Item.Tag as string) == "header" ? SD.Color.FromArgb(120, 200, 250)
-            : e.Item.Enabled ? SD.Color.FromArgb(236, 238, 241)
-            : SD.Color.FromArgb(130, 134, 140);
+        e.TextColor = Ui.Gdi((e.Item.Tag as string) == "header" ? "Accent" : e.Item.Enabled ? "Text" : "Dim");
         base.OnRenderItemText(e);
     }
 
     protected override void OnRenderArrow(WF.ToolStripArrowRenderEventArgs e)
     {
-        e.ArrowColor = SD.Color.FromArgb(200, 202, 206);
+        e.ArrowColor = Ui.Gdi("Dim");
         base.OnRenderArrow(e);
     }
 
@@ -107,7 +124,7 @@ sealed class DarkRenderer : WF.ToolStripProfessionalRenderer
         var r = e.ImageRectangle;
         var g = e.Graphics;
         g.SmoothingMode = SD.Drawing2D.SmoothingMode.AntiAlias;
-        using var pen = new SD.Pen(SD.Color.FromArgb(91, 192, 248), 2f);
+        using var pen = new SD.Pen(Ui.Gdi("Accent"), 2f);
         g.DrawLines(pen, new[]
         {
             new SD.PointF(r.Left + r.Width * 0.22f, r.Top + r.Height * 0.52f),

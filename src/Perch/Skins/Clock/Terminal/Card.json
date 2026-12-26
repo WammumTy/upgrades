@@ -1,0 +1,20 @@
+{
+  // Card: time and date. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "Clock",
+  "look": "Card", "order": 1,
+  "autoLoad": true,
+  "x": -312, "y": 12,
+  "width": 300, "height": 140,
+  "background": {"color": "$term", "radius": 6, "border": "$border"},
+
+  "measures": {
+    "time": {"type": "time"}
+  },
+
+  "elements": [
+    {"type": "text", "x": 16, "y": 14, "text": "user@desktop:~$ date", "size": 13, "color": "$dim", "font": "$mono"},
+    {"type": "text", "x": 14, "y": 42, "text": "{time:h:mm:ss}", "size": 40, "color": "$text", "font": "$mono", "weight": "bold"},
+    {"type": "text", "x": 284, "y": 64, "text": "{time:tt}", "size": 13, "color": "$dim", "font": "$mono", "align": "right"},
+    {"type": "text", "x": 16, "y": 104, "text": "{time:dddd, MMMM d}", "size": 13, "color": "$text", "font": "$mono"}
+  ]
+}

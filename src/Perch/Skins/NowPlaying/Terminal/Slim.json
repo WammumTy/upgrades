@@ -1,0 +1,19 @@
+{
+  // Slim: one line; click to play or pause. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "Now Playing",
+  "look": "Slim", "order": 2,
+  "autoLoad": true,
+  "x": -624, "y": 12,
+  "width": 300, "height": 64,
+  "updateMs": 500,
+  "background": {"color": "$term", "radius": 6, "border": "$border"},
+
+  "measures": {
+    "np": {"type": "media", "interval": 500, "emptyText": "Nothing playing"}
+  },
+
+  "elements": [
+    {"type": "text", "x": 16, "y": 12, "text": "$ play", "size": 13, "color": "$dim", "font": "$mono"},
+    {"type": "text", "x": 16, "y": 33, "text": "{np.title}", "size": 13, "color": "$text", "font": "$mono", "w": 268, "weight": "bold", "hoverColor": "#FFFFFFFF", "onClick": "media:playpause", "tooltip": "{np.title}  {np.artist}"}
+  ]
+}

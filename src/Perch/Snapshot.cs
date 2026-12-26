@@ -11,15 +11,18 @@ using System.Windows.Threading;
 namespace Perch;
 
 /// <summary>
-/// "Perch.exe --snapshot gallery.png [Skin|all] [Theme|all] [clear]" renders every look of every theme (or a subset)
+/// "Perch.exe --snapshot gallery.png [Widget|all] [Theme|all] [clear] [plain] [#color]" renders every look of every theme (or a subset)
 /// into a labeled gallery image over your wallpaper, then exits. Handy for picking looks or designing one.
 /// </summary>
 static class Snapshot
 {
+    /// <summary>Draw over a neutral gradient instead of the desktop wallpaper.</summary>
+    public static bool Plain;
+
     sealed record Item(Skin Skin, string Label);
     sealed record Section(string Title, List<Item> Items);
 
-    public static int Run(string output, string? onlySkin = null, string? onlyTheme = null, bool clear = false)
+    public static int Run(string output, string? onlySkin = null, string? onlyTheme = null, bool clear = false, string? accent = null)
     {
         static bool All(string? s) => s == null || s == "*" || s.Equals("all", StringComparison.OrdinalIgnoreCase);
         var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
@@ -27,6 +30,9 @@ static class Snapshot
         app.Startup += (_, _) =>
         {
             var baseVars = PerchHost.BaseVariables();
+            var settings = AppSettings.Load();
+            settings.ClearGlass = clear;
+            if (accent != null) settings.Accent = settings.TerminalAccent = accent;
             var themes = Themes.Load();
             var sections = new List<Section>();
             var skinNames = PerchHost.SkinFolders().Where(n => All(onlySkin) || n.Equals(onlySkin, StringComparison.OrdinalIgnoreCase)).ToList();
@@ -34,7 +40,7 @@ static class Snapshot
             foreach (var t in themes)
             {
                 if (!All(onlyTheme) && !t.Id.Equals(onlyTheme, StringComparison.OrdinalIgnoreCase) && !t.Name.Equals(onlyTheme, StringComparison.OrdinalIgnoreCase)) continue;
-                var vars = PerchHost.VariablesFor(baseVars, t, clear);
+                var vars = PerchHost.VariablesFor(baseVars, t, settings);
                 var items = new List<Item>();
                 foreach (var name in skinNames)
                 {
@@ -48,14 +54,14 @@ static class Snapshot
             // skins that don't use themes
             if (All(onlyTheme))
             {
-                var vars = PerchHost.VariablesFor(baseVars, null, clear);
+                var vars = PerchHost.VariablesFor(baseVars, null, settings);
                 var items = new List<Item>();
                 foreach (var name in skinNames)
                 {
                     var folder = Path.Combine(Paths.Skins, name);
                     foreach (var l in Themes.Looks(folder, null)) items.Add(Make(folder, name, l, vars, null));
                 }
-                if (items.Count > 0) sections.Add(new Section("Other skins", items));
+                if (items.Count > 0) sections.Add(new Section("Other widgets", items));
             }
 
             if (sections.Count == 0)
@@ -87,7 +93,7 @@ static class Snapshot
 
     static Item Make(string folder, string name, LookInfo l, Dictionary<string, string> vars, ThemeInfo? t)
     {
-        try { return new Item(Skin.Load(folder, vars, l.RelPath, t), $"{name}  ·  {l.Label}"); }
+        try { return new Item(Skin.Load(folder, vars, l.RelPath, t), $"{PerchHost.DisplayName(name)}  ·  {l.Label}"); }
         catch (Exception ex) { return new Item(Skin.Error(name, folder, ex.Message, vars, Path.Combine(folder, l.RelPath)), $"{name}  ·  {l.Label}"); }
     }
 
@@ -122,7 +128,7 @@ static class Snapshot
         // 1) background: your wallpaper filling each section (or a colorful gradient), rendered first
         //    so glass widgets can refract it exactly as they would on the desktop
         BitmapSource? paper = null;
-        try { paper = WallpaperBackdrop.Instance.PrimaryImage(); } catch (Exception ex) { Log.Error(ex, "snapshot wallpaper"); }
+        if (!Plain) try { paper = WallpaperBackdrop.Instance.PrimaryImage(); } catch (Exception ex) { Log.Error(ex, "snapshot wallpaper"); }
         var bgVisual = new DrawingVisual();
         using (var dc = bgVisual.RenderOpen())
         {

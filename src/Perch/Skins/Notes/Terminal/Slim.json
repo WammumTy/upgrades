@@ -1,0 +1,18 @@
+{
+  // Slim: one line. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "Notes",
+  "look": "Slim", "order": 2,
+  "x": -624, "y": 544,
+  "width": 300, "height": 64,
+  "background": {"color": "$term", "radius": 6, "border": "$border"},
+
+  "measures": {
+    "notes": {"type": "file", "path": "notes.txt", "emptyText": "Click to write a note."}
+  },
+
+  "elements": [
+    {"type": "text", "x": 16, "y": 12, "text": "$ head notes.txt", "size": 13, "color": "$dim", "font": "$mono"},
+    {"type": "text", "x": 16, "y": 33, "text": "{notes}", "size": 13, "color": "$text", "font": "$mono", "w": 268, "weight": "bold", "h": 17},
+    {"type": "text", "x": 284, "y": 12, "text": "[edit]", "size": 13, "color": "$text", "font": "$mono", "align": "right", "onClick": "notes.txt", "tooltip": "Edit notes.txt", "hoverColor": "#FFFFFFFF", "weight": "bold"}
+  ]
+}

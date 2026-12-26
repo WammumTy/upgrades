@@ -1,0 +1,17 @@
+{
+  // Sticky: a sticky note. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "Notes",
+  "look": "Sticky", "order": 4,
+  "x": -624, "y": 544,
+  "width": 300, "height": 216,
+  "background": {"color": "$accent", "radius": 6},
+
+  "measures": {
+    "notes": {"type": "file", "path": "notes.txt", "emptyText": "Click to write a note."}
+  },
+
+  "elements": [
+    {"type": "rect", "x": 0, "y": 0, "w": 300, "h": 216, "radius": 0, "onClick": "notes.txt", "tooltip": "Click to edit notes.txt"},
+    {"type": "text", "x": 22, "y": 20, "text": "{notes}", "size": 13, "color": "$onAccent", "w": 256, "h": 178, "wrap": true, "lineHeight": 23, "font": "Segoe Print, Ink Free, Segoe UI"}
+  ]
+}

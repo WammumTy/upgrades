@@ -1,0 +1,30 @@
+{
+  // Slim: a mini player with a progress ring. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "Now Playing",
+  "look": "Slim", "order": 2,
+  "autoLoad": true,
+  "x": -624, "y": 12,
+  "width": 300, "height": 64,
+  "updateMs": 500,
+  "background": {"color": "$panel", "radius": 32, "border": "$border"},
+
+  "measures": {
+    "np": {"type": "media", "interval": 500, "emptyText": "Nothing playing"}
+  },
+
+  "elements": [
+    {"type": "rect", "x": 12, "y": 12, "w": 40, "h": 40, "radius": 6, "color": "$fill", "onClick": "media:open", "tooltip": "Open {np.app}"},
+    {"type": "text", "x": 32, "y": 24, "text": "{np.icon}", "size": 16, "color": "$accent", "align": "center", "font": "$icons", "hideIf": "{np.cover}"},
+    {"type": "image", "x": 12, "y": 12, "w": 40, "h": 40, "measure": "np", "radius": 6, "onClick": "media:open", "tooltip": "Open {np.app}"},
+    {"type": "text", "x": 64, "y": 12, "text": "{np.title}", "size": 13, "color": "$text", "weight": "semibold", "w": 138, "tooltip": "{np.title}  {np.artist}"},
+    {"type": "text", "x": 64, "y": 33, "text": "{np.artist}", "size": 11, "color": "$dim", "w": 138},
+    {"type": "text", "x": 64, "y": 33, "text": "Now Playing", "size": 11, "color": "$dim", "hideIf": "{np.app}"},
+    {"type": "ring", "x": 232, "y": 32, "radius": 17, "thickness": 3, "measure": "np", "color": "$accent", "bg": "$faint", "showIf": "{np.app}"},
+    {"type": "circle", "x": 232, "y": 32, "radius": 13, "hoverColor": "$hover", "onClick": "media:playpause", "tooltip": "Play / pause", "showIf": "{np.app}"},
+    {"type": "text", "x": 232.5, "y": 26, "text": "{np.playIcon}", "size": 12, "color": "$text", "align": "center", "font": "$icons", "showIf": "{np.app}"},
+    {"type": "circle", "x": 270, "y": 32, "radius": 15, "hoverColor": "$hover", "onClick": "media:next", "tooltip": "Next", "showIf": "{np.canNext}"},
+    {"type": "text", "x": 270, "y": 25, "text": "\uE893", "size": 14, "color": "$text", "align": "center", "font": "$icons", "showIf": "{np.canNext}"},
+    {"type": "rect", "x": 218, "y": 16, "w": 66, "h": 32, "radius": 16, "color": "$accent", "hoverColor": "$text", "onClick": "media:open", "tooltip": "Open Spotify", "showIf": "{np.hasSpotify}", "hideIf": "{np.app}"},
+    {"type": "text", "x": 251, "y": 23, "text": "Open", "size": 13, "color": "$onAccent", "weight": "semibold", "align": "center", "showIf": "{np.hasSpotify}", "hideIf": "{np.app}"}
+  ]
+}

@@ -2,4 +2,5 @@ Welcome to Perch!
 
 • Drag any widget to move it
 • Right-click a widget for options
-• Edit a skin.json and save – it reloads live
+• Click the Perch icon by the clock
+  to change colors and looks

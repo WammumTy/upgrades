@@ -1,32 +1,22 @@
 {
-  // Liquid Glass: place, temperature, conditions and a 3-day strip.
+  // Card: temperature, sky, high and low. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
   "title": "Weather",
   "look": "Card", "order": 1,
   "autoLoad": true,
-  "x": 24, "y": 232,
-  "width": 300, "height": 208,
-  "background": { "material": "glass", "radius": "$radius" },
+  "x": -624, "y": 240,
+  "width": 300, "height": 140,
+  "background": {"material": "glass", "radius": "$radius"},
 
   "measures": {
-    "weather": { "type": "weather", "latitude": "$latitude", "longitude": "$longitude", "units": "$units" }
+    "weather": {"type": "weather", "latitude": "$latitude", "longitude": "$longitude", "units": "$units"}
   },
 
   "elements": [
-    { "type": "text", "x": 22, "y": 18, "text": "$place", "size": 15, "weight": "semibold", "color": "$text" },
-    { "type": "text", "x": 22, "y": 32, "text": "{weather:0}\u00B0", "size": 56, "weight": "light", "color": "$text", "shadow": "$shadow" },
-    { "type": "text", "x": 278, "y": 22, "align": "right", "text": "{weather.glyph}", "font": "Segoe UI Symbol, Segoe Fluent Icons, Segoe MDL2 Assets", "size": 30, "color": "$text" },
-    { "type": "text", "x": 128, "y": 74, "align": "right", "w": 150, "text": "{weather.desc}", "size": 13, "weight": "semibold", "color": "$text" },
-    { "type": "text", "x": 128, "y": 94, "align": "right", "w": 150, "text": "H:{weather.high:0}\u00B0  L:{weather.low:0}\u00B0", "size": 12.5, "color": "$dim", "showIf": "{weather.loaded}" },
-
-    { "type": "rect", "x": 12, "y": 124, "w": 276, "h": 72, "radius": "$innerRadius", "color": "$fill" },
-    { "type": "text", "x": 58,  "y": 132, "align": "center", "text": "{weather.day1Name}", "size": 11.5, "weight": "bold", "color": "$dim" },
-    { "type": "text", "x": 58,  "y": 149, "align": "center", "text": "{weather.day1Glyph}", "font": "Segoe UI Symbol, Segoe Fluent Icons, Segoe MDL2 Assets", "size": 16, "color": "$text", "tooltip": "{weather.day1Desc}" },
-    { "type": "text", "x": 58,  "y": 172, "align": "center", "text": "{weather.day1High:0}\u00B0 / {weather.day1Low:0}\u00B0", "size": 11.5, "weight": "semibold", "color": "$text" },
-    { "type": "text", "x": 150, "y": 132, "align": "center", "text": "{weather.day2Name}", "size": 11.5, "weight": "bold", "color": "$dim" },
-    { "type": "text", "x": 150, "y": 149, "align": "center", "text": "{weather.day2Glyph}", "font": "Segoe UI Symbol, Segoe Fluent Icons, Segoe MDL2 Assets", "size": 16, "color": "$text", "tooltip": "{weather.day2Desc}" },
-    { "type": "text", "x": 150, "y": 172, "align": "center", "text": "{weather.day2High:0}\u00B0 / {weather.day2Low:0}\u00B0", "size": 11.5, "weight": "semibold", "color": "$text" },
-    { "type": "text", "x": 242, "y": 132, "align": "center", "text": "{weather.day3Name}", "size": 11.5, "weight": "bold", "color": "$dim" },
-    { "type": "text", "x": 242, "y": 149, "align": "center", "text": "{weather.day3Glyph}", "font": "Segoe UI Symbol, Segoe Fluent Icons, Segoe MDL2 Assets", "size": 16, "color": "$text", "tooltip": "{weather.day3Desc}" },
-    { "type": "text", "x": 242, "y": 172, "align": "center", "text": "{weather.day3High:0}\u00B0 / {weather.day3Low:0}\u00B0", "size": 11.5, "weight": "semibold", "color": "$text" }
+    {"type": "text", "x": 27, "y": 19, "text": "\uE707", "size": 14, "color": "$accent", "align": "center", "font": "$icons"},
+    {"type": "text", "x": 42, "y": 17, "text": "$place", "size": 13, "color": "$text", "weight": "semibold", "w": 130},
+    {"type": "text", "x": 280, "y": 19, "text": "{weather.desc}", "size": 11, "color": "$dim", "align": "right"},
+    {"type": "text", "x": 17, "y": 41, "text": "{weather:0}\u00B0", "size": 64, "color": "$text", "weight": "semibold"},
+    {"type": "text", "x": 280, "y": 48, "text": "{weather.glyph}", "size": 40, "color": "$accent", "align": "right", "font": "Segoe UI Symbol, Segoe Fluent Icons, Segoe MDL2 Assets"},
+    {"type": "text", "x": 280, "y": 106, "text": "H {weather.high:0}\u00B0   L {weather.low:0}\u00B0", "size": 13, "color": "$dim", "align": "right", "showIf": "{weather.loaded}"}
   ]
 }

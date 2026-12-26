@@ -27,8 +27,8 @@
       </Setter>
     </Style>
     <Style x:Key="Primary" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
-      <Setter Property="Background" Value="#FF5BC0F8"/>
-      <Setter Property="BorderBrush" Value="#FF5BC0F8"/>
+      <Setter Property="Background" Value="#FF64D2FF"/>
+      <Setter Property="BorderBrush" Value="#FF64D2FF"/>
       <Setter Property="Foreground" Value="#FF0B1016"/>
       <Setter Property="FontWeight" Value="SemiBold"/>
     </Style>
@@ -88,7 +88,7 @@
     <!-- 3. Working -->
     <StackPanel x:Name="WorkPage" Grid.Row="1" Visibility="Collapsed">
       <TextBlock x:Name="WorkTitle" Style="{StaticResource Heading}"/>
-      <ProgressBar x:Name="Progress" Height="6" Maximum="1" Margin="0,24,0,0" Background="#FF2A2E37" Foreground="#FF5BC0F8" BorderThickness="0"/>
+      <ProgressBar x:Name="Progress" Height="6" Maximum="1" Margin="0,24,0,0" Background="#FF2A2E37" Foreground="#FF64D2FF" BorderThickness="0"/>
     </StackPanel>
 
     <!-- 4. Uninstall -->

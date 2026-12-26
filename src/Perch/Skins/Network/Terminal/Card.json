@@ -1,0 +1,27 @@
+{
+  // Card: bars. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "Network",
+  "look": "Card", "order": 1,
+  "autoLoad": true,
+  "x": -312, "y": 316,
+  "width": 300, "height": 140,
+  "background": {"color": "$term", "radius": 6, "border": "$border"},
+
+  "measures": {
+    "down": {"type": "network", "direction": "in"},
+    "up": {"type": "network", "direction": "out"},
+    "net": {"type": "network"}
+  },
+
+  "elements": [
+    {"type": "text", "x": 16, "y": 14, "text": "user@desktop:~$ netstat", "size": 13, "color": "$dim", "font": "$mono"},
+    {"type": "text", "x": 16, "y": 46, "text": "down", "size": 13, "color": "$text", "font": "$mono"},
+    {"type": "bar", "x": 84, "y": 50, "w": 110, "h": 9, "measure": "down", "segments": 14, "gap": 2, "radius": 0, "color": "$text", "bg": "$faint", "warnAt": 101},
+    {"type": "text", "x": 284, "y": 46, "text": "{down}", "size": 13, "color": "$text", "font": "$mono", "align": "right"},
+    {"type": "text", "x": 16, "y": 72, "text": "up", "size": 13, "color": "$text", "font": "$mono"},
+    {"type": "bar", "x": 84, "y": 76, "w": 110, "h": 9, "measure": "up", "segments": 14, "gap": 2, "radius": 0, "color": "$text", "bg": "$faint", "warnAt": 101},
+    {"type": "text", "x": 284, "y": 72, "text": "{up}", "size": 13, "color": "$text", "font": "$mono", "align": "right"},
+    {"type": "text", "x": 16, "y": 98, "text": "received", "size": 13, "color": "$text", "font": "$mono"},
+    {"type": "text", "x": 284, "y": 98, "text": "{net.receivedTotal:bytes}", "size": 13, "color": "$text", "font": "$mono", "align": "right"}
+  ]
+}

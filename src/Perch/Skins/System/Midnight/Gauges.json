@@ -1,33 +1,28 @@
 {
-  // Car-dashboard style dials with needles.
+  // Gauges: dials with needles. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
   "title": "System",
-  "look": "Gauges", "order": 3,
-  "x": -324, "y": 186,
-  "width": 300, "height": 176,
-  "background": { "color": "$panel", "radius": 18, "border": "$border" },
+  "look": "Gauges", "order": 4,
+  "autoLoad": true,
+  "x": -312, "y": 164,
+  "width": 300, "height": 216,
+  "background": {"color": "$panel", "radius": 22, "border": "$border"},
 
   "measures": {
-    "cpu": { "type": "cpu" },
-    "mem": { "type": "memory" }
+    "cpu": {"type": "cpu"},
+    "mem": {"type": "memory"},
+    "up": {"type": "uptime"}
   },
 
   "elements": [
-    { "type": "ticks", "x": 80, "y": 96, "radius": 62, "count": 21, "start": 150, "sweep": 240, "length": 5, "thickness": 1.2,
-      "majorEvery": 5, "majorLength": 10, "majorThickness": 2.5 },
-    { "type": "ring", "x": 80, "y": 96, "radius": 50, "thickness": 4, "start": 150, "sweep": 240, "measure": "cpu",
-      "color": "$accent", "color2": "$accent2", "warnAt": 90 },
-    { "type": "hand", "x": 80, "y": 96, "start": 150, "sweep": 240, "measure": "cpu", "length": 44, "tail": 8, "thickness": 3,
-      "color": "$warn", "cap": 6, "capColor": "$text", "shadow": true },
-    { "type": "text", "x": 80, "y": 122, "align": "center", "text": "{cpu:0}%", "size": 20, "weight": "semibold" },
-    { "type": "text", "x": 80, "y": 148, "align": "center", "text": "CPU", "size": 11, "weight": "bold", "color": "$dim" },
-
-    { "type": "ticks", "x": 220, "y": 96, "radius": 62, "count": 21, "start": 150, "sweep": 240, "length": 5, "thickness": 1.2,
-      "majorEvery": 5, "majorLength": 10, "majorThickness": 2.5 },
-    { "type": "ring", "x": 220, "y": 96, "radius": 50, "thickness": 4, "start": 150, "sweep": 240, "measure": "mem",
-      "color": "$accent2", "color2": "$accent", "warnAt": 90 },
-    { "type": "hand", "x": 220, "y": 96, "start": 150, "sweep": 240, "measure": "mem", "length": 44, "tail": 8, "thickness": 3,
-      "color": "$warn", "cap": 6, "capColor": "$text", "shadow": true },
-    { "type": "text", "x": 220, "y": 122, "align": "center", "text": "{mem:0}%", "size": 20, "weight": "semibold" },
-    { "type": "text", "x": 220, "y": 148, "align": "center", "text": "RAM", "size": 11, "weight": "bold", "color": "$dim" }
+    {"type": "text", "x": 27, "y": 19, "text": "\uE950", "size": 14, "color": "$accent", "align": "center", "font": "$icons"},
+    {"type": "text", "x": 42, "y": 17, "text": "System", "size": 13, "color": "$text", "weight": "semibold", "w": 200},
+    {"type": "ticks", "x": 82, "y": 126, "radius": 58, "count": 25, "start": 150, "sweep": 240, "measure": "cpu", "length": 9, "thickness": 3, "color": "$faint", "activeColor": "$accent"},
+    {"type": "hand", "x": 82, "y": 126, "start": 150, "sweep": 240, "measure": "cpu", "length": 38, "tail": 6, "thickness": 2.5, "color": "$text", "cap": 5, "capColor": "$text"},
+    {"type": "text", "x": 82, "y": 148, "text": "{cpu:0}%", "size": 16, "color": "$text", "weight": "semibold", "align": "center"},
+    {"type": "text", "x": 82, "y": 176, "text": "CPU", "size": 11, "color": "$dim", "align": "center"},
+    {"type": "ticks", "x": 218, "y": 126, "radius": 58, "count": 25, "start": 150, "sweep": 240, "measure": "mem", "length": 9, "thickness": 3, "color": "$faint", "activeColor": "$accent2"},
+    {"type": "hand", "x": 218, "y": 126, "start": 150, "sweep": 240, "measure": "mem", "length": 38, "tail": 6, "thickness": 2.5, "color": "$text", "cap": 5, "capColor": "$text"},
+    {"type": "text", "x": 218, "y": 148, "text": "{mem:0}%", "size": 16, "color": "$text", "weight": "semibold", "align": "center"},
+    {"type": "text", "x": 218, "y": 176, "text": "Memory", "size": 11, "color": "$dim", "align": "center"}
   ]
 }

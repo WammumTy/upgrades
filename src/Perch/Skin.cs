@@ -149,6 +149,7 @@ sealed class Skin
                 var mp = p.For(o, $"measure \"{kv.Key}\"");
                 var m = Perch.Measure.Create(kv.Key, mp);
                 m.Setup(kv.Key, mp, this);
+                m.Signature = Vars.Expand(o.ToJsonString(), vars);
                 Measures[kv.Key] = m;
             }
         }
@@ -170,6 +171,19 @@ sealed class Skin
     }
 
     public Measure? Measure(string name) => Measures.TryGetValue(name, out var m) ? m : null;
+
+    /// <summary>Takes over the measures of the look this one replaces, so graphs keep their history and nothing is fetched twice.</summary>
+    public void TakeData(Skin from)
+    {
+        foreach (var (name, m) in Measures.ToList())
+        {
+            if (!from.Measures.TryGetValue(name, out var old) || old.Signature != m.Signature || old.Error != null) continue;
+            from.Measures.Remove(name);
+            m.Dispose();
+            old.MoveTo(this);
+            Measures[name] = old;
+        }
+    }
 
     public void Update(bool force)
     {

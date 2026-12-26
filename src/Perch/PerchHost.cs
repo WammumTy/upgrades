@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
-using System.Reflection;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Windows;
@@ -33,8 +32,8 @@ sealed class PerchHost(Application app)
 
     static readonly Dictionary<string, string> DefaultTheme = new(StringComparer.OrdinalIgnoreCase)
     {
-        ["accent"] = "#5BC0F8",
-        ["accent2"] = "#A78BFA",
+        ["accent"] = "#64D2FF",
+        ["accent2"] = "#B9EBFF",
         ["warn"] = "#FF6B6B",
         ["text"] = "#F4F6FA",
         ["dim"] = "#A6D5DCE6",
@@ -62,9 +61,14 @@ sealed class PerchHost(Application app)
         Directory.CreateDirectory(Paths.Skins);
         bool firstRun = !AppSettings.Exists;
         Settings = AppSettings.Load();
+        Settings.Version = AppSettings.CurrentVersion;
         LoadTheme();
         CreateTray();
-        WallpaperBackdrop.Changed += () => { foreach (var w in windows.Values) w.UpdateBackdrop(); };
+        WallpaperBackdrop.Changed += () =>
+        {
+            foreach (var w in windows.Values) w.UpdateBackdrop();
+            if (AccentChoice == Accent.Wallpaper) ReloadAll();
+        };
 
         foreach (var name in SkinFolders())
         {
@@ -78,14 +82,14 @@ sealed class PerchHost(Application app)
             if (st.Loaded) LoadSkin(name);
         }
 
+        SystemEvents.DisplaySettingsChanged += (_, _) => app.Dispatcher.BeginInvoke(ScreensChanged);
         StartWatcher();
         SaveSoon();
-        Log.Info($"Perch started with {windows.Count} skin(s) from {Paths.Skins}");
+        Log.Info($"Perch started with {windows.Count} widget(s) from {Paths.Skins}");
 
-        if (firstRun)
-            Notify("Perch is running", "Drag widgets to move them. Right-click a widget or this tray icon for options. Click the Weather widget to set your city.");
-        else if (windows.Count == 0)
-            Notify("Perch is running", "No skins are loaded. Click the tray icon \u2192 Skins to load one.");
+        if (firstRun) OpenPerch();
+        else if (windows.Count == 0) Notify("Perch is running", "No widgets are on. Click this icon to pick some.");
+        else if (Hidden) Notify("Your widgets are hidden", "Click this icon and choose Show all to bring them back.");
     }
 
     public void Shutdown()
@@ -95,9 +99,31 @@ sealed class PerchHost(Application app)
         Settings.Save();
     }
 
+    /// <summary>Windows is shutting down or signing out: save now, and don't take the closing windows for widgets being turned off.</summary>
+    public void EndSession()
+    {
+        exiting = true;
+        Settings.Save();
+    }
+
+    DispatcherTimer? screensTimer;
+
+    /// <summary>A monitor came, went or changed: put every widget back where it was saved, if that place exists again.</summary>
+    void ScreensChanged()
+    {
+        if (screensTimer == null)
+        {
+            screensTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1.5) }; // Windows moves windows around itself first
+            screensTimer.Tick += (_, _) => { screensTimer.Stop(); if (!exiting) foreach (var w in windows.Values) w.Place(); };
+        }
+        screensTimer.Stop();
+        screensTimer.Start();
+    }
+
     public void Exit()
     {
         exiting = true;
+        perchWindow?.Close();
         Settings.Save();
         foreach (var w in windows.Values.ToList()) w.CloseQuietly();
         windows.Clear();
@@ -117,7 +143,7 @@ sealed class PerchHost(Application app)
             .ToList();
     }
 
-    SkinState StateFor(string name)
+    public SkinState StateFor(string name)
     {
         if (!Settings.Skins.TryGetValue(name, out var st)) Settings.Skins[name] = st = new SkinState();
         return st;
@@ -133,11 +159,12 @@ sealed class PerchHost(Application app)
     }
 
     /// <summary>The variables a skin is built with under a theme.</summary>
-    public static Dictionary<string, string> VariablesFor(IReadOnlyDictionary<string, string> baseVars, ThemeInfo? t, bool clearGlass)
+    public static Dictionary<string, string> VariablesFor(IReadOnlyDictionary<string, string> baseVars, ThemeInfo? t, AppSettings settings)
     {
         var d = new Dictionary<string, string>(baseVars, StringComparer.OrdinalIgnoreCase);
         if (t != null) foreach (var kv in t.Vars) d[kv.Key] = kv.Value;
-        if (clearGlass) d["glassVariant"] = "clear";
+        if (settings.ClearGlass) d["glassVariant"] = "clear";
+        Accent.Apply(d, t, Accent.IsMono(t) ? settings.TerminalAccent : settings.Accent);
         return d;
     }
 
@@ -153,6 +180,8 @@ sealed class PerchHost(Application app)
         var errors = new List<string>();
         themes = Themes.Load(errors);
         if (errors.Count > 0) Notify("A theme file has an error", string.Join("\n", errors), warning: true);
+        Ui.Apply(VariablesFor(baseVars, CurrentTheme, Settings));
+        if (tray != null) { var old = tray.Icon; tray.Icon = Menus.CreateTrayIcon(); old?.Dispose(); }
     }
 
     ThemeInfo? FindTheme(string? id) =>
@@ -163,14 +192,14 @@ sealed class PerchHost(Application app)
 
     ResolvedLook? Resolve(string name, SkinState st) =>
         LookResolver.Resolve(Path.Combine(Paths.Skins, name), ThemeOf(st), themes, st.Looks, st.Look);
-    public void LoadSkin(string name)
+    public void LoadSkin(string name, bool fresh = false)
     {
         var folder = Path.Combine(Paths.Skins, name);
         var state = StateFor(name);
         state.Loaded = true;
 
         var look = Resolve(name, state);
-        var vars = VariablesFor(baseVars, look?.Theme ?? ThemeOf(state), Settings.ClearGlass);
+        var vars = VariablesFor(baseVars, look?.Theme ?? ThemeOf(state), Settings);
 
         Skin skin;
         try
@@ -185,11 +214,13 @@ sealed class PerchHost(Application app)
             skin = Skin.Error(name, folder, msg, vars, look != null ? Path.Combine(folder, look.RelPath) : null);
         }
 
-        windows.TryGetValue(name, out var old);
-        var w = new SkinWindow(this, skin, state);
-        windows[name] = w;
-        w.Show();
-        old?.CloseQuietly();
+        if (windows.TryGetValue(name, out var old)) old.Swap(skin, keepData: !fresh); // in place: no flicker, graphs keep their history
+        else
+        {
+            var w = new SkinWindow(this, skin, state);
+            windows[name] = w;
+            if (!Hidden) w.Show();
+        }
         SaveSoon();
     }
 
@@ -198,14 +229,29 @@ sealed class PerchHost(Application app)
         if (windows.Remove(name, out var w)) w.CloseQuietly();
         StateFor(name).Loaded = false;
         SaveSoon();
+        Changed?.Invoke();
     }
 
-    void SetLook(string name, ResolvedLook current, LookInfo pick)
+    public void SetLook(string name, ResolvedLook current, LookInfo pick)
     {
         var st = StateFor(name);
-        if (current.Folder != null) st.Looks[current.Folder] = Path.GetFileName(pick.RelPath);
+        if (current.Folder != null)
+        {
+            var file = Path.GetFileName(pick.RelPath);
+            st.Looks[current.Folder] = file;
+            UseIn(name, st, file); // the same size in the other themes too
+        }
         else st.Look = pick.RelPath.Equals("skin.json", StringComparison.OrdinalIgnoreCase) ? null : pick.RelPath;
-        LoadSkin(name);
+        if (windows.ContainsKey(name)) Relayout(() => LoadSkin(name));
+        SaveSoon();
+        Changed?.Invoke();
+    }
+
+    static void UseIn(string name, SkinState st, string file)
+    {
+        var folder = Path.Combine(Paths.Skins, name);
+        foreach (var f in Themes.FoldersIn(folder))
+            if (File.Exists(Path.Combine(folder, f, file))) st.Looks[f] = file;
     }
 
     /// <summary>Menu items for every sub-look of the widget's current theme, the shown one checked.</summary>
@@ -229,62 +275,178 @@ sealed class PerchHost(Application app)
         ReloadAll();
     }
 
-    /// <summary>"Theme" submenu: every theme, plus the clear-glass switch.</summary>
-    WF.ToolStripMenuItem ThemeMenu()
-    {
-        var menu = new WF.ToolStripMenuItem("Theme");
-        var current = FindTheme(Settings.Theme) ?? themes.FirstOrDefault();
-        foreach (var t in themes)
-        {
-            var id = t.Id;
-            var item = Menus.Item(t.Name, () => SetGlobalTheme(id), current == t);
-            if (t.Description.Length > 0) item.ToolTipText = t.Description;
-            menu.DropDownItems.Add(item);
-        }
-        if (themes.Count == 0) menu.DropDownItems.Add(Menus.Item("(no themes in Skins\\_themes)", () => { }, enabled: false));
-        menu.DropDownItems.Add(new WF.ToolStripSeparator());
-        menu.DropDownItems.Add(Menus.Item("Clear glass (more see-through)", () =>
-        {
-            Settings.ClearGlass = !Settings.ClearGlass;
-            SaveSoon();
-            ReloadAll();
-        }, Settings.ClearGlass));
-        menu.DropDownItems.Add(Menus.Item("Edit this theme…", () => OpenInEditor(current?.File ?? Paths.Theme)));
-        return menu;
-    }
-
-    /// <summary>Per-widget theme: follow the others, or use a specific theme just here.</summary>
-    WF.ToolStripMenuItem WidgetThemeMenu(string name)
-    {
-        var st = StateFor(name);
-        var global = FindTheme(Settings.Theme) ?? themes.FirstOrDefault();
-        var menu = new WF.ToolStripMenuItem("Theme");
-        menu.DropDownItems.Add(Menus.Item($"Same as other widgets ({global?.Name ?? "none"})", () => { st.Theme = null; LoadSkin(name); }, st.Theme == null));
-        menu.DropDownItems.Add(new WF.ToolStripSeparator());
-        foreach (var t in themes)
-        {
-            var id = t.Id;
-            menu.DropDownItems.Add(Menus.Item(t.Name, () => { st.Theme = id; LoadSkin(name); },
-                st.Theme != null && st.Theme.Equals(id, StringComparison.OrdinalIgnoreCase)));
-        }
-        return menu;
-    }
     void ToggleSkin(string name)
     {
-        if (windows.ContainsKey(name)) UnloadSkin(name);
-        else LoadSkin(name);
+        if (windows.ContainsKey(name)) { UnloadSkin(name); return; }
+        if (Hidden) SetHidden(false);
+        LoadSkin(name);
+        Changed?.Invoke();
     }
 
-    void ReloadAll()
+    void ReloadAll() => Reload(false);
+
+    void Reload(bool fresh)
     {
         LoadTheme();
-        foreach (var name in windows.Keys.ToList()) LoadSkin(name);
+        Relayout(() => { foreach (var name in windows.Keys.ToList()) LoadSkin(name, fresh); });
+        Changed?.Invoke();
     }
 
-    void ResetPositions()
+    // ---------------------------------------------------------------- what the Perch window uses
+
+    PerchWindow? perchWindow;
+
+    /// <summary>Something the Perch window shows has changed.</summary>
+    public event Action? Changed;
+
+    public bool Hidden { get => Settings.Hidden; private set => Settings.Hidden = value; }
+    public int OnCount => windows.Count;
+    public IReadOnlyList<ThemeInfo> ThemeList => themes;
+    public ThemeInfo? CurrentTheme => FindTheme(Settings.Theme) ?? themes.FirstOrDefault();
+    public string AccentChoice => Accent.IsMono(CurrentTheme) ? Settings.TerminalAccent : Settings.Accent;
+    public Color AccentColor => Accent.Resolve(AccentChoice, CurrentTheme, CurrentTheme?.Vars ?? baseVars);
+
+    public void OpenPerch(string? widget = null, SD.Point? near = null)
+    {
+        if (perchWindow is not { Leaving: false })
+        {
+            var w = perchWindow = new PerchWindow(this, near);
+            w.Closed += (_, _) =>
+            {
+                popupGone = Environment.TickCount64;
+                if (perchWindow == w) perchWindow = null;
+            };
+            if (widget != null) w.Go("Widgets", widget);
+            w.Show();
+        }
+        else if (widget != null) perchWindow.Go("Widgets", widget);
+        perchWindow!.Activate();
+    }
+
+    long popupGone;
+    bool wasOpen;
+
+    /// <summary>"NowPlaying" → "Now Playing".</summary>
+    public static string DisplayName(string name) => System.Text.RegularExpressions.Regex.Replace(name, "(?<=[a-z])(?=[A-Z])", " ");
+
+    public bool IsOn(string name) => windows.ContainsKey(name);
+    public ResolvedLook? LookOf(string name) => Resolve(name, StateFor(name));
+    public void Toggle(string name) => ToggleSkin(name);
+    public void RefreshAll() => Reload(true);
+
+    /// <summary>A widget that isn't on the desktop, for previews. Without a look: its Card in that theme.</summary>
+    public Skin MakeSkin(string name, string? look, ThemeInfo? theme)
+    {
+        var folder = Path.Combine(Paths.Skins, name);
+        var vars = VariablesFor(baseVars, theme, Settings);
+        try
+        {
+            look ??= LookResolver.Resolve(folder, theme, themes, null, null)?.RelPath ?? throw new SkinException("No looks found");
+            return Skin.Load(folder, vars, look, theme);
+        }
+        catch (Exception ex) { return Skin.Error(name, folder, ex.Message, vars); }
+    }
+
+    /// <summary>Applies a widget's lock, layer, opacity and mouse setting.</summary>
+    public void ApplyState(string name)
+    {
+        if (windows.TryGetValue(name, out var w))
+        {
+            w.ApplyLayer();
+            w.ApplyClickThrough();
+            w.Opacity = Math.Clamp(w.State.Opacity, 0.05, 1);
+        }
+        SaveSoon();
+        Changed?.Invoke();
+    }
+
+    public void SetTheme(string id) => SetGlobalTheme(id);
+
+    public void SetAccent(string choice)
+    {
+        if (Accent.IsMono(CurrentTheme)) Settings.TerminalAccent = choice; else Settings.Accent = choice;
+        SaveSoon();
+        ReloadAll();
+    }
+
+    public void SetClearGlass(bool on)
+    {
+        Settings.ClearGlass = on;
+        SaveSoon();
+        ReloadAll();
+    }
+
+    /// <summary>The look every widget on the desktop has, or null if they differ.</summary>
+    public string? CommonLook()
+    {
+        var looks = windows.Values.Where(w => w.Skin.Theme != null && !w.Skin.IsError).Select(w => Path.GetFileNameWithoutExtension(w.Skin.File)).Distinct().ToList();
+        return looks.Count == 1 ? looks[0] : null;
+    }
+
+    /// <summary>Slim, Card or Large for every widget.</summary>
+    public void SetSize(string look)
+    {
+        foreach (var name in SkinFolders()) UseIn(name, StateFor(name), look + ".json");
+        if (!Relayout(() => { foreach (var name in windows.Keys.ToList()) LoadSkin(name); })) ArrangeNeatly();
+        SaveSoon();
+        Changed?.Invoke();
+    }
+
+    public void ArrangeNeatly()
+    {
+        var boxes = windows.Select(w => new Layout.Box(w.Key, w.Value.Area, w.Value.Area.Size)).ToList();
+        if (boxes.Count == 0) return;
+        Layout.Arrange(boxes, Settings.SnapGap, Layout.Screens());
+        foreach (var b in boxes) windows[b.Name].MoveTo(b.At);
+        SaveSoon();
+    }
+
+    /// <summary>Runs something that may change widget heights, then keeps stacked widgets stacked. False if they no longer fit.</summary>
+    bool Relayout(Action change)
+    {
+        var before = windows.ToDictionary(w => w.Key, w => w.Value.Area);
+        change();
+        var boxes = windows.Where(w => before.ContainsKey(w.Key)).Select(w => new Layout.Box(w.Key, before[w.Key], w.Value.Area.Size)).ToList();
+        if (boxes.All(b => b.Was.Size == b.Size)) return true;
+        bool fits = Layout.Restack(boxes, Settings.SnapGap, Layout.Screens());
+        foreach (var b in boxes) if (b.At != b.Was.Location) windows[b.Name].MoveTo(b.At);
+        return fits;
+    }
+
+    public bool AllLocked => windows.Count > 0 && windows.Values.All(w => w.State.Locked);
+
+    public void LockAll(bool on)
+    {
+        foreach (var st in Settings.Skins.Values) st.Locked = on;
+        SaveSoon();
+    }
+
+    public void SetHidden(bool hide)
+    {
+        Hidden = hide;
+        foreach (var w in windows.Values)
+            if (hide) w.Hide();
+            else { w.Show(); w.ApplyLayer(); }
+        SaveSoon();
+        Changed?.Invoke();
+    }
+
+    public string? WeatherPlace()
+    {
+        try
+        {
+            var file = Path.Combine(Paths.Skins, "Weather", "_variables.json");
+            return File.Exists(file) && Json.ParseFile(file) is JsonObject o && Json.AsString(o["latitude"]).Length > 0 ? Json.AsString(o["place"]) : null;
+        }
+        catch (Exception) { return null; }
+    }
+
+    public void ResetPositions()
     {
         foreach (var st in Settings.Skins.Values) { st.X = null; st.Y = null; }
-        ReloadAll();
+        LoadTheme();
+        foreach (var name in windows.Keys.ToList()) { LoadSkin(name); windows[name].Place(); }
+        SaveSoon();
     }
 
     /// <summary>A window closed without us asking: Alt+F4 means unload; otherwise (e.g. Explorer restarted) bring it back.</summary>
@@ -292,13 +454,13 @@ sealed class PerchHost(Application app)
     {
         if (exiting || !windows.TryGetValue(w.SkinName, out var current) || current != w) return;
         windows.Remove(w.SkinName);
-        if (userClosed) { StateFor(w.SkinName).Loaded = false; SaveSoon(); return; }
+        if (userClosed) { StateFor(w.SkinName).Loaded = false; SaveSoon(); Changed?.Invoke(); return; }
         var t = new DispatcherTimer { Interval = TimeSpan.FromSeconds(2) };
         t.Tick += (_, _) => { t.Stop(); if (!exiting && !windows.ContainsKey(w.SkinName)) LoadSkin(w.SkinName); };
         t.Start();
     }
 
-    void CreateSkin()
+    public void CreateSkin()
     {
         int n = 1;
         string name;
@@ -307,14 +469,15 @@ sealed class PerchHost(Application app)
         Directory.CreateDirectory(folder);
         File.WriteAllText(Path.Combine(folder, "skin.json"), NewSkinTemplate);
         LoadSkin(name);
+        Changed?.Invoke();
         OpenInEditor(Path.Combine(folder, "skin.json"));
     }
 
     const string NewSkinTemplate = """
         {
-          // Your new Perch skin. Save this file and the widget updates instantly.
+          // Your new Perch widget. Save this file and the widget updates instantly.
           // Full reference: README.md next to Perch.exe.
-          "title": "My Skin",
+          "title": "My Widget",
           "width": 260,
           "height": 120,
           "background": { "color": "$panel", "radius": 14, "border": "$border" },
@@ -345,7 +508,15 @@ sealed class PerchHost(Application app)
         double py = s.DefaultY is double dy ? (dy >= 0 ? wa.Top + dy : wa.Bottom + dy) : wa.Top + 40 + 30 * cascade;
         px = Math.Clamp(px, wa.Left, Math.Max(wa.Left, wa.Right - s.Width));
         py = Math.Clamp(py, wa.Top, Math.Max(wa.Top, wa.Bottom - s.Height));
-        return new Point(px, py);
+        var taken = windows.Values.Where(w => w.State != st && w.State.X != null).Select(w => w.Area).ToList();
+        var spot = Layout.FreeSpot(new Rect(px, py, s.Width, s.Height), taken, wa, Settings.SnapGap);
+        if (st.X == null || st.Y == null)
+        {
+            st.X = Math.Round(spot.X); // remember it, so it stays there when other widgets come and go
+            st.Y = Math.Round(spot.Y);
+        }
+        // else it belongs on a monitor that isn't connected right now: only borrow this spot
+        return spot;
     }
 
     /// <summary>Nudges a widget fully inside the screen it's mostly on (e.g. after switching to a bigger look).</summary>
@@ -418,20 +589,22 @@ sealed class PerchHost(Application app)
     // ---------------------------------------------------------------- actions
 
     /// <summary>Runs an element's onClick: a program, file, folder, URL, "media:next", or "perch:refresh".</summary>
-    public void RunAction(string action, Skin skin)
+    /// <param name="at">How far along the clicked element the mouse was, 0..1 (used by "media:seek").</param>
+    public void RunAction(string action, Skin skin, double at = 0)
     {
         var a = action.Trim();
         if (a.Length == 0) return;
         if (a.StartsWith("media:", StringComparison.OrdinalIgnoreCase))
         {
-            MediaMeasure.Command(a[6..].Trim().ToLowerInvariant());
+            var media = skin.Measures.Values.OfType<MediaMeasure>().FirstOrDefault();
+            MediaMeasure.Command(a[6..].Trim().ToLowerInvariant(), media?.App, media?.Shown, at);
             return;
         }
         if (a.StartsWith("perch:", StringComparison.OrdinalIgnoreCase))
         {
             var cmd = a[6..].Trim();
             var lower = cmd.ToLowerInvariant();
-            if (lower == "refresh") LoadSkin(skin.Name);
+            if (lower == "refresh") LoadSkin(skin.Name, fresh: true);
             else if (lower == "refreshall") ReloadAll();
             else if (lower == "unload") UnloadSkin(skin.Name);
             else if (lower == "edit") OpenInEditor(skin.File);
@@ -457,7 +630,7 @@ sealed class PerchHost(Application app)
         Shell(file, args);
     }
 
-    void Shell(string target, string args = "")
+    public void Shell(string target, string args = "")
     {
         try
         {
@@ -470,7 +643,7 @@ sealed class PerchHost(Application app)
         }
     }
 
-    void OpenInEditor(string path)
+    public void OpenInEditor(string path)
     {
         if (path == Paths.Theme && !File.Exists(path))
             File.WriteAllText(path, JsonSerializer.Serialize(DefaultTheme, new JsonSerializerOptions { WriteIndented = true }));
@@ -491,7 +664,7 @@ sealed class PerchHost(Application app)
     {
         if (locationDialog != null) { locationDialog.Activate(); return; }
         locationDialog = new LocationDialog(Path.Combine(Paths.Skins, "Weather", "_variables.json"));
-        locationDialog.Closed += (_, _) => locationDialog = null;
+        locationDialog.Closed += (_, _) => { locationDialog = null; Changed?.Invoke(); };
         locationDialog.Show();
         locationDialog.Activate();
     }
@@ -502,7 +675,7 @@ sealed class PerchHost(Application app)
     {
         if (saveTimer == null)
         {
-            saveTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(500) };
+            saveTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(150) };
             saveTimer.Tick += (_, _) => { saveTimer.Stop(); Settings.Save(); };
         }
         saveTimer.Stop();
@@ -511,7 +684,7 @@ sealed class PerchHost(Application app)
 
     const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
 
-    static bool StartWithWindows
+    public static bool StartWithWindows
     {
         get
         {
@@ -573,6 +746,7 @@ sealed class PerchHost(Application app)
             if (ext is ".json" or ".png" or ".jpg" or ".jpeg" or ".gif" or ".bmp" or ".ico") names.Add(parts[0]);
         }
         if (all) { ReloadAll(); return; }
+        foreach (var n in names.Except(windows.Keys, StringComparer.OrdinalIgnoreCase).ToList()) { Changed?.Invoke(); break; }
         foreach (var n in names)
             if (windows.ContainsKey(n) && Themes.IsSkinFolder(Path.Combine(Paths.Skins, n))) LoadSkin(n);
     }
@@ -582,25 +756,31 @@ sealed class PerchHost(Application app)
     void CreateTray()
     {
         trayMenu = new WF.ContextMenuStrip();
+        Menus.Style(trayMenu);
         trayMenu.Opening += (_, _) =>
         {
             Clear(trayMenu.Items);
-            trayMenu.Items.Add(Menus.Header("Perch"));
-            AddMainItems(trayMenu.Items);
+            trayMenu.Items.Add(Menus.Item("Open Perch", () => OpenPerch()));
+            trayMenu.Items.Add(Menus.Item(Hidden ? "Show all widgets" : "Hide all widgets", () => SetHidden(!Hidden)));
+            trayMenu.Items.Add(new WF.ToolStripSeparator());
+            trayMenu.Items.Add(Menus.Item("Exit", Exit));
         };
         trayMenu.Items.Add("…"); // Opening is only raised for a non-empty menu
 
         tray = new WF.NotifyIcon
         {
             Icon = Menus.CreateTrayIcon(),
-            Text = "Perch – desktop widgets",
+            Text = "Perch",
             ContextMenuStrip = trayMenu,
             Visible = true,
         };
+        // Clicking the icon while the popup is open already makes it leave (it lost the focus), so that click must not open it again.
+        tray.MouseDown += (_, _) => wasOpen = perchWindow != null || Environment.TickCount64 - popupGone < 200;
         tray.MouseUp += (_, e) =>
         {
             if (e.Button != WF.MouseButtons.Left) return;
-            typeof(WF.NotifyIcon).GetMethod("ShowContextMenu", BindingFlags.Instance | BindingFlags.NonPublic)?.Invoke(tray, null);
+            if (!wasOpen) OpenPerch(near: WF.Cursor.Position);
+            else perchWindow?.Dismiss();
         };
     }
 
@@ -611,88 +791,31 @@ sealed class PerchHost(Application app)
         foreach (var i in old) i.Dispose();
     }
 
-    void AddMainItems(WF.ToolStripItemCollection items)
-    {
-        items.Add(ThemeMenu());
-        var skins = new WF.ToolStripMenuItem("Widgets");
-        foreach (var n in SkinFolders())
-        {
-            var name = n;
-            bool loaded = windows.TryGetValue(name, out var win);
-            var looks = LookItems(name).ToList();
-            if (looks.Count <= 1)
-            {
-                skins.DropDownItems.Add(Menus.Item(name, () => ToggleSkin(name), loaded));
-                continue;
-            }
-            // Widgets with several looks get a submenu: show/hide plus every look of the current theme.
-            var sub = new WF.ToolStripMenuItem(loaded ? $"{name}  \u00B7  {win!.Skin.Look}" : name) { Checked = loaded };
-            sub.DropDownItems.Add(Menus.Item(loaded ? "Hide" : "Show", () => ToggleSkin(name)));
-            sub.DropDownItems.Add(new WF.ToolStripSeparator());
-            sub.DropDownItems.AddRange(looks.ToArray());
-            skins.DropDownItems.Add(sub);
-        }        if (skins.DropDownItems.Count == 0) skins.DropDownItems.Add(Menus.Item("(no skins found)", () => { }, enabled: false));
-        items.Add(skins);
-        items.Add(Menus.Item("Refresh all", ReloadAll));
-        items.Add(Menus.Item("Reset positions", ResetPositions));
-        if (windows.Values.Any(w => w.State.ClickThrough))
-            items.Add(Menus.Item("Turn off click-through", () =>
-            {
-                foreach (var w in windows.Values) { w.State.ClickThrough = false; w.ApplyClickThrough(); }
-                SaveSoon();
-            }));
-        items.Add(Menus.Item("Set weather location…", SetWeatherLocation, enabled: Directory.Exists(Path.Combine(Paths.Skins, "Weather"))));
-        items.Add(new WF.ToolStripSeparator());
-        items.Add(Menus.Item("Create new skin…", CreateSkin));
-        items.Add(Menus.Item("Edit shared colors…", () => OpenInEditor(Paths.Theme)));
-        items.Add(Menus.Item("Open skins folder", () => Shell(Paths.Skins)));
-        items.Add(new WF.ToolStripSeparator());
-        items.Add(Menus.Item("Snap to edges", () => { Settings.Snap = !Settings.Snap; SaveSoon(); }, Settings.Snap));
-        items.Add(Menus.Item("Start with Windows", () => StartWithWindows = !StartWithWindows, StartWithWindows));
-        items.Add(new WF.ToolStripSeparator());
-        items.Add(Menus.Item("Exit Perch", Exit));
-    }
-
     public void ShowSkinMenu(SkinWindow w)
     {
-        skinMenu ??= new WF.ContextMenuStrip();
+        if (skinMenu == null) Menus.Style(skinMenu = new WF.ContextMenuStrip());
         Clear(skinMenu.Items);
         var st = w.State;
         var name = w.SkinName;
 
-        void SetLayer(string layer) { st.Layer = layer; w.ApplyLayer(); SaveSoon(); }
-        void SetOpacity(double o) { st.Opacity = o; w.Opacity = o; SaveSoon(); }
+        void SetLayer(string layer) { st.Layer = layer; ApplyState(name); }
+        void SetOpacity(double o) { st.Opacity = o; ApplyState(name); }
 
-        skinMenu.Items.Add(Menus.Header(w.Skin.Title));
+        skinMenu.Items.Add(Menus.Header(DisplayName(name)));
         var lookItems = LookItems(name).ToArray();
         if (lookItems.Length > 1) skinMenu.Items.Add(Menus.Sub("Look", lookItems));
-        if (themes.Count > 1) skinMenu.Items.Add(WidgetThemeMenu(name));
-        skinMenu.Items.Add(Menus.Item("Lock position", () => { st.Locked = !st.Locked; SaveSoon(); }, st.Locked));
         skinMenu.Items.Add(Menus.Sub("Layer",
-            Menus.Item("On desktop (behind windows)", () => SetLayer("desktop"), st.Layer is not ("normal" or "topmost")),
+            Menus.Item("Behind windows", () => SetLayer("desktop"), st.Layer is not ("normal" or "topmost")),
             Menus.Item("Normal", () => SetLayer("normal"), st.Layer == "normal"),
             Menus.Item("Always on top", () => SetLayer("topmost"), st.Layer == "topmost")));
         skinMenu.Items.Add(Menus.Sub("Opacity",
             new[] { 1.0, 0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3, 0.2 }
                 .Select(o => (WF.ToolStripItem)Menus.Item($"{o * 100:0}%", () => SetOpacity(o), Math.Abs(st.Opacity - o) < 0.01))
                 .ToArray()));
-        skinMenu.Items.Add(Menus.Item("Click-through", () =>
-        {
-            st.ClickThrough = !st.ClickThrough;
-            w.ApplyClickThrough();
-            SaveSoon();
-            if (st.ClickThrough)
-                Notify("Click-through is on", $"{w.Skin.Title} now ignores the mouse. Use the tray icon \u2192 \"Turn off click-through\" to undo.");
-        }, st.ClickThrough));
+        skinMenu.Items.Add(Menus.Item("Lock position", () => { st.Locked = !st.Locked; ApplyState(name); }, st.Locked));
         skinMenu.Items.Add(new WF.ToolStripSeparator());
-        skinMenu.Items.Add(Menus.Item("Refresh", () => LoadSkin(name)));
-        skinMenu.Items.Add(Menus.Item("Edit this look…", () => OpenInEditor(w.Skin.File)));
-        skinMenu.Items.Add(Menus.Item("Open skin folder", () => Shell(w.Skin.Folder)));
-        skinMenu.Items.Add(Menus.Item("Unload", () => UnloadSkin(name)));
-        skinMenu.Items.Add(new WF.ToolStripSeparator());
-        var more = new WF.ToolStripMenuItem("Perch");
-        AddMainItems(more.DropDownItems);
-        skinMenu.Items.Add(more);
+        skinMenu.Items.Add(Menus.Item("Turn off this widget", () => UnloadSkin(name)));
+        skinMenu.Items.Add(Menus.Item("More options…", () => OpenPerch(name)));
 
         w.Activate();
         skinMenu.Show(WF.Cursor.Position);

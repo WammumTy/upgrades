@@ -1,0 +1,20 @@
+{
+  // Card: two columns. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "Launcher",
+  "look": "Card", "order": 1,
+  "x": -936, "y": 12,
+  "width": 300, "height": 140,
+  "background": {"color": "$term", "radius": 6, "border": "$border"},
+
+  "elements": [
+    {"type": "text", "x": 16, "y": 14, "text": "user@desktop:~$ ls ~", "size": 13, "color": "$dim", "font": "$mono"},
+    {"type": "text", "x": 16, "y": 42, "text": "docs/", "size": 13, "color": "$text", "font": "$mono", "onClick": "shell:Personal", "tooltip": "Documents", "hoverColor": "#FFFFFFFF", "weight": "bold"},
+    {"type": "text", "x": 156, "y": 42, "text": "downloads/", "size": 13, "color": "$text", "font": "$mono", "onClick": "shell:Downloads", "tooltip": "Downloads", "hoverColor": "#FFFFFFFF", "weight": "bold"},
+    {"type": "text", "x": 16, "y": 64, "text": "pictures/", "size": 13, "color": "$text", "font": "$mono", "onClick": "shell:My Pictures", "tooltip": "Pictures", "hoverColor": "#FFFFFFFF", "weight": "bold"},
+    {"type": "text", "x": 156, "y": 64, "text": "pc/", "size": 13, "color": "$text", "font": "$mono", "onClick": "shell:MyComputerFolder", "tooltip": "This PC", "hoverColor": "#FFFFFFFF", "weight": "bold"},
+    {"type": "text", "x": 16, "y": 86, "text": "calc/", "size": 13, "color": "$text", "font": "$mono", "onClick": "calc.exe", "tooltip": "Calculator", "hoverColor": "#FFFFFFFF", "weight": "bold"},
+    {"type": "text", "x": 156, "y": 86, "text": "term/", "size": 13, "color": "$text", "font": "$mono", "onClick": "wt.exe", "tooltip": "Terminal", "hoverColor": "#FFFFFFFF", "weight": "bold"},
+    {"type": "text", "x": 16, "y": 108, "text": "settings/", "size": 13, "color": "$text", "font": "$mono", "onClick": "ms-settings:", "tooltip": "Settings", "hoverColor": "#FFFFFFFF", "weight": "bold"},
+    {"type": "text", "x": 156, "y": 108, "text": "trash/", "size": 13, "color": "$text", "font": "$mono", "onClick": "shell:RecycleBinFolder", "tooltip": "Recycle Bin", "hoverColor": "#FFFFFFFF", "weight": "bold"}
+  ]
+}

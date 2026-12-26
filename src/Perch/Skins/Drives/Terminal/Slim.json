@@ -1,0 +1,19 @@
+{
+  // Slim: one line. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "Drives",
+  "look": "Slim", "order": 2,
+  "x": -624, "y": 392,
+  "width": 300, "height": 64,
+  "background": {"color": "$term", "radius": 6, "border": "$border"},
+
+  "measures": {
+    "c": {"type": "disk", "drive": "C:"},
+    "d": {"type": "disk", "drive": "D:"}
+  },
+
+  "elements": [
+    {"type": "text", "x": 16, "y": 12, "text": "$ df", "size": 13, "color": "$dim", "font": "$mono"},
+    {"type": "text", "x": 16, "y": 33, "text": "C: {c:0}%  D: {d:0}%", "size": 13, "color": "$text", "font": "$mono", "w": 268, "weight": "bold", "showIf": "{d.present}"},
+    {"type": "text", "x": 16, "y": 33, "text": "C: {c:0}% used", "size": 13, "color": "$text", "font": "$mono", "weight": "bold", "hideIf": "{d.present}"}
+  ]
+}

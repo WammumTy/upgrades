@@ -9,6 +9,10 @@ using System.Net.NetworkInformation;
 using System.Runtime.InteropServices;
 using System.Text.Json.Nodes;
 using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using Windows.Media;
 using Windows.Media.Control;
 
 namespace Perch;
@@ -74,6 +78,11 @@ abstract class Measure
             _ => throw new SkinException($"measure \"{name}\": unknown type \"{type}\". Available: cpu, memory, disk, network, battery, uptime, time, file, weather, media"),
         };
     }
+
+    /// <summary>The measure as written, with variables filled in: two with the same one are interchangeable.</summary>
+    public string Signature = "";
+
+    public void MoveTo(Skin skin) => Skin = skin;
 
     public void Setup(string name, Props p, Skin skin)
     {
@@ -476,6 +485,17 @@ sealed class WeatherMeasure : Measure
         return v.ToString("0.######", CultureInfo.InvariantCulture);
     }
 
+    static readonly Dictionary<string, (Task<string> reply, DateTime at)> Replies = new();
+
+    /// <summary>One request per place, shared by every look and preview, so switching looks doesn't ask again.</summary>
+    static Task<string> Shared(string url)
+    {
+        if (Replies.TryGetValue(url, out var r) && !r.reply.IsFaulted && !r.reply.IsCanceled && DateTime.UtcNow - r.at < TimeSpan.FromMinutes(14)) return r.reply;
+        var t = Http.GetStringAsync(url);
+        Replies[url] = (t, DateTime.UtcNow);
+        return t;
+    }
+
     async Task FetchAsync()
     {
         busy = true;
@@ -486,7 +506,7 @@ sealed class WeatherMeasure : Measure
                       "&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,is_day" +
                       "&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=4" +
                       (fahrenheit ? "&temperature_unit=fahrenheit&wind_speed_unit=mph" : "");
-            var root = JsonNode.Parse(await Http.GetStringAsync(url))!;
+            var root = JsonNode.Parse(await Shared(url))!;
             var cur = root["current"]!;
             var daily = root["daily"]!;
             int code = cur["weather_code"]!.GetValue<int>();
@@ -557,20 +577,36 @@ sealed class WeatherMeasure : Measure
     };
 }
 
-/// <summary>Whatever is playing in Spotify, a browser, Media Player, etc. (Windows media session).</summary>
+/// <summary>
+/// Whatever is playing in Spotify, a browser, Media Player, etc. (Windows media session).
+/// With several players it follows the one that started last. "app": "spotify" makes it follow only that app.
+/// </summary>
 sealed class MediaMeasure : Measure
 {
     static GlobalSystemMediaTransportControlsSessionManager? manager;
     static Task<GlobalSystemMediaTransportControlsSessionManager>? managerTask;
     bool busy;
     string title = "";
+    string trackKey = "";
+    int coverTries;
+    byte[]? coverBytes;
 
-    public const string PlayGlyph = "\uE768", PauseGlyph = "\uE769";
+    public const string PlayGlyph = "\uE768", PauseGlyph = "\uE769", RepeatAllGlyph = "\uE8EE", RepeatOneGlyph = "\uE8ED";
     public override object? Display => title;
+
+    /// <summary>Only follow the app whose id contains this, e.g. "spotify". Null = whatever Windows considers current.</summary>
+    public string? App { get; private set; }
+
+    /// <summary>Id of the app being shown, so buttons act on what the widget shows.</summary>
+    public string? Shown { get; private set; }
+
+    /// <summary>The current track's cover art, if the player provides one.</summary>
+    public ImageSource? Cover { get; private set; }
 
     protected override void Init()
     {
         Max = 100;
+        App = P.Str("app") is string a && a.Trim().Length > 0 ? a.Trim() : null;
         Clear();
     }
 
@@ -586,7 +622,25 @@ sealed class MediaMeasure : Measure
         Fields["playIcon"] = PlayGlyph;
         Fields["position"] = "";
         Fields["duration"] = "";
+        Fields["idle"] = true;
+        Fields["spotify"] = false;
+        Fields["icon"] = "\uE8D6";
+        Fields["hasSpotify"] = MediaApps.HasSpotify;
+        Shown = null;
+        Fields["shuffle"] = Fields["canShuffle"] = false;
+        Fields["repeat"] = Fields["canRepeat"] = false;
+        Fields["repeatIcon"] = RepeatAllGlyph;
+        Fields["canSeek"] = Fields["canNext"] = Fields["canPrev"] = false;
+        trackKey = "";
+        SetCover(null);
         Value = 0;
+    }
+
+    void SetCover(byte[]? bytes)
+    {
+        coverBytes = bytes;
+        Cover = bytes == null ? null : CoverArt.Decode(bytes);
+        Fields["cover"] = Cover != null;
     }
 
     static async Task<GlobalSystemMediaTransportControlsSessionManager> GetManager()
@@ -607,8 +661,9 @@ sealed class MediaMeasure : Measure
         busy = true;
         try
         {
-            var session = (await GetManager()).GetCurrentSession();
+            var session = Pick(await GetManager(), App, Shown);
             if (session == null) { Clear(); return; }
+            Shown = session.SourceAppUserModelId;
             var props = await session.TryGetMediaPropertiesAsync();
             var playback = session.GetPlaybackInfo();
             var timeline = session.GetTimelineProperties();
@@ -618,10 +673,24 @@ sealed class MediaMeasure : Measure
             Fields["title"] = title;
             Fields["artist"] = props?.Artist ?? "";
             Fields["album"] = props?.AlbumTitle ?? "";
-            Fields["app"] = PrettyApp(session.SourceAppUserModelId);
+            Fields["app"] = MediaApps.IsSpotify(Shown) ? "Spotify" : MediaApps.Site(Shown, title) ?? PrettyApp(Shown);
+            Fields["spotify"] = MediaApps.IsSpotify(Shown);
+            Fields["icon"] = playback?.PlaybackType == MediaPlaybackType.Video || MediaApps.IsVideoSite(Fields["app"] as string) ? "\uE8B2" : "\uE8D6";
             Fields["status"] = playback?.PlaybackStatus.ToString() ?? "";
             Fields["playing"] = playing;
             Fields["playIcon"] = playing ? PauseGlyph : PlayGlyph;
+            Fields["idle"] = false;
+
+            var controls = playback?.Controls;
+            var repeat = playback?.AutoRepeatMode ?? MediaPlaybackAutoRepeatMode.None;
+            Fields["canShuffle"] = controls?.IsShuffleEnabled ?? false;
+            Fields["shuffle"] = playback?.IsShuffleActive ?? false;
+            Fields["canRepeat"] = controls?.IsRepeatEnabled ?? false;
+            Fields["repeat"] = repeat != MediaPlaybackAutoRepeatMode.None;
+            Fields["repeatIcon"] = repeat == MediaPlaybackAutoRepeatMode.Track ? RepeatOneGlyph : RepeatAllGlyph;
+            Fields["canSeek"] = controls?.IsPlaybackPositionEnabled ?? false;
+            Fields["canNext"] = controls?.IsNextEnabled ?? false;
+            Fields["canPrev"] = controls?.IsPreviousEnabled ?? false;
 
             var length = timeline.EndTime - timeline.StartTime;
             var pos = timeline.Position - timeline.StartTime;
@@ -641,9 +710,64 @@ sealed class MediaMeasure : Measure
                 Fields["position"] = "";
                 Fields["duration"] = "";
             }
+            await RefreshCover(props);
         }
         catch (Exception ex) { Error = ex.Message; }
         finally { busy = false; }
+    }
+
+    /// <summary>Reads the cover when the track changes. Players often send it a moment after the title, so look a few times.</summary>
+    async Task RefreshCover(GlobalSystemMediaTransportControlsSessionMediaProperties? props)
+    {
+        var key = $"{props?.Title}\n{props?.Artist}\n{props?.AlbumTitle}";
+        if (key != trackKey) { trackKey = key; coverTries = 6; }
+        if (coverTries <= 0) return;
+        coverTries--;
+        byte[]? bytes = null;
+        if (props?.Thumbnail != null)
+        {
+            try
+            {
+                using var ras = await props.Thumbnail.OpenReadAsync();
+                using var stream = ras.AsStreamForRead();
+                using var copy = new MemoryStream();
+                await stream.CopyToAsync(copy);
+                if (copy.Length > 0) bytes = copy.ToArray();
+            }
+            catch (Exception) { /* the player replaced it while we were reading; the next try gets the new one */ }
+        }
+        if (bytes == null) { if (coverTries == 0) SetCover(null); return; }
+        if (coverBytes == null || !bytes.AsSpan().SequenceEqual(coverBytes)) SetCover(bytes);
+    }
+
+    /// <summary>When each player was last seen to start playing, so the newest one wins.</summary>
+    static readonly Dictionary<string, (bool playing, long since)> Seen = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// The session to show or control. The player that started most recently wins; when everything is paused the widget
+    /// stays on <paramref name="shown"/>, so pausing a song doesn't make it jump to an old video.
+    /// </summary>
+    static GlobalSystemMediaTransportControlsSession? Pick(GlobalSystemMediaTransportControlsSessionManager m, string? app, string? shown)
+    {
+        var all = m.GetSessions().Where(s => app == null || (s.SourceAppUserModelId ?? "").Contains(app, StringComparison.OrdinalIgnoreCase)).ToList();
+        GlobalSystemMediaTransportControlsSession? best = null, same = null;
+        long newest = long.MinValue;
+        var current = m.GetCurrentSession()?.SourceAppUserModelId;
+        foreach (var s in all)
+        {
+            var id = s.SourceAppUserModelId ?? "";
+            bool playing;
+            try { playing = s.GetPlaybackInfo()?.PlaybackStatus == GlobalSystemMediaTransportControlsSessionPlaybackStatus.Playing; }
+            catch (Exception) { continue; } // the player has just closed
+            bool known = Seen.TryGetValue(id, out var was);
+            // Players already going when Perch starts: Windows' own pick counts as the newest.
+            if (!known) was = (playing, playing ? (id == current ? 1 : 0) : -1);
+            else if (playing != was.playing) was = (playing, playing ? Environment.TickCount64 : was.since);
+            Seen[id] = was;
+            if (id.Equals(shown, StringComparison.OrdinalIgnoreCase)) same ??= s;
+            if (playing && was.since > newest) { newest = was.since; best = s; }
+        }
+        return best ?? same ?? all.FirstOrDefault(s => s.SourceAppUserModelId == current) ?? all.FirstOrDefault();
     }
 
     static string PrettyApp(string id)
@@ -659,16 +783,22 @@ sealed class MediaMeasure : Measure
         {
             "zunemusic" => "Media Player",
             "msedge" => "Edge",
+            "308046b0af4a39cb" or "firefox" => "Firefox",
+            "zunevideo" => "Movies & TV",
+            "vlc" => "VLC",
             _ => s,
         };
         return s.Length > 0 ? char.ToUpper(s[0], CultureInfo.CurrentCulture) + s[1..] : s;
     }
 
-    public static async void Command(string cmd)
+    /// <summary>Runs a "media:" click action. <paramref name="at"/> is how far along the clicked element the mouse was (0..1), for seeking.</summary>
+    public static async void Command(string cmd, string? app = null, string? shown = null, double at = 0)
     {
         try
         {
-            var session = (await GetManager()).GetCurrentSession();
+            if (cmd == "open") { MediaApps.Open(shown); return; }
+            var manager = await GetManager();
+            var session = manager.GetSessions().FirstOrDefault(s => shown != null && s.SourceAppUserModelId == shown) ?? Pick(manager, app, shown);
             if (session == null) return;
             switch (cmd)
             {
@@ -678,9 +808,65 @@ sealed class MediaMeasure : Measure
                 case "stop": await session.TryStopAsync(); break;
                 case "next": await session.TrySkipNextAsync(); break;
                 case "prev": case "previous": await session.TrySkipPreviousAsync(); break;
+                case "shuffle": await session.TryChangeShuffleActiveAsync(!(session.GetPlaybackInfo().IsShuffleActive ?? false)); break;
+                case "repeat":
+                    await session.TryChangeAutoRepeatModeAsync(session.GetPlaybackInfo().AutoRepeatMode switch
+                    {
+                        MediaPlaybackAutoRepeatMode.List => MediaPlaybackAutoRepeatMode.Track,
+                        MediaPlaybackAutoRepeatMode.Track => MediaPlaybackAutoRepeatMode.None,
+                        _ => MediaPlaybackAutoRepeatMode.List,
+                    });
+                    break;
+                case "seek":
+                    var t = session.GetTimelineProperties();
+                    var length = t.EndTime - t.StartTime;
+                    if (length > TimeSpan.Zero) await session.TryChangePlaybackPositionAsync((t.StartTime + length * Math.Clamp(at, 0, 1)).Ticks);
+                    break;
                 default: Log.Error($"unknown media command \"{cmd}\""); break;
             }
         }
         catch (Exception ex) { Log.Error(ex, "media command"); }
+    }
+}
+
+/// <summary>Turns the picture a player hands Windows into a cover that can be drawn.</summary>
+static class CoverArt
+{
+    public static ImageSource? Decode(byte[] bytes)
+    {
+        try
+        {
+            var bi = new BitmapImage();
+            bi.BeginInit();
+            bi.CacheOption = BitmapCacheOption.OnLoad;
+            bi.StreamSource = new MemoryStream(bytes);
+            bi.EndInit();
+            bi.Freeze();
+            return Trim(bi);
+        }
+        catch (Exception ex) { Log.Error($"cover art: {ex.Message}"); return null; }
+    }
+
+    /// <summary>
+    /// Spotify hands Windows its cover inset in a transparent square with a logo strip underneath.
+    /// If both sides are see-through, keep just the square cover between them; otherwise leave the picture alone.
+    /// </summary>
+    static BitmapSource Trim(BitmapSource src)
+    {
+        int w = src.PixelWidth, h = src.PixelHeight;
+        if (w != h || w < 32) return src;
+        var px = new byte[w * h * 4];
+        new FormatConvertedBitmap(src, PixelFormats.Bgra32, null, 0).CopyPixels(px, w * 4, 0);
+        bool Solid(int x, int y) => px[(y * w + x) * 4 + 3] > 200;
+        int row = h / 3, left = 0, right = w - 1, top = 0;
+        while (left < w && !Solid(left, row)) left++;
+        while (right > left && !Solid(right, row)) right--;
+        int size = right - left + 1;
+        if (left < 4 || w - 1 - right < 4 || size < w / 2) return src;
+        while (top < row && !Solid(left + size / 2, top)) top++;
+        if (top + size > h) return src;
+        var cropped = new CroppedBitmap(src, new Int32Rect(left, top, size, size));
+        cropped.Freeze();
+        return cropped;
     }
 }

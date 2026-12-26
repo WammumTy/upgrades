@@ -1,0 +1,21 @@
+{
+  // Slim: temperature in one line. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "Weather",
+  "look": "Slim", "order": 2,
+  "autoLoad": true,
+  "x": -624, "y": 240,
+  "width": 300, "height": 64,
+  "background": {"color": "$panel", "radius": 32, "border": "$border"},
+
+  "measures": {
+    "weather": {"type": "weather", "latitude": "$latitude", "longitude": "$longitude", "units": "$units"}
+  },
+
+  "elements": [
+    {"type": "circle", "x": 32, "y": 32, "radius": 18, "color": "$fill"},
+    {"type": "text", "x": 32, "y": 20, "text": "{weather.glyph}", "size": 18, "color": "$accent", "align": "center", "font": "Segoe UI Symbol, Segoe Fluent Icons, Segoe MDL2 Assets"},
+    {"type": "text", "x": 60, "y": 12, "text": "{weather:0}\u00B0", "size": 28, "color": "$text", "weight": "semibold"},
+    {"type": "text", "x": 280, "y": 12, "text": "$place", "size": 13, "color": "$text", "weight": "semibold", "align": "right"},
+    {"type": "text", "x": 280, "y": 34, "text": "{weather.desc}", "size": 11, "color": "$dim", "align": "right"}
+  ]
+}

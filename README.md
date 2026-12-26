@@ -1,8 +1,11 @@
 # Perch — desktop widgets for Windows
 
-Perch puts small, live widgets ("skins") on your desktop: clock, CPU/RAM, network, drives,
-now playing, weather, launcher, notes, or anything you design. Each skin is one `skin.json`
-file. Edit it, save, and the widget updates instantly.
+Perch puts small, live widgets on your desktop: clock, CPU and memory, network, drives, now playing, weather,
+launcher, notes, or anything you design. They share one color and one layout, so they look like a set.
+
+![Every Liquid Glass Dark look](gallery/LiquidGlassDark.jpg)
+
+More pictures: [Light](gallery/LiquidGlassLight.jpg) · [Midnight](gallery/Midnight.jpg) · [Terminal](gallery/Terminal.jpg) · [Clear glass in coral](gallery/LiquidGlassDark-Clear-Coral.jpg)
 
 ## Installing
 
@@ -11,7 +14,7 @@ Nothing else is needed, and there is no administrator prompt because it installs
 Needs 64-bit Windows 11, or Windows 10 version 2004 or newer.
 
 - **"Windows protected your PC":** the installer isn't code-signed, so SmartScreen warns about it. Choose **More info → Run anyway** if you trust where you got it.
-- **Startup:** change your answer any time with tray → **Start with Windows**.
+- **Startup:** change your answer any time in Perch → **Settings**.
 - **Updating:** run the newer setup file. Widgets, looks and notes you've edited are kept; untouched ones are refreshed.
 - **Uninstalling:** Windows Settings → Apps → Perch. Your widgets and settings are kept unless you tick the box to delete them.
 - **Unattended:** `PerchSetup.exe /silent /startup=yes|no [/desktop=yes|no] [/dir="C:\Folder\Perch"]`, and `Uninstall.exe /silent [/deletedata]`.
@@ -20,28 +23,47 @@ Perch goes online only for weather: the Weather widget sends its coordinates to 
 
 ## Using it
 
-- **Move** a widget by dragging it. It snaps to screen edges and other widgets (hold **Shift** to place it freely).
-- **Right-click** a widget for options: lock position, layer (on desktop / normal / always on top), opacity, click-through, refresh, edit, unload.
-- **Tray icon** (near the clock): load or unload skins, refresh all, reset positions, create a new skin, edit theme colors, snap on/off, **Start with Windows**, exit.
-- **Weather:** click the Weather widget the first time, or use tray → **Set weather location…**, to search for your city.
-- **Where your files are:** installed, `Skins`, `settings.json` and `perch.log` are in `%APPDATA%\Perch` (tray → Open skins folder). A copy built with `build.ps1` is portable and keeps them next to `Perch.exe`.
-- **Themes:** tray → **Theme** switches every widget at once: **Liquid Glass Dark**, **Liquid Glass Light**, **Midnight** or **Terminal**. **Clear glass** (same menu) makes the glass more see-through.
-- **Looks:** inside each theme, every widget has several designs (e.g. the Liquid Glass clock: Glass Numerals, Digital, Analog, Stacked, Capsule). Right-click a widget → **Look**, or tray → Widgets → (widget). Right-click → **Theme** gives one widget its own theme.
-- `Perch.exe --snapshot gallery.png [Widget|all] [Theme|all] [clear]` renders looks over your wallpaper into one image, e.g. `--snapshot clock.png Clock LiquidGlassLight`.
+Click the **Perch icon** near the clock (it may be behind the ^ arrow) and the Perch popup slides up from the taskbar. Click anywhere else, press Esc or click the icon again to put it away. Right-click the icon to hide all widgets or exit.
 
+- **Widgets:** turn each one on or off, pick its look from live previews, lock it, and set its layer and opacity. **Arrange neatly** lines them up in columns.
+- **Appearance:** the theme, the color, the size and clear glass, for every widget at once.
+  - *Color:* one color is used everywhere. Pick a preset, any custom color, or **Match wallpaper**. Pairs such as download and upload use a strong and a soft shade of it. Red only ever means "nearly full". Terminal has its own color, green to begin with.
+- **Settings:** start with Windows, snapping, lock all, your weather city, reset positions, and the files behind it all.
+
+On the desktop:
+
+- **Drag** a widget to move it. It snaps to screen edges and other widgets (hold **Shift** to place it freely).
+- **Right-click** a widget for its look, layer, opacity and lock.
+- **Weather:** click it the first time to search for your city.
+- **Now Playing** follows whatever you played last. With Spotify you get the cover, shuffle, repeat, a clickable timeline, and a click on the cover opens Spotify. With YouTube, a movie or another player it shows what's playing and the buttons that player supports. There's no login: it uses Windows' own media controls, so it can't see music playing on your phone. Browsers don't tell Windows which site is playing, so Perch reads the site's name from the browser window's title when the video's tab is in front.
+
+Everything is saved as you change it: which widgets are on, where they are, their looks and options, the theme and color, whether they are hidden, and the page the popup was on. It all comes back after a restart, and a widget on a monitor that is unplugged returns when the monitor does.
+
+Installed, your widgets, `settings.json` and `perch.log` are in `%APPDATA%\Perch`. A copy built with `build.ps1` is portable and keeps them next to `Perch.exe`.
+
+### Coming from Perch 1.x
+
+Positions, notes, city and looks carry over. Looks were renamed to match each other (for example Digital → Card, Capsule → Slim, Graph → Large), and Spotify is now part of Now Playing. Files you edited yourself are kept as they are. Your old settings are saved as `settings-1.x.json`.
 
 ## Included widgets and themes
 
-Widgets: **Clock**, **System** (CPU/RAM), **Network**, **NowPlaying** (Spotify / browser / Media Player, with controls),
-**Weather** (location saved in `Skins\Weather\_variables.json`), **Drives**, **Launcher**, **Notes** (`Skins\Notes\notes.txt`).
-Clock, System, Network, NowPlaying and Weather load on first run; the rest are in tray → Widgets.
+Every widget comes as **Slim**, **Card** and **Large** in every theme. The extras:
 
-| Theme | Style | Looks per widget |
-|---|---|---|
-| Liquid Glass Dark | real glass that bends the wallpaper at its edges, dimmed, white text | Clock 5 · System 4 · Network 3 · NowPlaying 3 · Weather 4 · Drives 2 · Launcher 3 · Notes 2 |
-| Liquid Glass Light | the same looks as brighter frosted glass with dark text | same as Dark |
-| Midnight | solid dark panels, cyan/violet accents | Clock 5 · System 5 · Network 4 · NowPlaying 3 · Weather 4 · Drives 2 · Launcher 4 · Notes 3 |
-| Terminal | green on black, monospaced | Window and Prompt for every widget |
+| Widget | Extra looks (not in Terminal) |
+|---|---|
+| Clock | Analog, Rings, Glass Numerals (Minimal in Midnight) |
+| System (CPU and memory) | Gauges, LED |
+| Network | Gauges |
+| Weather | Glass Numerals (Minimal in Midnight) |
+| Notes | Sticky |
+| Now Playing, Drives, Launcher | |
+
+| Theme | Style |
+|---|---|
+| Liquid Glass Dark | real glass that bends the wallpaper at its edges, dimmed, white text |
+| Liquid Glass Light | the same looks as brighter frosted glass with dark text |
+| Midnight | solid dark panels |
+| Terminal | one color on black, monospaced |
 
 **About the glass.** Liquid Glass follows Apple's description of its Liquid Glass material (WWDC 2025): instead of
 just blurring, the glass *lenses* the wallpaper behind it. Inside a curved rim, each pixel samples the wallpaper bent toward
@@ -51,14 +73,14 @@ stays readable. Corners are concentric, and things sitting on the glass use ligh
 Perch reads your actual wallpaper (per monitor, including Fill/Fit/Span/Tile and slideshows), so the glass matches
 what's behind it. Widgets set to "Always on top" over other windows still show the wallpaper, not the window.
 
-## Writing a skin
+## Writing a widget
 
-Make a folder in `Skins\` containing `skin.json` (or use tray → **Create new skin…**).
+Make a folder in `Skins\` containing `skin.json` (or use Perch → Settings → **Make your own widget**). Save it and the widget updates instantly.
 `//` comments and trailing commas are allowed.
 
 ```jsonc
 {
-  "title": "My Skin",
+  "title": "My Widget",
   "width": 260, "height": 120,
   "x": -300, "y": 40,           // default position; negative = measured from the right/bottom edge
   "updateMs": 1000,             // how often the widget redraws
@@ -84,16 +106,18 @@ Skins\
   _themes\LiquidGlassDark.json   a theme: name, order, variables ("looks" says which folder its looks are in)
   Clock\
     LiquidGlass\Analog.json  a look of the Clock for the Liquid Glass themes
-    Midnight\Digital.json    a look for Midnight
+    Midnight\Card.json       a look for Midnight
     _variables.json          (optional) variables shared by all of this widget's looks
 ```
 
 - Each theme file sets the same tokens so looks work in any theme: `$text`, `$dim`, `$faint`, `$fill`, `$hover`,
-  `$accent`, `$accent2`, `$warn`, `$onAccent`, `$radius`, `$innerRadius`, `$shadow`, `$wallText` (text straight on the wallpaper).
+  `$warn`, `$radius`, `$innerRadius`, `$shadow`, `$wallText` (text straight on the wallpaper).
+- `$accent`, its soft shade `$accent2`, and `$onAccent` (text on top of it) are made from the color picked in Perch → Appearance, so use them instead of fixed colors.
 - A theme can reuse another's looks with `"looks": "LiquidGlass"` or `"extends": "OtherTheme"` (inherits its variables too).
 - In a look, `"look": "Name"` is the menu label and `"order": 1` puts it first (the first look is the default).
+- The included looks are drawn by [tools/make-looks.py](tools/make-looks.py): heights are 76n − 12 (64, 140, 216, 292…) so columns line up with a 12 px gap.
 - To add a look, copy one in the theme folder, rename it, edit it. To add a theme, add a `_themes\Name.json` and a
-  `Name` folder in each widget. Skins with plain `skin.json` files and no theme folders still work.
+  `Name` folder in each widget. Widgets with plain `skin.json` files and no theme folders still work.
 
 ### Glass
 
@@ -107,7 +131,7 @@ Use `"material": "glass"` on a background or a text element:
 Options (on the background/element, or as theme variables with a `glass` prefix, e.g. `glassBlur`):
 `variant` (regular/clear), `mode` (dark/light), `blur`, `saturation`, `lift` (white wash), `dim`, `adaptive` (0 = no auto dim/brighten),
 `refraction` (how far the rim bends the wallpaper), `bezel` (rim width), `highlight`, `lightAngle` (-90 = from above),
-`dispersion`, `edge`, `tint` + `tintAmount` (colored glass, e.g. the amber Sticky note), `opacity`.
+`dispersion`, `edge`, `tint` + `tintAmount` (colored glass, e.g. the Sticky note), `opacity`.
 
 Numbers may be arithmetic: `"$width - 20"`, `"($c1 + 32) * 2"`. `$width` and `$height` are always defined.
 
@@ -132,7 +156,7 @@ Every measure also has the fields `value`, `percent`, `max` and `error`.
 | `time` | second (0–59) | `hour`, `hour12`, `minute`, `second`, `secondf`, `minutef`, `hourf` (0–12 with fraction, for analog hands), `hour24f`, `dayProgress`, `dayOfYear` (format the measure itself: `{time:h:mm}`) | `timezone` ("Pacific Standard Time", "Europe/London") |
 | `file` | length | `lines` (shows the file's text) | `path` (relative to skin folder ok), `maxChars`, `emptyText` |
 | `weather` | temperature | `temp`, `feels`, `high`, `low`, `humidity`, `wind`, `windUnit`, `unit`, `desc`, `icon` (filled), `glyph` (outline, use font "Segoe UI Symbol, Segoe Fluent Icons, Segoe MDL2 Assets"), `updated`, `loaded`, `day1Name`…`day3Name`, `dayNHigh`, `dayNLow`, `dayNIcon`, `dayNGlyph`, `dayNDesc` | `latitude`, `longitude` (decimal, or straight from Google Maps like `40°42'46.0"N`), `units` (fahrenheit/celsius) |
-| `media` | track progress % | `title`, `artist`, `album`, `app`, `status`, `playing`, `playIcon`, `position`, `duration` | `emptyText` |
+| `media` | track progress % | `title`, `artist`, `album`, `app`, `spotify`, `hasSpotify` (is it installed), `icon` (music or video glyph), `status`, `playing`, `playIcon`, `position`, `duration`, `idle` (no player open), `cover` (yes if there is cover art), `shuffle`, `repeat`, `repeatIcon`, `canShuffle`, `canRepeat`, `canSeek`, `canNext`, `canPrev` | `emptyText`, `app` (follow only the app whose id contains this, e.g. `"spotify"`) |
 
 All measures accept `interval` (ms between updates), `min` and `max`.
 Weather comes from [Open-Meteo](https://open-meteo.com) (free, no key) and refreshes every 15 minutes.
@@ -140,7 +164,7 @@ By default the network measure ignores VPN and virtual adapters, because their t
 
 ### Elements (visuals)
 
-Common options for every element: `onClick`, `tooltip` (placeholders allowed), `hoverColor`, and `showIf` (hidden when the text is empty, `0`, `no` or `false`, e.g. `"showIf": "{media.duration}"`).
+Common options for every element: `onClick`, `tooltip` (placeholders allowed), `hoverColor`, and `showIf` (hidden when the text is empty, `0`, `no` or `false`, e.g. `"showIf": "{media.duration}"`). `hideIf` is the opposite.
 
 | type | key options |
 |---|---|
@@ -152,27 +176,28 @@ Common options for every element: `onClick`, `tooltip` (placeholders allowed), `
 | `hand` | clock/gauge needle: `x`, `y` (pivot), `length`, `tail`, `thickness`, `measure`, `field`, `min`, `max`, `start`, `sweep`, `color`, `cap`, `capColor`, `round`, `shadow` |
 | `ticks` | dial marks: `x`, `y`, `radius`, `count`, `start`, `sweep`, `length`, `thickness`, `majorEvery`, `majorLength`, `majorThickness`, `color`, `majorColor`, `dots`; with a `measure` they light up in `activeColor` like a gauge |
 | `graph` | `x`, `y`, `w`, `h`, `measure` or `measures` [..], `color` or `colors` [..], `fill`, `thickness`, `points`, `autoscale`, `min`, `max`, `grid`, `bg`, `radius` |
-| `image` | `x`, `y`, `path` (relative to skin folder), `w`, `h`, `opacity` |
+| `image` | `x`, `y`, `path` (relative to skin folder) or `measure` (a `media` measure, to show its cover art), `w`, `h`, `opacity`, `radius` |
 | `line` | `x1`, `y1`, `x2`, `y2`, `color`, `thickness` |
 
 ### Click actions (`onClick`)
 
 - A program, file, folder or URL: `"calc.exe"`, `"C:\\Users"`, `"https://example.com"`, `"notes.txt"` (relative to the skin), `"shell:Downloads"`, `"ms-settings:"`. Add arguments with quotes: `"\"C:\\path\\app.exe\" --flag"`.
-- `media:playpause`, `media:next`, `media:prev`, `media:play`, `media:pause`, `media:stop`
+- `media:playpause`, `media:next`, `media:prev`, `media:play`, `media:pause`, `media:stop`, `media:shuffle`, `media:repeat` (all, one, off), `media:open` (brings up the player), and `media:seek` on a `bar` (jumps to where you click). They control the player the widget is showing.
 - `perch:refresh`, `perch:refreshall`, `perch:unload`, `perch:edit`, `perch:toggle:SkinName`, `perch:load:SkinName`, `perch:unload:SkinName`
 
 ### Colors and fonts
 
-Change a theme's colors with tray → Theme → **Edit this theme…** (opens `Skins\_themes\<theme>.json`); every widget restyles
-when you save. Fonts shared by all themes are in `Skins\_theme.json` (tray → Edit shared colors…). Colors may be
+The main color is picked in Perch → Appearance. For the rest (text colors, glass strength, corners), use Settings → **Edit the current theme**
+(opens `Skins\_themes\<theme>.json`); every widget restyles when you save. Fonts shared by all themes are in `Skins\_theme.json`. Colors may be
 `#RRGGBB`, `#AARRGGBB` (AA = opacity) or `r,g,b[,a]`. Icon glyphs come from the Segoe Fluent Icons font, written as `"\uE713"`.
 
 ## Troubleshooting
 
-- **A widget turned red:** its skin.json has a mistake. The red box says what and where. Fix it and save.
-- **A widget is off-screen:** tray → Reset positions.
-- **A widget ignores the mouse:** you turned on click-through. Use tray → Turn off click-through.
+- **A widget turned red:** its file has a mistake. The red box says what and where. Fix it and save.
+- **A widget is off-screen:** Perch → Settings → Reset positions.
+- **A widget ignores the mouse:** turn off **Ignore the mouse** for it in Perch → Widgets.
 - Errors are also written to `perch.log`.
+- `Perch.exe --snapshot gallery.png [Widget|all] [Theme|all] [clear] [plain] [#color]` renders looks into one picture, over your wallpaper or (`plain`) a neutral background.
 
 ## Building
 
@@ -184,7 +209,13 @@ when you save. Fonts shared by all themes are in `Skins\_theme.json` (tray → E
 ```
 src/Perch/
   Program.cs     entry point, single-instance, --snapshot
-  PerchHost.cs   skin loading, themes, tray menu, settings, hot reload, snapping, click actions
+  PerchHost.cs   widget loading, themes, tray icon, settings, hot reload, snapping, click actions
+  PerchWindow.cs the popup at the tray icon: Widgets, Appearance and Settings pages
+  Ui.cs, Ui.xaml the style shared by the window, dialogs, menus and tray icon; live previews
+  Accent.cs      the one color and the shades made from it
+  Layout.cs      keeping widgets in columns
+  MediaApps.cs   naming and opening the app that's playing
+  Upgrade.cs     carries 1.x settings over
   SkinWindow.cs  transparent per-skin window, desktop layer, dragging
   Skin.cs        skin.json parsing and drawing
   Measures.cs    data sources (cpu, memory, disk, network, battery, uptime, time, file, weather, media)
@@ -195,7 +226,8 @@ src/Perch/
   Defaults.cs    installed copies: brings shipped skins into %APPDATA%\Perch without touching edits
   LocationDialog.cs  city search for the Weather widget
   Snapshot.cs    renders looks to a PNG gallery over your wallpaper
-  Skins/         default skins
+  Skins/         default widgets
+tools/make-looks.py  draws every included look from one layout system
 src/Setup/
   Program.cs     command line; one program is both setup and uninstaller
   Engine.cs      copying files, shortcuts, startup entry, Windows Apps entry, uninstall

@@ -30,7 +30,7 @@ sealed class SkinSurface : FrameworkElement
 sealed class SkinWindow : Window
 {
     readonly PerchHost host;
-    readonly SkinSurface surface;
+    SkinSurface surface;
     readonly DispatcherTimer timer;
     IntPtr hwnd, originalOwner;
     bool mouseDown, dragging, closingOnPurpose, userClosed;
@@ -68,7 +68,6 @@ sealed class SkinWindow : Window
 
         SourceInitialized += OnSourceInitialized;
         Loaded += (_, _) => { Tick(true); timer.Start(); };
-        Closing += (_, _) => { if (!closingOnPurpose) userClosed = true; };
         Closed += OnClosed;
 
         MouseLeftButtonDown += OnMouseDown;
@@ -93,6 +92,44 @@ sealed class SkinWindow : Window
         if (b != null && b.X == r.Left && b.Y == r.Top && b.Scale == scale && ReferenceEquals(b.Source, src) && b.SourceVersion == src.Version) return;
         Skin.Backdrop = new Backdrop(src, r.Left, r.Top, scale);
         surface.InvalidateVisual();
+    }
+
+    /// <summary>Where the widget is and how big its look is.</summary>
+    public Rect Area => new(Left, Top, Skin.Width, Skin.Height);
+
+    public void MoveTo(Point p)
+    {
+        Left = p.X;
+        Top = p.Y;
+        State.X = Math.Round(p.X);
+        State.Y = Math.Round(p.Y);
+        host.SaveSoon();
+    }
+
+    /// <summary>Goes to its saved position, or its usual one.</summary>
+    public void Place()
+    {
+        var p = host.InitialPosition(Skin, State);
+        Left = p.X;
+        Top = p.Y;
+    }
+
+    /// <summary>Shows another look, theme or color in the same window.</summary>
+    public void Swap(Skin skin, bool keepData)
+    {
+        var old = Skin;
+        if (keepData) skin.TakeData(old);
+        old.Dispose();
+        surface = new SkinSurface(skin);
+        Content = surface;
+        ToolTip = null;
+        Cursor = null;
+        Title = "Perch – " + skin.Title;
+        Width = skin.Width;
+        Height = skin.Height;
+        timer.Interval = TimeSpan.FromMilliseconds(skin.UpdateMs);
+        UpdateBackdrop();
+        Tick(true);
     }
 
     void Tick(bool force)
@@ -160,6 +197,8 @@ sealed class SkinWindow : Window
 
     IntPtr WndProc(IntPtr h, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
     {
+        // Only Alt+F4 means "turn this widget off". Windows shutting down or an "End task" also closes windows, and must not.
+        if (msg == Native.WM_SYSCOMMAND && ((long)wParam & 0xFFF0) == Native.SC_CLOSE) userClosed = true;
         if (msg == Native.WM_WINDOWPOSCHANGING && OnDesktop)
         {
             // Whatever happens (clicks, activation), stay at the bottom of the z-order.
@@ -213,7 +252,9 @@ sealed class SkinWindow : Window
             host.SaveSoon();
             return;
         }
-        if (Skin.HitTest(e.GetPosition(surface)) is { OnClick: string action }) host.RunAction(action, Skin);
+        var at = e.GetPosition(surface);
+        if (Skin.HitTest(at) is { OnClick: string action } hit)
+            host.RunAction(action, Skin, hit.Bounds.Width > 0 ? (at.X - hit.Bounds.X) / hit.Bounds.Width : 0);
         else if (Skin.NeedsLocation) host.SetWeatherLocation();
     }
 

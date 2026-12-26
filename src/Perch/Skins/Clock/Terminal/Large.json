@@ -1,0 +1,20 @@
+{
+  // Large: the time, large. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "Clock",
+  "look": "Large", "order": 3,
+  "autoLoad": true,
+  "x": -312, "y": 12,
+  "width": 300, "height": 216,
+  "background": {"color": "$term", "radius": 6, "border": "$border"},
+
+  "measures": {
+    "time": {"type": "time"}
+  },
+
+  "elements": [
+    {"type": "text", "x": 16, "y": 14, "text": "user@desktop:~$ date", "size": 13, "color": "$dim", "font": "$mono"},
+    {"type": "text", "x": 12, "y": 48, "text": "{time:h:mm}", "size": 64, "color": "$text", "font": "$mono", "weight": "bold"},
+    {"type": "text", "x": 16, "y": 140, "text": "{time:dddd, MMMM d}", "size": 13, "color": "$text", "font": "$mono"},
+    {"type": "bar", "x": 16, "y": 180, "w": 268, "h": 9, "measure": "time", "field": "second", "max": 60, "segments": 30, "gap": 2, "radius": 0, "color": "$text", "bg": "$faint"}
+  ]
+}

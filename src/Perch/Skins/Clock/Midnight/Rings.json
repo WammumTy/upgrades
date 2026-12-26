@@ -1,22 +1,23 @@
 {
-  // Hours, minutes and seconds as three nested progress rings.
+  // Rings: hours, minutes and seconds as rings. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
   "title": "Clock",
-  "look": "Rings", "order": 3,
-  "x": -324, "y": 24,
-  "width": 300, "height": 172,
+  "look": "Rings", "order": 6,
+  "autoLoad": true,
+  "x": -312, "y": 12,
+  "width": 300, "height": 216,
   "updateMs": 200,
-  "background": { "color": "$panel", "radius": 18, "border": "$border" },
+  "background": {"color": "$panel", "radius": 22, "border": "$border"},
 
-  "measures": { "time": { "type": "time" } },
+  "measures": {
+    "time": {"type": "time"}
+  },
 
   "elements": [
-    { "type": "ring", "x": 86, "y": 86, "radius": 64, "thickness": 10, "measure": "time", "field": "hourf",   "max": 12, "color": "$accent2" },
-    { "type": "ring", "x": 86, "y": 86, "radius": 48, "thickness": 10, "measure": "time", "field": "minutef", "max": 60, "color": "$accent" },
-    { "type": "ring", "x": 86, "y": 86, "radius": 32, "thickness": 10, "measure": "time", "field": "secondf", "max": 60, "color": "$text" },
-
-    { "type": "text", "x": 172, "y": 26, "text": "{time:h:mm}", "size": 48, "weight": "light" },
-    { "type": "text", "x": 174, "y": 88, "text": "{time:tt}  \u00B7  {time:ss}s", "size": 13, "weight": "semibold", "color": "$accent" },
-    { "type": "text", "x": 174, "y": 112, "text": "{time:dddd}", "size": 14, "weight": "semibold" },
-    { "type": "text", "x": 174, "y": 132, "text": "{time:MMMM d}", "size": 13, "color": "$dim" }
+    {"type": "ring", "x": 86, "y": 108, "radius": 60, "thickness": 10, "measure": "time", "field": "hourf", "max": 12, "color": "$accent", "bg": "$faint"},
+    {"type": "ring", "x": 86, "y": 108, "radius": 45, "thickness": 10, "measure": "time", "field": "minutef", "max": 60, "color": "$accent2", "bg": "$faint"},
+    {"type": "ring", "x": 86, "y": 108, "radius": 30, "thickness": 10, "measure": "time", "field": "secondf", "max": 60, "color": "$text", "bg": "$faint"},
+    {"type": "text", "x": 172, "y": 62, "text": "{time:h:mm}", "size": 40, "color": "$text", "weight": "semibold"},
+    {"type": "text", "x": 174, "y": 116, "text": "{time:dddd}", "size": 13, "color": "$text", "weight": "semibold"},
+    {"type": "text", "x": 174, "y": 136, "text": "{time:MMMM d}", "size": 13, "color": "$dim"}
   ]
 }

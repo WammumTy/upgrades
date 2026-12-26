@@ -1,0 +1,29 @@
+{
+  // Large: bars and totals. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "Drives",
+  "look": "Large", "order": 3,
+  "x": -624, "y": 392,
+  "width": 300, "height": 216,
+  "background": {"color": "$term", "radius": 6, "border": "$border"},
+
+  "measures": {
+    "c": {"type": "disk", "drive": "C:"},
+    "d": {"type": "disk", "drive": "D:"}
+  },
+
+  "elements": [
+    {"type": "text", "x": 16, "y": 14, "text": "user@desktop:~$ df -h --all", "size": 13, "color": "$dim", "font": "$mono"},
+    {"type": "rect", "x": 8, "y": 46, "w": 284, "h": 25, "radius": 0, "hoverColor": "$fill", "onClick": "C:\\", "tooltip": "Open C:"},
+    {"type": "text", "x": 16, "y": 50, "text": "C:", "size": 13, "color": "$text", "font": "$mono"},
+    {"type": "bar", "x": 84, "y": 54, "w": 110, "h": 9, "measure": "c", "segments": 14, "gap": 2, "radius": 0, "color": "$text", "bg": "$faint", "warnAt": 90},
+    {"type": "text", "x": 284, "y": 50, "text": "{c.free:bytes}", "size": 13, "color": "$text", "font": "$mono", "align": "right"},
+    {"type": "text", "x": 16, "y": 76, "text": "used:", "size": 13, "color": "$text", "font": "$mono"},
+    {"type": "text", "x": 284, "y": 76, "text": "{c.used:bytes} of {c.total:bytes}", "size": 13, "color": "$dim", "font": "$mono", "align": "right"},
+    {"type": "rect", "x": 8, "y": 114, "w": 284, "h": 25, "radius": 0, "hoverColor": "$fill", "onClick": "D:\\", "tooltip": "Open D:", "showIf": "{d.present}"},
+    {"type": "text", "x": 16, "y": 118, "text": "D:", "size": 13, "color": "$text", "font": "$mono", "showIf": "{d.present}"},
+    {"type": "bar", "x": 84, "y": 122, "w": 110, "h": 9, "measure": "d", "segments": 14, "gap": 2, "radius": 0, "color": "$text", "bg": "$faint", "warnAt": 90, "showIf": "{d.present}"},
+    {"type": "text", "x": 284, "y": 118, "text": "{d.free:bytes}", "size": 13, "color": "$text", "font": "$mono", "align": "right", "showIf": "{d.present}"},
+    {"type": "text", "x": 16, "y": 144, "text": "used:", "size": 13, "color": "$text", "font": "$mono", "showIf": "{d.present}"},
+    {"type": "text", "x": 284, "y": 144, "text": "{d.used:bytes} of {d.total:bytes}", "size": 13, "color": "$dim", "font": "$mono", "align": "right", "showIf": "{d.present}"}
+  ]
+}

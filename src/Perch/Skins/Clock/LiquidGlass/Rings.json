@@ -1,0 +1,23 @@
+{
+  // Rings: hours, minutes and seconds as rings. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "Clock",
+  "look": "Rings", "order": 6,
+  "autoLoad": true,
+  "x": -312, "y": 12,
+  "width": 300, "height": 216,
+  "updateMs": 200,
+  "background": {"material": "glass", "radius": "$radius"},
+
+  "measures": {
+    "time": {"type": "time"}
+  },
+
+  "elements": [
+    {"type": "ring", "x": 86, "y": 108, "radius": 60, "thickness": 10, "measure": "time", "field": "hourf", "max": 12, "color": "$accent", "bg": "$faint"},
+    {"type": "ring", "x": 86, "y": 108, "radius": 45, "thickness": 10, "measure": "time", "field": "minutef", "max": 60, "color": "$accent2", "bg": "$faint"},
+    {"type": "ring", "x": 86, "y": 108, "radius": 30, "thickness": 10, "measure": "time", "field": "secondf", "max": 60, "color": "$text", "bg": "$faint"},
+    {"type": "text", "x": 172, "y": 62, "text": "{time:h:mm}", "size": 40, "color": "$text", "weight": "semibold"},
+    {"type": "text", "x": 174, "y": 116, "text": "{time:dddd}", "size": 13, "color": "$text", "weight": "semibold"},
+    {"type": "text", "x": 174, "y": 136, "text": "{time:MMMM d}", "size": 13, "color": "$dim"}
+  ]
+}

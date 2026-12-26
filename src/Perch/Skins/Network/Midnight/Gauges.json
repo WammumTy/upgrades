@@ -1,29 +1,28 @@
 {
-  // Speedometer dials for download and upload (auto-scaling).
+  // Gauges: dials with needles. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
   "title": "Network",
   "look": "Gauges", "order": 4,
-  "x": -648, "y": 24,
-  "width": 300, "height": 168,
-  "background": { "color": "$panel", "radius": 18, "border": "$border" },
+  "autoLoad": true,
+  "x": -312, "y": 316,
+  "width": 300, "height": 216,
+  "background": {"color": "$panel", "radius": 22, "border": "$border"},
 
   "measures": {
-    "down": { "type": "network", "direction": "in" },
-    "up":   { "type": "network", "direction": "out" }
+    "down": {"type": "network", "direction": "in"},
+    "up": {"type": "network", "direction": "out"},
+    "net": {"type": "network"}
   },
 
   "elements": [
-    { "type": "ticks", "x": 80, "y": 92, "radius": 60, "count": 25, "start": 150, "sweep": 240, "measure": "down",
-      "length": 9, "thickness": 3, "color": "#22FFFFFF", "activeColor": "$accent" },
-    { "type": "hand", "x": 80, "y": 92, "start": 150, "sweep": 240, "measure": "down", "length": 40, "tail": 6, "thickness": 2.5,
-      "color": "$text", "cap": 5, "shadow": true },
-    { "type": "text", "x": 80, "y": 116, "align": "center", "text": "{down}", "size": 14, "weight": "semibold" },
-    { "type": "text", "x": 80, "y": 140, "align": "center", "text": "\u2193 DOWN", "size": 10.5, "weight": "bold", "color": "$accent" },
-
-    { "type": "ticks", "x": 220, "y": 92, "radius": 60, "count": 25, "start": 150, "sweep": 240, "measure": "up",
-      "length": 9, "thickness": 3, "color": "#22FFFFFF", "activeColor": "$accent2" },
-    { "type": "hand", "x": 220, "y": 92, "start": 150, "sweep": 240, "measure": "up", "length": 40, "tail": 6, "thickness": 2.5,
-      "color": "$text", "cap": 5, "shadow": true },
-    { "type": "text", "x": 220, "y": 116, "align": "center", "text": "{up}", "size": 14, "weight": "semibold" },
-    { "type": "text", "x": 220, "y": 140, "align": "center", "text": "\u2191 UP", "size": 10.5, "weight": "bold", "color": "$accent2" }
+    {"type": "text", "x": 27, "y": 19, "text": "\uE968", "size": 14, "color": "$accent", "align": "center", "font": "$icons"},
+    {"type": "text", "x": 42, "y": 17, "text": "Network", "size": 13, "color": "$text", "weight": "semibold", "w": 200},
+    {"type": "ticks", "x": 82, "y": 126, "radius": 58, "count": 25, "start": 150, "sweep": 240, "measure": "down", "length": 9, "thickness": 3, "color": "$faint", "activeColor": "$accent"},
+    {"type": "hand", "x": 82, "y": 126, "start": 150, "sweep": 240, "measure": "down", "length": 38, "tail": 6, "thickness": 2.5, "color": "$text", "cap": 5, "capColor": "$text"},
+    {"type": "text", "x": 82, "y": 152, "text": "{down}", "size": 13, "color": "$text", "weight": "semibold", "align": "center"},
+    {"type": "text", "x": 82, "y": 176, "text": "Download", "size": 11, "color": "$dim", "align": "center"},
+    {"type": "ticks", "x": 218, "y": 126, "radius": 58, "count": 25, "start": 150, "sweep": 240, "measure": "up", "length": 9, "thickness": 3, "color": "$faint", "activeColor": "$accent2"},
+    {"type": "hand", "x": 218, "y": 126, "start": 150, "sweep": 240, "measure": "up", "length": 38, "tail": 6, "thickness": 2.5, "color": "$text", "cap": 5, "capColor": "$text"},
+    {"type": "text", "x": 218, "y": 152, "text": "{up}", "size": 13, "color": "$text", "weight": "semibold", "align": "center"},
+    {"type": "text", "x": 218, "y": 176, "text": "Upload", "size": 11, "color": "$dim", "align": "center"}
   ]
 }

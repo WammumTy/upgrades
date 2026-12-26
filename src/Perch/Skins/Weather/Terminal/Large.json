@@ -1,0 +1,30 @@
+{
+  // Large: today and three more days. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "Weather",
+  "look": "Large", "order": 3,
+  "autoLoad": true,
+  "x": -624, "y": 240,
+  "width": 300, "height": 216,
+  "background": {"color": "$term", "radius": 6, "border": "$border"},
+
+  "measures": {
+    "weather": {"type": "weather", "latitude": "$latitude", "longitude": "$longitude", "units": "$units"}
+  },
+
+  "elements": [
+    {"type": "text", "x": 16, "y": 14, "text": "user@desktop:~$ weather --days 3", "size": 13, "color": "$dim", "font": "$mono"},
+    {"type": "text", "x": 14, "y": 40, "text": "{weather:0}\u00B0", "size": 28, "color": "$text", "font": "$mono", "weight": "bold"},
+    {"type": "text", "x": 284, "y": 46, "text": "$place", "size": 13, "color": "$text", "font": "$mono", "align": "right"},
+    {"type": "text", "x": 16, "y": 84, "text": "{weather.desc}", "size": 13, "color": "$text", "font": "$mono"},
+    {"type": "text", "x": 16, "y": 106, "text": "high {weather.high:0}\u00B0  low {weather.low:0}\u00B0", "size": 13, "color": "$dim", "font": "$mono", "showIf": "{weather.loaded}"},
+    {"type": "text", "x": 16, "y": 135, "text": "{weather.day1Name}", "size": 13, "color": "$text", "font": "$mono"},
+    {"type": "text", "x": 64, "y": 135, "text": "{weather.day1Desc}", "size": 13, "color": "$dim", "font": "$mono", "w": 130},
+    {"type": "text", "x": 284, "y": 135, "text": "{weather.day1High:0}\u00B0 {weather.day1Low:0}\u00B0", "size": 13, "color": "$text", "font": "$mono", "align": "right"},
+    {"type": "text", "x": 16, "y": 156, "text": "{weather.day2Name}", "size": 13, "color": "$text", "font": "$mono"},
+    {"type": "text", "x": 64, "y": 156, "text": "{weather.day2Desc}", "size": 13, "color": "$dim", "font": "$mono", "w": 130},
+    {"type": "text", "x": 284, "y": 156, "text": "{weather.day2High:0}\u00B0 {weather.day2Low:0}\u00B0", "size": 13, "color": "$text", "font": "$mono", "align": "right"},
+    {"type": "text", "x": 16, "y": 177, "text": "{weather.day3Name}", "size": 13, "color": "$text", "font": "$mono"},
+    {"type": "text", "x": 64, "y": 177, "text": "{weather.day3Desc}", "size": 13, "color": "$dim", "font": "$mono", "w": 130},
+    {"type": "text", "x": 284, "y": 177, "text": "{weather.day3High:0}\u00B0 {weather.day3Low:0}\u00B0", "size": 13, "color": "$text", "font": "$mono", "align": "right"}
+  ]
+}

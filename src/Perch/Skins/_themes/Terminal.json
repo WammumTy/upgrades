@@ -4,6 +4,7 @@
   "description": "Green-on-black command line.",
   "order": 4,
   "variables": {
+    "monochrome": "true",      // everything is drawn in one color, picked separately from the other themes
     "text": "#39FF14",
     "dim": "#9939FF14",
     "faint": "#2639FF14",

@@ -1,0 +1,20 @@
+{
+  // Slim: icons. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "Launcher",
+  "look": "Slim", "order": 2,
+  "x": -936, "y": 12,
+  "width": 300, "height": 64,
+  "background": {"color": "$term", "radius": 6, "border": "$border"},
+
+  "elements": [
+    {"type": "text", "x": 16, "y": 12, "text": "$ open", "size": 13, "color": "$dim", "font": "$mono"},
+    {"type": "text", "x": 16, "y": 33, "text": "\uE8A5", "size": 14, "color": "$text", "font": "$icons", "onClick": "shell:Personal", "tooltip": "Documents", "hoverColor": "#FFFFFFFF"},
+    {"type": "text", "x": 52, "y": 33, "text": "\uE896", "size": 14, "color": "$text", "font": "$icons", "onClick": "shell:Downloads", "tooltip": "Downloads", "hoverColor": "#FFFFFFFF"},
+    {"type": "text", "x": 88, "y": 33, "text": "\uE91B", "size": 14, "color": "$text", "font": "$icons", "onClick": "shell:My Pictures", "tooltip": "Pictures", "hoverColor": "#FFFFFFFF"},
+    {"type": "text", "x": 124, "y": 33, "text": "\uE7F8", "size": 14, "color": "$text", "font": "$icons", "onClick": "shell:MyComputerFolder", "tooltip": "This PC", "hoverColor": "#FFFFFFFF"},
+    {"type": "text", "x": 160, "y": 33, "text": "\uE8EF", "size": 14, "color": "$text", "font": "$icons", "onClick": "calc.exe", "tooltip": "Calculator", "hoverColor": "#FFFFFFFF"},
+    {"type": "text", "x": 196, "y": 33, "text": "\uE756", "size": 14, "color": "$text", "font": "$icons", "onClick": "wt.exe", "tooltip": "Terminal", "hoverColor": "#FFFFFFFF"},
+    {"type": "text", "x": 232, "y": 33, "text": "\uE713", "size": 14, "color": "$text", "font": "$icons", "onClick": "ms-settings:", "tooltip": "Settings", "hoverColor": "#FFFFFFFF"},
+    {"type": "text", "x": 268, "y": 33, "text": "\uE74D", "size": 14, "color": "$text", "font": "$icons", "onClick": "shell:RecycleBinFolder", "tooltip": "Recycle Bin", "hoverColor": "#FFFFFFFF"}
+  ]
+}

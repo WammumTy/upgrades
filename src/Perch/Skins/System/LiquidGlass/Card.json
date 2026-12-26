@@ -1,0 +1,27 @@
+{
+  // Card: CPU and memory bars. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "System",
+  "look": "Card", "order": 1,
+  "autoLoad": true,
+  "x": -312, "y": 164,
+  "width": 300, "height": 140,
+  "background": {"material": "glass", "radius": "$radius"},
+
+  "measures": {
+    "cpu": {"type": "cpu"},
+    "mem": {"type": "memory"},
+    "up": {"type": "uptime"}
+  },
+
+  "elements": [
+    {"type": "text", "x": 27, "y": 19, "text": "\uE950", "size": 14, "color": "$accent", "align": "center", "font": "$icons"},
+    {"type": "text", "x": 42, "y": 17, "text": "System", "size": 13, "color": "$text", "weight": "semibold", "w": 130},
+    {"type": "text", "x": 280, "y": 19, "text": "up {up}", "size": 11, "color": "$dim", "align": "right"},
+    {"type": "text", "x": 20, "y": 47, "text": "CPU", "size": 13, "color": "$text", "warnAt": 90},
+    {"type": "text", "x": 280, "y": 47, "text": "{cpu:0}%", "size": 13, "color": "$text", "weight": "semibold", "align": "right", "warnAt": 90},
+    {"type": "bar", "x": 20, "y": 70, "w": 260, "h": 6, "measure": "cpu", "color": "$accent", "bg": "$faint", "warnAt": 90},
+    {"type": "text", "x": 20, "y": 91, "text": "Memory", "size": 13, "color": "$text", "warnAt": 90},
+    {"type": "text", "x": 280, "y": 91, "text": "{mem.used:bytes}  \u00B7  {mem:0}%", "size": 13, "color": "$text", "weight": "semibold", "align": "right", "warnAt": 90},
+    {"type": "bar", "x": 20, "y": 114, "w": 260, "h": 6, "measure": "mem", "color": "$accent2", "bg": "$faint", "warnAt": 90}
+  ]
+}

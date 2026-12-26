@@ -1,0 +1,28 @@
+{
+  // Large: a list. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "Launcher",
+  "look": "Large", "order": 3,
+  "x": -936, "y": 12,
+  "width": 300, "height": 292,
+  "background": {"color": "$term", "radius": 6, "border": "$border"},
+
+  "elements": [
+    {"type": "text", "x": 16, "y": 14, "text": "user@desktop:~$ ls -l ~", "size": 13, "color": "$dim", "font": "$mono"},
+    {"type": "text", "x": 16, "y": 46, "text": "drwx", "size": 13, "color": "$dim", "font": "$mono"},
+    {"type": "text", "x": 66, "y": 46, "text": "docs/", "size": 13, "color": "$text", "font": "$mono", "onClick": "shell:Personal", "tooltip": "Documents", "hoverColor": "#FFFFFFFF", "weight": "bold"},
+    {"type": "text", "x": 16, "y": 74, "text": "drwx", "size": 13, "color": "$dim", "font": "$mono"},
+    {"type": "text", "x": 66, "y": 74, "text": "downloads/", "size": 13, "color": "$text", "font": "$mono", "onClick": "shell:Downloads", "tooltip": "Downloads", "hoverColor": "#FFFFFFFF", "weight": "bold"},
+    {"type": "text", "x": 16, "y": 102, "text": "drwx", "size": 13, "color": "$dim", "font": "$mono"},
+    {"type": "text", "x": 66, "y": 102, "text": "pictures/", "size": 13, "color": "$text", "font": "$mono", "onClick": "shell:My Pictures", "tooltip": "Pictures", "hoverColor": "#FFFFFFFF", "weight": "bold"},
+    {"type": "text", "x": 16, "y": 130, "text": "drwx", "size": 13, "color": "$dim", "font": "$mono"},
+    {"type": "text", "x": 66, "y": 130, "text": "pc/", "size": 13, "color": "$text", "font": "$mono", "onClick": "shell:MyComputerFolder", "tooltip": "This PC", "hoverColor": "#FFFFFFFF", "weight": "bold"},
+    {"type": "text", "x": 16, "y": 158, "text": "drwx", "size": 13, "color": "$dim", "font": "$mono"},
+    {"type": "text", "x": 66, "y": 158, "text": "calc/", "size": 13, "color": "$text", "font": "$mono", "onClick": "calc.exe", "tooltip": "Calculator", "hoverColor": "#FFFFFFFF", "weight": "bold"},
+    {"type": "text", "x": 16, "y": 186, "text": "drwx", "size": 13, "color": "$dim", "font": "$mono"},
+    {"type": "text", "x": 66, "y": 186, "text": "term/", "size": 13, "color": "$text", "font": "$mono", "onClick": "wt.exe", "tooltip": "Terminal", "hoverColor": "#FFFFFFFF", "weight": "bold"},
+    {"type": "text", "x": 16, "y": 214, "text": "drwx", "size": 13, "color": "$dim", "font": "$mono"},
+    {"type": "text", "x": 66, "y": 214, "text": "settings/", "size": 13, "color": "$text", "font": "$mono", "onClick": "ms-settings:", "tooltip": "Settings", "hoverColor": "#FFFFFFFF", "weight": "bold"},
+    {"type": "text", "x": 16, "y": 242, "text": "drwx", "size": 13, "color": "$dim", "font": "$mono"},
+    {"type": "text", "x": 66, "y": 242, "text": "trash/", "size": 13, "color": "$text", "font": "$mono", "onClick": "shell:RecycleBinFolder", "tooltip": "Recycle Bin", "hoverColor": "#FFFFFFFF", "weight": "bold"}
+  ]
+}

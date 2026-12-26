@@ -1,0 +1,18 @@
+{
+  // Slim: one line. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "Weather",
+  "look": "Slim", "order": 2,
+  "autoLoad": true,
+  "x": -624, "y": 240,
+  "width": 300, "height": 64,
+  "background": {"color": "$term", "radius": 6, "border": "$border"},
+
+  "measures": {
+    "weather": {"type": "weather", "latitude": "$latitude", "longitude": "$longitude", "units": "$units"}
+  },
+
+  "elements": [
+    {"type": "text", "x": 16, "y": 12, "text": "$ weather", "size": 13, "color": "$dim", "font": "$mono"},
+    {"type": "text", "x": 16, "y": 33, "text": "{weather:0}\u00B0  {weather.desc}", "size": 13, "color": "$text", "font": "$mono", "w": 268, "weight": "bold"}
+  ]
+}

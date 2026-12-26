@@ -1,0 +1,28 @@
+{
+  // Large: bars and history. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "System",
+  "look": "Large", "order": 3,
+  "autoLoad": true,
+  "x": -312, "y": 164,
+  "width": 300, "height": 216,
+  "background": {"color": "$term", "radius": 6, "border": "$border"},
+
+  "measures": {
+    "cpu": {"type": "cpu"},
+    "mem": {"type": "memory"},
+    "up": {"type": "uptime"}
+  },
+
+  "elements": [
+    {"type": "text", "x": 16, "y": 14, "text": "user@desktop:~$ top", "size": 13, "color": "$dim", "font": "$mono"},
+    {"type": "text", "x": 16, "y": 46, "text": "cpu", "size": 13, "color": "$text", "font": "$mono"},
+    {"type": "bar", "x": 84, "y": 50, "w": 110, "h": 9, "measure": "cpu", "segments": 14, "gap": 2, "radius": 0, "color": "$text", "bg": "$faint", "warnAt": 90},
+    {"type": "text", "x": 284, "y": 46, "text": "{cpu:0}%", "size": 13, "color": "$text", "font": "$mono", "align": "right"},
+    {"type": "text", "x": 16, "y": 72, "text": "memory", "size": 13, "color": "$text", "font": "$mono"},
+    {"type": "bar", "x": 84, "y": 76, "w": 110, "h": 9, "measure": "mem", "segments": 14, "gap": 2, "radius": 0, "color": "$text", "bg": "$faint", "warnAt": 90},
+    {"type": "text", "x": 284, "y": 72, "text": "{mem:0}%", "size": 13, "color": "$text", "font": "$mono", "align": "right"},
+    {"type": "text", "x": 16, "y": 98, "text": "uptime", "size": 13, "color": "$text", "font": "$mono"},
+    {"type": "text", "x": 284, "y": 98, "text": "{up}", "size": 13, "color": "$text", "font": "$mono", "align": "right"},
+    {"type": "graph", "x": 16, "y": 132, "w": 268, "h": 68, "measures": ["cpu", "mem"], "colors": ["$accent", "$accent2"], "thickness": 1.4, "points": 60, "bg": "$fill", "radius": 0}
+  ]
+}

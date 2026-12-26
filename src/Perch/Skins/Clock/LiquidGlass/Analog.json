@@ -1,31 +1,28 @@
 {
-  // Liquid Glass: a round glass dial. The whole rim lenses the wallpaper.
+  // Analog: a classic dial. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
   "title": "Clock",
-  "look": "Analog", "order": 3,
+  "look": "Analog", "order": 4,
   "autoLoad": true,
-  "x": -324, "y": 24,
-  "width": 300, "height": 300,
+  "x": -312, "y": 12,
+  "width": 292, "height": 292,
   "updateMs": 100,
-  "background": { "material": "glass", "radius": 150, "bezel": 30, "refraction": 22 },
-  "variables": { "cx": "150", "cy": "150" },
+  "background": {"material": "glass", "radius": 146, "bezel": 30, "refraction": 22},
 
-  "measures": { "time": { "type": "time" } },
+  "measures": {
+    "time": {"type": "time"}
+  },
 
   "elements": [
-    { "type": "ticks", "x": "$cx", "y": "$cy", "radius": 118, "count": 60, "length": 4, "thickness": 1.2, "color": "$dim",
-      "majorEvery": 5, "majorLength": 11, "majorThickness": 3, "majorColor": "$text", "round": true },
-    { "type": "text", "x": "$cx", "y": 46,  "align": "center", "text": "12", "size": 22, "weight": "semibold", "color": "$text", "shadow": "$shadow" },
-    { "type": "text", "x": 238, "y": 135, "align": "center", "text": "3",  "size": 22, "weight": "semibold", "color": "$text", "shadow": "$shadow" },
-    { "type": "text", "x": "$cx", "y": 224, "align": "center", "text": "6",  "size": 22, "weight": "semibold", "color": "$text", "shadow": "$shadow" },
-    { "type": "text", "x": 62,  "y": 135, "align": "center", "text": "9",  "size": 22, "weight": "semibold", "color": "$text", "shadow": "$shadow" },
-
-    { "type": "rect", "x": 110, "y": 186, "w": 80, "h": 24, "radius": 12, "color": "$fill" },
-    { "type": "text", "x": "$cx", "y": 189, "align": "center", "text": "{time:ddd d}", "size": 12, "weight": "bold", "transform": "upper", "color": "$text" },
-
-    { "type": "hand", "x": "$cx", "y": "$cy", "measure": "time", "field": "hourf",   "max": 12, "length": 64,  "tail": 10, "thickness": 8, "color": "$text", "round": true, "shadow": true },
-    { "type": "hand", "x": "$cx", "y": "$cy", "measure": "time", "field": "minutef", "max": 60, "length": 100, "tail": 12, "thickness": 5, "color": "$text", "round": true, "shadow": true },
-    { "type": "hand", "x": "$cx", "y": "$cy", "measure": "time", "field": "secondf", "max": 60, "length": 112, "tail": 22, "thickness": 1.8,
-      "color": "$accent", "cap": 6, "capColor": "$accent", "shadow": true },
-    { "type": "circle", "x": "$cx", "y": "$cy", "radius": 2.2, "color": "$onAccent" }
+    {"type": "ticks", "x": 146, "y": 146, "radius": 118, "count": 60, "length": 4, "thickness": 1.2, "color": "$dim", "majorEvery": 5, "majorLength": 11, "majorThickness": 3, "majorColor": "$text", "round": true},
+    {"type": "text", "x": 146, "y": 42, "text": "12", "size": 22, "color": "$text", "align": "center", "weight": "semibold"},
+    {"type": "text", "x": 234, "y": 131, "text": "3", "size": 22, "color": "$text", "align": "center", "weight": "semibold"},
+    {"type": "text", "x": 146, "y": 220, "text": "6", "size": 22, "color": "$text", "align": "center", "weight": "semibold"},
+    {"type": "text", "x": 58, "y": 131, "text": "9", "size": 22, "color": "$text", "align": "center", "weight": "semibold"},
+    {"type": "rect", "x": 106, "y": 182, "w": 80, "h": 24, "radius": 12, "color": "$fill"},
+    {"type": "text", "x": 146, "y": 187, "text": "{time:ddd d}", "size": 11, "color": "$text", "align": "center", "weight": "bold", "transform": "upper"},
+    {"type": "hand", "x": 146, "y": 146, "measure": "time", "field": "hourf", "max": 12, "length": 64, "tail": 10, "thickness": 8, "color": "$text", "round": true, "shadow": true},
+    {"type": "hand", "x": 146, "y": 146, "measure": "time", "field": "minutef", "max": 60, "length": 100, "tail": 12, "thickness": 5, "color": "$text", "round": true, "shadow": true},
+    {"type": "hand", "x": 146, "y": 146, "measure": "time", "field": "secondf", "max": 60, "length": 112, "tail": 22, "thickness": 1.8, "color": "$accent", "round": true, "shadow": true, "cap": 6, "capColor": "$accent"},
+    {"type": "circle", "x": 146, "y": 146, "radius": 2.2, "color": "$onAccent"}
   ]
 }

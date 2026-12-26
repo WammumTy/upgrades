@@ -110,7 +110,7 @@ abstract class Element
     public bool Failed { get; set; }
     protected Brush? HoverBrush { get; }
     protected ValueSource? Src { get; set; }
-    readonly string? showIf;
+    readonly string? showIf, hideIf;
 
     protected Element(Props p)
     {
@@ -118,6 +118,7 @@ abstract class Element
         Tooltip = p.Str("tooltip");
         HoverBrush = p.GetBrush("hoverColor");
         showIf = p.Str("showIf");
+        hideIf = p.Str("hideIf");
     }
 
     public static Element Create(Props p)
@@ -140,7 +141,9 @@ abstract class Element
         };
     }
 
-    public bool IsVisible(Skin s) => showIf == null || Template.Truthy(Template.Format(showIf, s));
+    public bool IsVisible(Skin s) =>
+        (showIf == null || Template.Truthy(Template.Format(showIf, s))) &&
+        (hideIf == null || !Template.Truthy(Template.Format(hideIf, s)));
 
     /// <summary>True for elements drawn as glass, which need to see the wallpaper behind the widget.</summary>
     public virtual bool IsGlass => false;
@@ -326,7 +329,8 @@ sealed class BarElement : Element
 
     public override void Render(DrawingContext dc, RenderContext rc, bool hovered)
     {
-        Bounds = r;
+        // Thin bars get a taller click area (e.g. for "media:seek").
+        Bounds = OnClick == null ? r : Rect.Inflate(r, vertical ? 6 : 0, vertical ? 0 : 6);
         double f = Src!.Fraction(rc.Skin);
         if (segments > 1) { RenderSegments(dc, f); return; }
         if (bg != null) dc.DrawRoundedRectangle(bg, null, r, radius, radius);
@@ -692,11 +696,18 @@ sealed class GraphElement : Element
 sealed class ImageElement : Element
 {
     readonly Rect r;
-    readonly ImageSource img;
-    readonly double opacity;
+    readonly ImageSource? img;
+    readonly string? measure;
+    readonly double opacity, radius;
+
+    public override IEnumerable<string> MeasureRefs => measure == null ? [] : [measure];
 
     public ImageElement(Props p) : base(p)
     {
+        opacity = Math.Clamp(p.Num("opacity", 1), 0, 1);
+        radius = Math.Max(0, p.Num("radius", 0));
+        measure = p.Str("measure");
+        if (measure != null) { r = ReadRect(p); return; } // cover art from a media measure
         var path = p.Str("path") ?? p.Str("src") ?? throw new SkinException($"{p.Where}: image needs \"path\"");
         path = Environment.ExpandEnvironmentVariables(path);
         var full = Path.IsPathRooted(path) ? path : Path.Combine(p.Folder, path);
@@ -712,15 +723,25 @@ sealed class ImageElement : Element
         double w = p.NumOpt("w") ?? p.NumOpt("width") ?? bi.Width;
         double h = p.NumOpt("h") ?? p.NumOpt("height") ?? bi.Height * (w / Math.Max(1, bi.Width));
         r = new Rect(p.Num("x", 0), p.Num("y", 0), w, h);
-        opacity = Math.Clamp(p.Num("opacity", 1), 0, 1);
     }
 
     public override void Render(DrawingContext dc, RenderContext rc, bool hovered)
     {
         Bounds = r;
+        var pic = measure == null ? img : (rc.Skin.Measure(measure) as MediaMeasure)?.Cover;
+        if (pic == null) return;
+        var to = r;
+        if (measure != null)
+        {
+            // Covers are shown whole, centered in the box, never stretched or cropped.
+            double k = Math.Min(r.Width / Math.Max(1, pic.Width), r.Height / Math.Max(1, pic.Height));
+            to = new Rect(r.X + (r.Width - pic.Width * k) / 2, r.Y + (r.Height - pic.Height * k) / 2, pic.Width * k, pic.Height * k);
+        }
         bool fade = opacity < 1 && !(hovered && OnClick != null);
         if (fade) dc.PushOpacity(opacity);
-        dc.DrawImage(img, r);
+        if (radius > 0) dc.PushClip(new RectangleGeometry(to, radius, radius));
+        dc.DrawImage(pic, to);
+        if (radius > 0) dc.Pop();
         if (fade) dc.Pop();
     }
 }
