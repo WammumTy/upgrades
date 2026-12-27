@@ -441,6 +441,16 @@ sealed class PerchHost(Application app)
         catch (Exception) { return null; }
     }
 
+    public string? DiscordServer()
+    {
+        try
+        {
+            var file = Path.Combine(Paths.Skins, "Discord", "_variables.json");
+            return File.Exists(file) && Json.ParseFile(file) is JsonObject o && DiscordServers.IsId(Json.AsString(o["server"])) ? Json.AsString(o["serverName"]) is { Length: > 0 } n ? n : "Set" : null;
+        }
+        catch (Exception) { return null; }
+    }
+
     public void ResetPositions()
     {
         foreach (var st in Settings.Skins.Values) { st.X = null; st.Y = null; }
@@ -600,6 +610,12 @@ sealed class PerchHost(Application app)
             MediaMeasure.Command(a[6..].Trim().ToLowerInvariant(), media?.App, media?.Shown, at);
             return;
         }
+        if (a.Equals("discord:open", StringComparison.OrdinalIgnoreCase))
+        {
+            DiscordServers.Open(this, skin.Measures.Values.OfType<DiscordMeasure>().FirstOrDefault()?.Server ?? "");
+            return;
+        }
+        if (a.Equals("discord:pick", StringComparison.OrdinalIgnoreCase)) { SetDiscordServer(); return; }
         if (a.StartsWith("perch:", StringComparison.OrdinalIgnoreCase))
         {
             var cmd = a[6..].Trim();
@@ -655,6 +671,18 @@ sealed class PerchHost(Application app)
         {
             Shell("notepad.exe", $"\"{path}\"");
         }
+    }
+
+    DiscordDialog? discordDialog;
+
+    /// <summary>Opens the server picker. Saving writes Skins\Discord\_variables.json, which hot reload picks up.</summary>
+    public void SetDiscordServer()
+    {
+        if (discordDialog != null) { discordDialog.Activate(); return; }
+        discordDialog = new DiscordDialog(Path.Combine(Paths.Skins, "Discord", "_variables.json"));
+        discordDialog.Closed += (_, _) => { discordDialog = null; Changed?.Invoke(); };
+        discordDialog.Show();
+        discordDialog.Activate();
     }
 
     LocationDialog? locationDialog;

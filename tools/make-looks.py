@@ -12,11 +12,11 @@ CAP, BODY, TITLE, NUM, HERO = 11, 13, 16, 28, 64
 GLYPHS = 'Segoe UI Symbol, Segoe Fluent Icons, Segoe MDL2 Assets'
 H = lambda n: 76 * n - 12
 POS = {'Clock': (-312, 12), 'System': (-312, 164), 'Network': (-312, 316), 'NowPlaying': (-624, 12), 'Weather': (-624, 240),
-       'Drives': (-624, 392), 'Notes': (-624, 544), 'Launcher': (-936, 12)}
+       'Drives': (-624, 392), 'Notes': (-624, 544), 'Launcher': (-936, 12), 'Discord': (-936, 240)}
 AUTO = {'Clock', 'System', 'Network', 'NowPlaying', 'Weather'}
 TITLES = {'NowPlaying': 'Now Playing'}
 ICON = {'Clock': '\uE823', 'System': '\uE950', 'Network': '\uE968', 'NowPlaying': '\uE8D6', 'Weather': '\uE707', 'Drives': '\uEDA2',
-        'Notes': '\uE70B', 'Launcher': '\uE8FC'}
+        'Notes': '\uE70B', 'Launcher': '\uE8FC', 'Discord': '\uE8F2'}
 WEATHER = {'weather': {'type': 'weather', 'latitude': '$latitude', 'longitude': '$longitude', 'units': '$units'}}
 
 # ------------------------------------------------------------------ building blocks
@@ -143,6 +143,26 @@ def weather():
                  SB(x + 40, 220, '{weather.%sHigh:0}\u00B0' % d, TITLE, align='center'), T(x + 40, 245, '{weather.%sLow:0}\u00B0' % d, CAP, '$dim', align='center')]
     yield 'Large', H(4), WEATHER, top + days, 'today and the next three days', {}
 
+DISCORD = {'discord': {'type': 'discord', 'server': '$server'}}
+def discord_open(h): return [R(0, 0, 300, h, onClick='discord:open', tooltip='Open {discord.name} in Discord', showIf='{discord.loaded}')]
+
+def discord_pick(x, cy, w, text):
+    k = dict(showIf='{discord.setup}')
+    return [R(x, cy - 16, w, 32, 16, color='$accent', hoverColor='$text', onClick='discord:pick', tooltip='Choose which server to show', **k), SB(x + w / 2, cy - 9, text, color='$onAccent', align='center', **k)]
+
+def discord():
+    live = dict(showIf='{discord.loaded}')
+    top = [I(27, 26, ICON['Discord']), SB(42, 17, '{discord.name}', w=238, showIf='{discord.loaded}'), SB(42, 17, 'Discord', hideIf='{discord.loaded}'), T(280, 19, '{discord.desc}', CAP, '$dim', align='right')]
+    yield 'Slim', H(1), DISCORD, discord_open(H(1)) + [C(32, 32, 18, color='$fill'), I(32, 32, ICON['Discord'], 15), SB(60, 12, '{discord.count}', NUM, **live), SB(150, 12, '{discord.name}', align='right', w=130, **live), T(280, 34, '{discord.voiceText}', CAP, '$dim', align='right'),
+        SB(62, 12, 'Discord', hideIf='{discord.loaded}'), T(62, 33, '{discord.desc}', CAP, '$dim')] + discord_pick(218, 32, 66, 'Pick'), 'how many are online, in one line', {}
+    yield 'Card', H(2), DISCORD, discord_open(H(2)) + top + discord_pick(82, 84, 136, 'Pick a server') + [SB(17, 41, '{discord.count}', HERO, **live), SB(280, 64, 'online', align='right', **live), SB(280, 84, '{discord.voiceText}', color='$accent', align='right', hideIf='{discord.quiet}'), T(280, 84, '{discord.voiceText}', color='$dim', align='right', showIf='{discord.quiet}'), T(160, 107, '{discord.voiceWho}', CAP, '$dim', align='right', w=120)], 'how many are online and who is in voice', {}
+    rows = []
+    for i in range(1, 10):
+        y, f = 24 + 26 * i, 'discord.row%d' % i
+        rows += [SB(20, y, '{%shead}' % f), I(27, y + 9, '\uE767', 13, showIf='{%svoice}' % f), T(42, y, '{%svoice}' % f, w=100), C(27, y + 9, 4, color='$accent', showIf='{%son}' % f), C(27, y + 9, 4, color='$dim', showIf='{%saway}' % f),
+                 T(42, y, '{%stext}' % f, w=128), T(150, y + 1.5, '{%ssub}' % f, CAP, '$dim', align='right', w=130)]
+    yield 'Large', H(4), DISCORD, discord_open(H(4)) + top + discord_pick(82, 146, 136, 'Pick a server') + rows, 'who is in voice and who is online', {}
+
 def notes():
     edit = lambda x, cy: button(x, cy, 14, '\uE70F', 13, 'notes.txt', 'Edit notes.txt')
     page = lambda h: head('Notes', 'Notes') + edit(268, 26) + [T(20, 48, '{notes}', BODY, w=260, h=h - 66, wrap=True, lineHeight=20)]
@@ -242,6 +262,10 @@ def terminal():
     yield 'Weather', ('Slim', H(1), WEATHER, slim('weather', '{weather:0}\u00B0  {weather.desc}'), 'one line', {})
     yield 'Weather', ('Card', H(2), WEATHER, th('weather') + wt, 'today', {})
     yield 'Weather', ('Large', H(3), WEATHER, th('weather --days 3') + wt + [e for i in (1, 2, 3) for e in (M(16, 114 + 21 * i, '{weather.day%dName}' % i), M(64, 114 + 21 * i, '{weather.day%dDesc}' % i, w=130, color='$dim'), M(284, 114 + 21 * i, '{weather.day%dHigh:0}\u00B0 {weather.day%dLow:0}\u00B0' % (i, i), align='right'))], 'today and three more days', {})
+    ask = lambda y: [M(16, y, '{discord.desc}', w=170, color='$dim'), M(284, y, '[pick]', align='right', onClick='discord:pick', tooltip='Choose which server to show', showIf='{discord.setup}', **LIT)]
+    yield 'Discord', ('Slim', H(1), DISCORD, discord_open(H(1)) + [M(16, 12, '$ who', color='$dim'), M(16, 33, '{discord.count} online  {discord.voice:0} in voice', w=268, weight='bold', showIf='{discord.loaded}')] + ask(33), 'one line', {})
+    yield 'Discord', ('Card', H(2), DISCORD, discord_open(H(2)) + th('who') + [M(14, 40, '{discord.count}', NUM, weight='bold', showIf='{discord.loaded}'), M(154, 46, '{discord.name}', align='right', w=130, showIf='{discord.loaded}'), M(16, 84, '{discord.voiceText}'), M(16, 106, '{discord.voiceWho}', w=268, color='$dim')] + ask(46), 'how many are online', {})
+    yield 'Discord', ('Large', H(3), DISCORD, discord_open(H(3)) + th('who --all') + ask(42) + [e for i in range(1, 9) for f in ['discord.row%d' % i] for e in (M(16, 20 + 21 * i, '{%shead}' % f, weight='bold'), M(16, 20 + 21 * i, '  {%svoice}' % f, w=130), M(16, 20 + 21 * i, '  {%stext}' % f, w=130), M(154, 20 + 21 * i, '{%ssub}' % f, w=130, align='right', color='$dim'))], 'who is in voice and who is online', {})
     edit = lambda y: [M(284, y, '[edit]', align='right', onClick='notes.txt', tooltip='Edit notes.txt', **LIT)]
     yield 'Notes', ('Slim', H(1), NOTES, slim('head notes.txt', '{notes}', h=17) + edit(12), 'one line', {})
     for look, n_ in (('Card', 3), ('Large', 4)):
@@ -293,7 +317,7 @@ def write(widget, style, look, height, measures, elements, note, extra):
     written.add(path)
 
 if __name__ == '__main__':
-    BASE = [('Clock', clock), ('System', system), ('Network', network), ('NowPlaying', now_playing), ('Weather', weather), ('Drives', drives), ('Notes', notes), ('Launcher', launcher)]
+    BASE = [('Clock', clock), ('System', system), ('Network', network), ('NowPlaying', now_playing), ('Weather', weather), ('Drives', drives), ('Notes', notes), ('Launcher', launcher), ('Discord', discord)]
     for style in ('LiquidGlass', 'Midnight'):
         for widget, looks in BASE:
             for l in looks(): write(widget, style, *l)

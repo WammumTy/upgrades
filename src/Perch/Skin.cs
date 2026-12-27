@@ -54,6 +54,8 @@ sealed class Skin
 
     /// <summary>Shows weather but no location has been picked yet.</summary>
     public bool NeedsLocation => Measures.Values.Any(m => m is WeatherMeasure { NeedsLocation: true });
+    /// <summary>Shows a Discord server but none has been picked yet, or it shares nothing.</summary>
+    public bool NeedsServer => Measures.Values.Any(m => m is DiscordMeasure { NeedsServer: true });
 
     /// <summary>Loads one look. <paramref name="relPath"/> is relative to the skin folder, e.g. "LiquidGlass\Analog.json".</summary>
     public static Skin Load(string folder, IReadOnlyDictionary<string, string> vars, string relPath, ThemeInfo? theme = null)

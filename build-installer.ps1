@@ -17,6 +17,9 @@ $weather = Get-Content (Join-Path $app 'Skins\Weather\_variables.json') -Raw
 if ($weather -notmatch '"latitude":\s*""' -or $weather -notmatch '"longitude":\s*""') {
     throw 'src\Perch\Skins\Weather\_variables.json contains a location. Blank out latitude and longitude before building a public installer.'
 }
+if ((Get-Content (Join-Path $app 'Skins\Discord\_variables.json') -Raw) -notmatch '"server":\s*""') {
+    throw 'src\Perch\Skins\Discord\_variables.json contains a server. Blank it out before building a public installer.'
+}
 
 if ($ReuseApp -and -not (Test-Path (Join-Path $published 'Perch.exe'))) { throw 'Nothing to reuse yet. Run without -ReuseApp first.' }
 $old = if ($ReuseApp) { $payload } else { $work }

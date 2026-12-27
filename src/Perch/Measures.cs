@@ -73,6 +73,7 @@ abstract class Measure
             "time" or "clock" => new TimeMeasure(),
             "file" or "textfile" => new FileMeasure(),
             "weather" => new WeatherMeasure(),
+            "discord" => new DiscordMeasure(),
             "media" or "nowplaying" => new MediaMeasure(),
             "" => throw new SkinException($"measure \"{name}\" is missing \"type\""),
             _ => throw new SkinException($"measure \"{name}\": unknown type \"{type}\". Available: cpu, memory, disk, network, battery, uptime, time, file, weather, media"),

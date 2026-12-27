@@ -1,0 +1,51 @@
+{
+  // Large: who is in voice and who is online. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "Discord",
+  "look": "Large", "order": 3,
+  "x": -936, "y": 240,
+  "width": 300, "height": 216,
+  "background": {"color": "$term", "radius": 6, "border": "$border"},
+
+  "measures": {
+    "discord": {"type": "discord", "server": "$server"}
+  },
+
+  "elements": [
+    {"type": "rect", "x": 0, "y": 0, "w": 300, "h": 216, "radius": 0, "onClick": "discord:open", "tooltip": "Open {discord.name} in Discord", "showIf": "{discord.loaded}"},
+    {"type": "text", "x": 16, "y": 14, "text": "user@desktop:~$ who --all", "size": 13, "color": "$dim", "font": "$mono"},
+    {"type": "text", "x": 16, "y": 42, "text": "{discord.desc}", "size": 13, "color": "$dim", "font": "$mono", "w": 170},
+    {"type": "text", "x": 284, "y": 42, "text": "[pick]", "size": 13, "color": "$text", "font": "$mono", "align": "right", "onClick": "discord:pick", "tooltip": "Choose which server to show", "showIf": "{discord.setup}", "hoverColor": "#FFFFFFFF", "weight": "bold"},
+    {"type": "text", "x": 16, "y": 41, "text": "{discord.row1head}", "size": 13, "color": "$text", "font": "$mono", "weight": "bold"},
+    {"type": "text", "x": 16, "y": 41, "text": "  {discord.row1voice}", "size": 13, "color": "$text", "font": "$mono", "w": 130},
+    {"type": "text", "x": 16, "y": 41, "text": "  {discord.row1text}", "size": 13, "color": "$text", "font": "$mono", "w": 130},
+    {"type": "text", "x": 154, "y": 41, "text": "{discord.row1sub}", "size": 13, "color": "$dim", "font": "$mono", "w": 130, "align": "right"},
+    {"type": "text", "x": 16, "y": 62, "text": "{discord.row2head}", "size": 13, "color": "$text", "font": "$mono", "weight": "bold"},
+    {"type": "text", "x": 16, "y": 62, "text": "  {discord.row2voice}", "size": 13, "color": "$text", "font": "$mono", "w": 130},
+    {"type": "text", "x": 16, "y": 62, "text": "  {discord.row2text}", "size": 13, "color": "$text", "font": "$mono", "w": 130},
+    {"type": "text", "x": 154, "y": 62, "text": "{discord.row2sub}", "size": 13, "color": "$dim", "font": "$mono", "w": 130, "align": "right"},
+    {"type": "text", "x": 16, "y": 83, "text": "{discord.row3head}", "size": 13, "color": "$text", "font": "$mono", "weight": "bold"},
+    {"type": "text", "x": 16, "y": 83, "text": "  {discord.row3voice}", "size": 13, "color": "$text", "font": "$mono", "w": 130},
+    {"type": "text", "x": 16, "y": 83, "text": "  {discord.row3text}", "size": 13, "color": "$text", "font": "$mono", "w": 130},
+    {"type": "text", "x": 154, "y": 83, "text": "{discord.row3sub}", "size": 13, "color": "$dim", "font": "$mono", "w": 130, "align": "right"},
+    {"type": "text", "x": 16, "y": 104, "text": "{discord.row4head}", "size": 13, "color": "$text", "font": "$mono", "weight": "bold"},
+    {"type": "text", "x": 16, "y": 104, "text": "  {discord.row4voice}", "size": 13, "color": "$text", "font": "$mono", "w": 130},
+    {"type": "text", "x": 16, "y": 104, "text": "  {discord.row4text}", "size": 13, "color": "$text", "font": "$mono", "w": 130},
+    {"type": "text", "x": 154, "y": 104, "text": "{discord.row4sub}", "size": 13, "color": "$dim", "font": "$mono", "w": 130, "align": "right"},
+    {"type": "text", "x": 16, "y": 125, "text": "{discord.row5head}", "size": 13, "color": "$text", "font": "$mono", "weight": "bold"},
+    {"type": "text", "x": 16, "y": 125, "text": "  {discord.row5voice}", "size": 13, "color": "$text", "font": "$mono", "w": 130},
+    {"type": "text", "x": 16, "y": 125, "text": "  {discord.row5text}", "size": 13, "color": "$text", "font": "$mono", "w": 130},
+    {"type": "text", "x": 154, "y": 125, "text": "{discord.row5sub}", "size": 13, "color": "$dim", "font": "$mono", "w": 130, "align": "right"},
+    {"type": "text", "x": 16, "y": 146, "text": "{discord.row6head}", "size": 13, "color": "$text", "font": "$mono", "weight": "bold"},
+    {"type": "text", "x": 16, "y": 146, "text": "  {discord.row6voice}", "size": 13, "color": "$text", "font": "$mono", "w": 130},
+    {"type": "text", "x": 16, "y": 146, "text": "  {discord.row6text}", "size": 13, "color": "$text", "font": "$mono", "w": 130},
+    {"type": "text", "x": 154, "y": 146, "text": "{discord.row6sub}", "size": 13, "color": "$dim", "font": "$mono", "w": 130, "align": "right"},
+    {"type": "text", "x": 16, "y": 167, "text": "{discord.row7head}", "size": 13, "color": "$text", "font": "$mono", "weight": "bold"},
+    {"type": "text", "x": 16, "y": 167, "text": "  {discord.row7voice}", "size": 13, "color": "$text", "font": "$mono", "w": 130},
+    {"type": "text", "x": 16, "y": 167, "text": "  {discord.row7text}", "size": 13, "color": "$text", "font": "$mono", "w": 130},
+    {"type": "text", "x": 154, "y": 167, "text": "{discord.row7sub}", "size": 13, "color": "$dim", "font": "$mono", "w": 130, "align": "right"},
+    {"type": "text", "x": 16, "y": 188, "text": "{discord.row8head}", "size": 13, "color": "$text", "font": "$mono", "weight": "bold"},
+    {"type": "text", "x": 16, "y": 188, "text": "  {discord.row8voice}", "size": 13, "color": "$text", "font": "$mono", "w": 130},
+    {"type": "text", "x": 16, "y": 188, "text": "  {discord.row8text}", "size": 13, "color": "$text", "font": "$mono", "w": 130},
+    {"type": "text", "x": 154, "y": 188, "text": "{discord.row8sub}", "size": 13, "color": "$dim", "font": "$mono", "w": 130, "align": "right"}
+  ]
+}

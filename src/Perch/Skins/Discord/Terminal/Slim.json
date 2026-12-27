@@ -1,0 +1,20 @@
+{
+  // Slim: one line. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "Discord",
+  "look": "Slim", "order": 2,
+  "x": -936, "y": 240,
+  "width": 300, "height": 64,
+  "background": {"color": "$term", "radius": 6, "border": "$border"},
+
+  "measures": {
+    "discord": {"type": "discord", "server": "$server"}
+  },
+
+  "elements": [
+    {"type": "rect", "x": 0, "y": 0, "w": 300, "h": 64, "radius": 0, "onClick": "discord:open", "tooltip": "Open {discord.name} in Discord", "showIf": "{discord.loaded}"},
+    {"type": "text", "x": 16, "y": 12, "text": "$ who", "size": 13, "color": "$dim", "font": "$mono"},
+    {"type": "text", "x": 16, "y": 33, "text": "{discord.count} online  {discord.voice:0} in voice", "size": 13, "color": "$text", "font": "$mono", "w": 268, "weight": "bold", "showIf": "{discord.loaded}"},
+    {"type": "text", "x": 16, "y": 33, "text": "{discord.desc}", "size": 13, "color": "$dim", "font": "$mono", "w": 170},
+    {"type": "text", "x": 284, "y": 33, "text": "[pick]", "size": 13, "color": "$text", "font": "$mono", "align": "right", "onClick": "discord:pick", "tooltip": "Choose which server to show", "showIf": "{discord.setup}", "hoverColor": "#FFFFFFFF", "weight": "bold"}
+  ]
+}

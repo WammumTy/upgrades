@@ -33,7 +33,7 @@ sealed class PerchWindow : Window
     static readonly Dictionary<string, string> Icons = new(StringComparer.OrdinalIgnoreCase)
     {
         ["Clock"] = "\uE823", ["System"] = "\uE950", ["Network"] = "\uE968", ["NowPlaying"] = "\uE8D6", ["Weather"] = "\uE707",
-        ["Drives"] = "\uEDA2", ["Notes"] = "\uE70B", ["Launcher"] = "\uE8FC",
+        ["Drives"] = "\uEDA2", ["Notes"] = "\uE70B", ["Launcher"] = "\uE8FC", ["Discord"] = "\uE8F2",
     };
 
     const double Wide = 420, Tall = 676, Shadow = 16, Gap = 12;
@@ -309,6 +309,7 @@ sealed class PerchWindow : Window
 
         var files = new WrapPanel();
         if (name.Equals("Weather", StringComparison.OrdinalIgnoreCase)) files.Children.Add(Ui.Button("Change city…", host.SetWeatherLocation));
+        if (name.Equals("Discord", StringComparison.OrdinalIgnoreCase)) files.Children.Add(Ui.Button("Change server…", host.SetDiscordServer));
         if (name.Equals("Notes", StringComparison.OrdinalIgnoreCase)) files.Children.Add(Ui.Button("Edit notes…", () => host.Shell(Path.Combine(Paths.Skins, name, "notes.txt"))));
         files.Children.Add(Ui.Button("Edit this look's file…", () => host.OpenInEditor(Path.Combine(Paths.Skins, name, look.RelPath))));
         foreach (FrameworkElement f in files.Children) f.Margin = new Thickness(0, 0, 8, 8);
@@ -456,6 +457,7 @@ sealed class PerchWindow : Window
             Children =
             {
                 Ui.Line("Weather city", host.WeatherPlace() ?? "Not set yet", Ui.Button("Change…", host.SetWeatherLocation), first: true),
+                Ui.Line("Discord server", host.DiscordServer() ?? "Not set yet", Ui.Button("Change…", host.SetDiscordServer)),
                 Ui.Line("Widget positions", "Put every widget back where it started", Ui.Button("Reset positions", host.ResetPositions)),
             },
         }));

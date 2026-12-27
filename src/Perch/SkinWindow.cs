@@ -256,6 +256,7 @@ sealed class SkinWindow : Window
         if (Skin.HitTest(at) is { OnClick: string action } hit)
             host.RunAction(action, Skin, hit.Bounds.Width > 0 ? (at.X - hit.Bounds.X) / hit.Bounds.Width : 0);
         else if (Skin.NeedsLocation) host.SetWeatherLocation();
+        else if (Skin.NeedsServer) host.SetDiscordServer();
     }
 
     void SetHover(Element? el)

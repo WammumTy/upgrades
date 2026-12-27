@@ -1,7 +1,7 @@
 # Perch — desktop widgets for Windows
 
 Perch puts small, live widgets on your desktop: clock, CPU and memory, network, drives, now playing, weather,
-launcher, notes, or anything you design. They share one color and one layout, so they look like a set.
+launcher, notes, a Discord server, or anything you design. They share one color and one layout, so they look like a set.
 
 ![Every Liquid Glass Dark look](gallery/LiquidGlassDark.jpg)
 
@@ -19,7 +19,7 @@ Needs 64-bit Windows 11, or Windows 10 version 2004 or newer.
 - **Uninstalling:** Windows Settings → Apps → Perch. Your widgets and settings are kept unless you tick the box to delete them.
 - **Unattended:** `PerchSetup.exe /silent /startup=yes|no [/desktop=yes|no] [/dir="C:\Folder\Perch"]`, and `Uninstall.exe /silent [/deletedata]`.
 
-Perch goes online only for weather: the Weather widget sends its coordinates to [Open-Meteo](https://open-meteo.com), and the city search sends what you type there.
+Perch goes online only for weather and Discord: the Weather widget sends its coordinates to [Open-Meteo](https://open-meteo.com), and the city search sends what you type there. The Discord widget asks discord.com about the one server you picked. Neither needs an account or a key.
 
 ## Using it
 
@@ -28,13 +28,14 @@ Click the **Perch icon** near the clock (it may be behind the ^ arrow) and the P
 - **Widgets:** turn each one on or off, pick its look from live previews, lock it, and set its layer and opacity. **Arrange neatly** lines them up in columns.
 - **Appearance:** the theme, the color, the size and clear glass, for every widget at once.
   - *Color:* one color is used everywhere. Pick a preset, any custom color, or **Match wallpaper**. Pairs such as download and upload use a strong and a soft shade of it. Red only ever means "nearly full". Terminal has its own color, green to begin with.
-- **Settings:** start with Windows, snapping, lock all, your weather city, reset positions, and the files behind it all.
+- **Settings:** start with Windows, snapping, lock all, your weather city and Discord server, reset positions, and the files behind it all.
 
 On the desktop:
 
 - **Drag** a widget to move it. It snaps to screen edges and other widgets (hold **Shift** to place it freely).
 - **Right-click** a widget for its look, layer, opacity and lock.
 - **Weather:** click it the first time to search for your city.
+- **Discord** shows who is online and who is in voice on one server. Click it the first time and paste an invite link, a channel link or the server's ID; after that a click opens the server in Discord. The server must have **Server Widget** turned on (Server Settings → Engagement), which lets anyone with its ID see the same. Discord updates this every five minutes and names at most 100 people. Only voice channels open to everyone are included.
 - **Now Playing** follows whatever you played last. With Spotify you get the cover, shuffle, repeat, a clickable timeline, and a click on the cover opens Spotify. With YouTube, a movie or another player it shows what's playing and the buttons that player supports. There's no login: it uses Windows' own media controls, so it can't see music playing on your phone. Browsers don't tell Windows which site is playing, so Perch reads the site's name from the browser window's title when the video's tab is in front.
 
 Everything is saved as you change it: which widgets are on, where they are, their looks and options, the theme and color, whether they are hidden, and the page the popup was on. It all comes back after a restart, and a widget on a monitor that is unplugged returns when the monitor does.
@@ -56,7 +57,7 @@ Every widget comes as **Slim**, **Card** and **Large** in every theme. The extra
 | Network | Gauges |
 | Weather | Glass Numerals (Minimal in Midnight) |
 | Notes | Sticky |
-| Now Playing, Drives, Launcher | |
+| Now Playing, Drives, Launcher, Discord | |
 
 | Theme | Style |
 |---|---|
@@ -156,6 +157,7 @@ Every measure also has the fields `value`, `percent`, `max` and `error`.
 | `time` | second (0–59) | `hour`, `hour12`, `minute`, `second`, `secondf`, `minutef`, `hourf` (0–12 with fraction, for analog hands), `hour24f`, `dayProgress`, `dayOfYear` (format the measure itself: `{time:h:mm}`) | `timezone` ("Pacific Standard Time", "Europe/London") |
 | `file` | length | `lines` (shows the file's text) | `path` (relative to skin folder ok), `maxChars`, `emptyText` |
 | `weather` | temperature | `temp`, `feels`, `high`, `low`, `humidity`, `wind`, `windUnit`, `unit`, `desc`, `icon` (filled), `glyph` (outline, use font "Segoe UI Symbol, Segoe Fluent Icons, Segoe MDL2 Assets"), `updated`, `loaded`, `day1Name`…`day3Name`, `dayNHigh`, `dayNLow`, `dayNIcon`, `dayNGlyph`, `dayNDesc` | `latitude`, `longitude` (decimal, or straight from Google Maps like `40°42'46.0"N`), `units` (fahrenheit/celsius) |
+| `discord` | people online | `name`, `count` (short, like 12K), `voice`, `voiceText`, `voiceWho`, `quiet` (nobody in voice), `desc` (what is wrong, or empty), `setup` (no usable server yet), `loaded`, and up to nine lines `row1`…`row9`: `rowNhead`, `rowNvoice`, `rowNtext`, `rowNsub`, `rowNon`, `rowNaway` | `server` (ID) |
 | `media` | track progress % | `title`, `artist`, `album`, `app`, `spotify`, `hasSpotify` (is it installed), `icon` (music or video glyph), `status`, `playing`, `playIcon`, `position`, `duration`, `idle` (no player open), `cover` (yes if there is cover art), `shuffle`, `repeat`, `repeatIcon`, `canShuffle`, `canRepeat`, `canSeek`, `canNext`, `canPrev` | `emptyText`, `app` (follow only the app whose id contains this, e.g. `"spotify"`) |
 
 All measures accept `interval` (ms between updates), `min` and `max`.
@@ -182,6 +184,7 @@ Common options for every element: `onClick`, `tooltip` (placeholders allowed), `
 ### Click actions (`onClick`)
 
 - A program, file, folder or URL: `"calc.exe"`, `"C:\\Users"`, `"https://example.com"`, `"notes.txt"` (relative to the skin), `"shell:Downloads"`, `"ms-settings:"`. Add arguments with quotes: `"\"C:\\path\\app.exe\" --flag"`.
+- `discord:open` opens the server the widget shows, `discord:pick` lets you choose another.
 - `media:playpause`, `media:next`, `media:prev`, `media:play`, `media:pause`, `media:stop`, `media:shuffle`, `media:repeat` (all, one, off), `media:open` (brings up the player), and `media:seek` on a `bar` (jumps to where you click). They control the player the widget is showing.
 - `perch:refresh`, `perch:refreshall`, `perch:unload`, `perch:edit`, `perch:toggle:SkinName`, `perch:load:SkinName`, `perch:unload:SkinName`
 
@@ -218,12 +221,13 @@ src/Perch/
   Upgrade.cs     carries 1.x settings over
   SkinWindow.cs  transparent per-skin window, desktop layer, dragging
   Skin.cs        skin.json parsing and drawing
-  Measures.cs    data sources (cpu, memory, disk, network, battery, uptime, time, file, weather, media)
+  Measures.cs    data sources (cpu, memory, disk, network, battery, uptime, time, file, weather, discord, media)
   Elements.cs    visuals (text, rect, bar, ring, circle, hand, ticks, graph, image, line) and {placeholder} formatting
   Infra.cs       variables, arithmetic, colors, formatting, Win32 interop
   Themes.cs      themes (_themes\*.json) and picking each widget's look
   Glass.cs       liquid-glass material: wallpaper backdrop, refraction, rim light
   Defaults.cs    installed copies: brings shipped skins into %APPDATA%\Perch without touching edits
+  Discord.cs     the Discord server widget and its server picker
   LocationDialog.cs  city search for the Weather widget
   Snapshot.cs    renders looks to a PNG gallery over your wallpaper
   Skins/         default widgets

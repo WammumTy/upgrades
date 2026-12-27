@@ -1,0 +1,5 @@
+{
+  // Shared by every Discord look. Easiest way to fill this in: click the widget, or Perch > Settings > Discord server.
+  "serverName": "",
+  "server": ""
+}
