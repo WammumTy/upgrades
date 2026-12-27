@@ -1,0 +1,25 @@
+{
+  // Card: the volume, large. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "Volume",
+  "look": "Card", "order": 1,
+  "x": -1248, "y": 696,
+  "width": 300, "height": 140,
+  "updateMs": 250,
+  "background": {"color": "$panel", "radius": 28, "border": "$border"},
+
+  "measures": {
+    "vol": {"type": "volume"}
+  },
+
+  "elements": [
+    {"type": "circle", "x": 27, "y": 26, "radius": 14, "hoverColor": "$hover", "onClick": "volume:mute", "tooltip": "Mute"},
+    {"type": "text", "x": 27, "y": 19, "text": "{vol.icon}", "size": 14, "color": "$text", "align": "center", "font": "$icons"},
+    {"type": "text", "x": 42, "y": 17, "text": "{vol.device}", "size": 13, "color": "$text", "weight": "semibold", "w": 200},
+    {"type": "text", "x": 17, "y": 36, "text": "{vol.shown:0}", "size": 64, "color": "$text", "font": "dots", "offColor": "$fill"},
+    {"type": "circle", "x": 214, "y": 78, "radius": 18, "hoverColor": "$hover", "onClick": "volume:down", "tooltip": "Quieter"},
+    {"type": "text", "x": 214, "y": 71, "text": "\uE738", "size": 14, "color": "$text", "align": "center", "font": "$icons"},
+    {"type": "circle", "x": 258, "y": 78, "radius": 18, "hoverColor": "$hover", "onClick": "volume:up", "tooltip": "Louder"},
+    {"type": "text", "x": 258, "y": 71, "text": "\uE710", "size": 14, "color": "$text", "align": "center", "font": "$icons"},
+    {"type": "bar", "x": 20, "y": 118, "w": 260, "h": 6, "measure": "vol", "color": "$accent", "bg": "$faint", "onClick": "volume:set", "tooltip": "Click to set, or scroll the mouse wheel", "field": "shown", "min": 0, "max": 100, "segments": 29, "gap": 3, "radius": 3}
+  ]
+}

@@ -12,7 +12,7 @@
     <RootNamespace>Perch</RootNamespace>
     <Product>Perch</Product>
     <Description>Perch desktop widgets</Description>
-    <Version>2.2.0</Version>
+    <Version>2.3.0</Version>
     <ApplicationIcon>perch.ico</ApplicationIcon>
     <DebugType>embedded</DebugType>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>

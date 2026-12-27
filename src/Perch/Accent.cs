@@ -23,10 +23,20 @@ static class Accent
     /// <summary>Terminal is drawn in a single color, so it keeps its own choice (green unless changed).</summary>
     public static bool IsMono(ThemeInfo? t) => t != null && (t.Id.Equals("Terminal", StringComparison.OrdinalIgnoreCase) || t.Vars.TryGetValue("monochrome", out var v) && Template.Truthy(v));
 
+    /// <summary>A theme designed around a color, like Retro's orange: it starts with that one and remembers what is picked for it.</summary>
+    public static bool HasOwn(ThemeInfo? t) => IsMono(t) || t != null && t.Vars.TryGetValue("ownColor", out var v) && v.Length > 0;
+
+    /// <summary>What that color is called.</summary>
+    public static string OwnName(ThemeInfo t) => t.Vars.TryGetValue("ownColor", out var v) && v.Length > 0 ? v : t.Name + " green";
+
+    /// <summary>Dark text on something bright.</summary>
+    public static bool IsLight(IReadOnlyDictionary<string, string> vars) =>
+        vars.TryGetValue("glassMode", out var m) && m == "light" || vars.TryGetValue("light", out var v) && Template.Truthy(v);
+
     /// <summary>The color picked for a theme, before it is adjusted for light or dark glass.</summary>
     public static Color Resolve(string? choice, ThemeInfo? t, IReadOnlyDictionary<string, string> vars)
     {
-        if (IsMono(t) && (choice == null || choice == FromTheme)) return Theirs(vars);
+        if (HasOwn(t) && (choice == null || choice == FromTheme)) return Theirs(vars);
         if (choice == Wallpaper) return FromPaper();
         if (choice == FromTheme) return Theirs(vars);
         return Palette.TryParse(choice ?? Default, out var c) ? Color.FromRgb(c.R, c.G, c.B) : (Color)ColorConverter.ConvertFromString(Default);
@@ -39,17 +49,20 @@ static class Accent
     public static void Apply(Dictionary<string, string> vars, ThemeInfo? t, string? choice)
     {
         var picked = Resolve(choice, t, vars);
-        bool light = vars.TryGetValue("glassMode", out var mode) && mode == "light";
+        bool light = IsLight(vars);
+        double page = light && vars.TryGetValue("panel", out var ps) && Palette.TryParse(ps, out var pc) && pc.A > 200 ? Luminance(pc) : 1; // cream paper is a little darker than white
         if (IsMono(t))
         {
             var c = Readable(picked, light: false);
-            foreach (var (name, alpha) in new[] { ("text", 255), ("accent", 255), ("accent2", 150), ("dim", 0x99), ("faint", 0x26), ("fill", 0x1A), ("border", 0x44),
-                         ("termText", 255), ("termDim", 0x99), ("termFaint", 0x26), ("termBorder", 0x44) })
+            int soft = 0x99; // quieter text, but never too faint to read
+            while (soft < 240 && (Luminance(Mix(Colors.Black, c, soft / 255.0)) + 0.05) / 0.055 < 4.7) soft += 6;
+            foreach (var (name, alpha) in new[] { ("text", 255), ("accent", 255), ("accent2", 150), ("dim", soft), ("faint", 0x26), ("fill", 0x1A), ("border", 0x44),
+                         ("termText", 255), ("termDim", soft), ("termFaint", 0x26), ("termBorder", 0x44) })
                 vars[name] = Hex(Color.FromArgb((byte)alpha, c.R, c.G, c.B));
             vars["onAccent"] = Hex(On(c));
             return;
         }
-        var strong = Readable(picked, light);
+        var strong = Readable(picked, light, page);
         vars["accent"] = Hex(strong);
         vars["accent2"] = Hex(Mix(strong, Colors.White, light ? 0.42 : 0.55));
         vars["onAccent"] = Hex(On(strong));
@@ -58,12 +71,12 @@ static class Accent
     }
 
     /// <summary>Nudges a color until it stands out: darker for bright glass, lighter for dark glass and panels.</summary>
-    public static Color Readable(Color c, bool light)
+    public static Color Readable(Color c, bool light, double page = 1)
     {
         for (int i = 0; i < 40; i++)
         {
             double l = Luminance(c);
-            if (light ? 1.05 / (l + 0.05) >= 4.8 : (l + 0.05) / 0.06 >= 5) break;
+            if (light ? (page + 0.05) / (l + 0.05) >= 4.8 : (l + 0.05) / 0.06 >= 5) break;
             c = Mix(c, light ? Colors.Black : Colors.White, 0.06);
         }
         return c;

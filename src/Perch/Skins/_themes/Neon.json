@@ -1,0 +1,23 @@
+{
+  // Neon: glowing outlines and lettering on a dark panel.
+  "name": "Neon",
+  "description": "Glowing outlines and letters on dark panels.",
+  "order": 8,
+  "variables": {
+    "ownColor": "Neon pink",
+    "accent": "#FF5BD1",
+    "text": "#FFFFFF",
+    "dim": "#C4BBD2",
+    "faint": "#2BFFFFFF",
+    "fill": "#17FFFFFF",
+    "hover": "#3DFFFFFF",
+    "warn": "#FFD166",
+    "panel": "#F20B0814",
+    "border": "#40FFFFFF",
+    "flip": "#171026",
+    "flipText": "#FFFFFF",
+    "wallText": "#FFFFFFFF",
+    "wallShadow": "#99000000",
+    "radius": "18"
+  }
+}

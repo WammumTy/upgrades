@@ -1,0 +1,26 @@
+{
+  // Large: a big dial. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "Volume",
+  "look": "Large", "order": 3,
+  "x": -1248, "y": 696,
+  "width": 300, "height": 292,
+  "updateMs": 250,
+  "background": {"color": "$term", "radius": 6, "border": "$border"},
+
+  "measures": {
+    "vol": {"type": "volume"}
+  },
+
+  "elements": [
+    {"type": "text", "x": 16, "y": 14, "text": "user@desktop:~$ volume", "size": 13, "color": "$dim", "font": "$mono", "w": 226},
+    {"type": "ring", "x": 150, "y": 146, "radius": 82, "thickness": 12, "measure": "vol", "color": "$accent", "bg": "$faint", "field": "shown", "min": 0, "max": 100, "start": 135, "sweep": 270},
+    {"type": "text", "x": 150, "y": 113.8, "text": "{vol.shown:0}", "size": 40.3, "color": "$text", "weight": "bold", "align": "center", "font": "$mono"},
+    {"type": "text", "x": 150, "y": 172, "text": "Muted", "size": 13, "color": "$dim", "align": "center", "showIf": "{vol.muted}", "font": "$mono"},
+    {"type": "circle", "x": 94, "y": 254, "radius": 18, "hoverColor": "$hover", "onClick": "volume:down", "tooltip": "Quieter"},
+    {"type": "text", "x": 94, "y": 247, "text": "\uE738", "size": 14, "color": "$text", "align": "center", "font": "$icons"},
+    {"type": "circle", "x": 150, "y": 254, "radius": 22, "color": "$accent", "hoverColor": "$text", "onClick": "volume:mute", "tooltip": "Mute"},
+    {"type": "text", "x": 150, "y": 245.5, "text": "{vol.icon}", "size": 17, "color": "$onAccent", "align": "center", "font": "$icons"},
+    {"type": "circle", "x": 206, "y": 254, "radius": 18, "hoverColor": "$hover", "onClick": "volume:up", "tooltip": "Louder"},
+    {"type": "text", "x": 206, "y": 247, "text": "\uE710", "size": 14, "color": "$text", "align": "center", "font": "$icons"}
+  ]
+}

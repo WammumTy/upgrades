@@ -1,0 +1,17 @@
+{
+  // No Box: bars, straight on the wallpaper. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "Visualizer",
+  "look": "No Box", "order": 4,
+  "x": -936, "y": 392,
+  "width": 300, "height": 140,
+  "updateMs": 33,
+
+  "measures": {
+    "audio": {"type": "audio"},
+    "np": {"type": "media", "interval": 1000, "emptyText": "Visualizer"}
+  },
+
+  "elements": [
+    {"type": "spectrum", "x": 10, "y": 8, "w": 280, "h": 124, "measure": "audio", "bars": 40, "gap": 3, "color": "$wallText", "glow": "$accent"}
+  ]
+}

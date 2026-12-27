@@ -4,7 +4,7 @@
   "look": "Sticky", "order": 4,
   "x": -624, "y": 544,
   "width": 300, "height": 216,
-  "background": {"material": "glass", "radius": "$radius", "tint": "$accent", "tintAmount": 0.85, "lift": 0.1, "dim": 0},
+  "background": {"material": "glass", "radius": "$radius", "tint": "$accent", "tintAmount": 0.98, "paper": 1, "dim": 0, "adaptive": 0},
 
   "measures": {
     "notes": {"type": "file", "path": "notes.txt", "emptyText": "Click to write a note."}

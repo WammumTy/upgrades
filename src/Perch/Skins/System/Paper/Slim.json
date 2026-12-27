@@ -1,0 +1,26 @@
+{
+  // Slim: two small rings. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "System",
+  "look": "Slim", "order": 2,
+  "autoLoad": true,
+  "x": -312, "y": 164,
+  "width": 300, "height": 64,
+  "background": {"color": "$panel", "radius": 4, "border": "$border", "grid": "$grid", "gridSize": 12, "tape": "$accent2"},
+
+  "measures": {
+    "cpu": {"type": "cpu"},
+    "mem": {"type": "memory"},
+    "up": {"type": "uptime"}
+  },
+
+  "elements": [
+    {"type": "ring", "x": 32, "y": 32, "radius": 17, "thickness": 4, "measure": "cpu", "color": "$accent", "bg": "$faint"},
+    {"type": "text", "x": 32, "y": 26, "text": "\uE950", "size": 12, "color": "$text", "align": "center", "font": "$icons"},
+    {"type": "text", "x": 59, "y": 10, "text": "{cpu:0}%", "size": 18.7, "color": "$text", "weight": "semibold"},
+    {"type": "text", "x": 59, "y": 33, "text": "CPU", "size": 12.9, "color": "$dim"},
+    {"type": "ring", "x": 174, "y": 32, "radius": 17, "thickness": 4, "measure": "mem", "color": "$accent2", "bg": "$faint"},
+    {"type": "text", "x": 174, "y": 26, "text": "\uE964", "size": 12, "color": "$text", "align": "center", "font": "$icons"},
+    {"type": "text", "x": 201, "y": 10, "text": "{mem:0}%", "size": 18.7, "color": "$text", "weight": "semibold"},
+    {"type": "text", "x": 201, "y": 33, "text": "Memory", "size": 12.9, "color": "$dim"}
+  ]
+}

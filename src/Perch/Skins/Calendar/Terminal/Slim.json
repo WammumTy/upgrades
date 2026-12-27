@@ -1,0 +1,44 @@
+{
+  // Slim: this week in one line. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "Calendar",
+  "look": "Slim", "order": 2,
+  "x": -936, "y": 544,
+  "width": 300, "height": 64,
+  "background": {"color": "$term", "radius": 6, "border": "$border"},
+
+  "measures": {
+    "cal": {"type": "calendar"}
+  },
+
+  "elements": [
+    {"type": "text", "x": 17, "y": 14.2, "text": "{cal.day}", "size": 23.5, "color": "$text", "weight": "bold", "font": "$mono"},
+    {"type": "text", "x": 90, "y": 11, "text": "{cal.w1Name}", "size": 11, "color": "$dim", "align": "center", "font": "$mono"},
+    {"type": "circle", "x": 90, "y": 40, "radius": 12, "color": "$accent", "showIf": "{cal.w1Today}"},
+    {"type": "text", "x": 90, "y": 31, "text": "{cal.w1}", "size": 13, "color": "$text", "align": "center", "hideIf": "{cal.w1Today}", "font": "$mono"},
+    {"type": "text", "x": 90, "y": 31, "text": "{cal.w1}", "size": 13, "color": "$onAccent", "weight": "semibold", "align": "center", "showIf": "{cal.w1Today}", "font": "$mono"},
+    {"type": "text", "x": 119.5, "y": 11, "text": "{cal.w2Name}", "size": 11, "color": "$dim", "align": "center", "font": "$mono"},
+    {"type": "circle", "x": 119.5, "y": 40, "radius": 12, "color": "$accent", "showIf": "{cal.w2Today}"},
+    {"type": "text", "x": 119.5, "y": 31, "text": "{cal.w2}", "size": 13, "color": "$text", "align": "center", "hideIf": "{cal.w2Today}", "font": "$mono"},
+    {"type": "text", "x": 119.5, "y": 31, "text": "{cal.w2}", "size": 13, "color": "$onAccent", "weight": "semibold", "align": "center", "showIf": "{cal.w2Today}", "font": "$mono"},
+    {"type": "text", "x": 149, "y": 11, "text": "{cal.w3Name}", "size": 11, "color": "$dim", "align": "center", "font": "$mono"},
+    {"type": "circle", "x": 149, "y": 40, "radius": 12, "color": "$accent", "showIf": "{cal.w3Today}"},
+    {"type": "text", "x": 149, "y": 31, "text": "{cal.w3}", "size": 13, "color": "$text", "align": "center", "hideIf": "{cal.w3Today}", "font": "$mono"},
+    {"type": "text", "x": 149, "y": 31, "text": "{cal.w3}", "size": 13, "color": "$onAccent", "weight": "semibold", "align": "center", "showIf": "{cal.w3Today}", "font": "$mono"},
+    {"type": "text", "x": 178.5, "y": 11, "text": "{cal.w4Name}", "size": 11, "color": "$dim", "align": "center", "font": "$mono"},
+    {"type": "circle", "x": 178.5, "y": 40, "radius": 12, "color": "$accent", "showIf": "{cal.w4Today}"},
+    {"type": "text", "x": 178.5, "y": 31, "text": "{cal.w4}", "size": 13, "color": "$text", "align": "center", "hideIf": "{cal.w4Today}", "font": "$mono"},
+    {"type": "text", "x": 178.5, "y": 31, "text": "{cal.w4}", "size": 13, "color": "$onAccent", "weight": "semibold", "align": "center", "showIf": "{cal.w4Today}", "font": "$mono"},
+    {"type": "text", "x": 208, "y": 11, "text": "{cal.w5Name}", "size": 11, "color": "$dim", "align": "center", "font": "$mono"},
+    {"type": "circle", "x": 208, "y": 40, "radius": 12, "color": "$accent", "showIf": "{cal.w5Today}"},
+    {"type": "text", "x": 208, "y": 31, "text": "{cal.w5}", "size": 13, "color": "$text", "align": "center", "hideIf": "{cal.w5Today}", "font": "$mono"},
+    {"type": "text", "x": 208, "y": 31, "text": "{cal.w5}", "size": 13, "color": "$onAccent", "weight": "semibold", "align": "center", "showIf": "{cal.w5Today}", "font": "$mono"},
+    {"type": "text", "x": 237.5, "y": 11, "text": "{cal.w6Name}", "size": 11, "color": "$dim", "align": "center", "font": "$mono"},
+    {"type": "circle", "x": 237.5, "y": 40, "radius": 12, "color": "$accent", "showIf": "{cal.w6Today}"},
+    {"type": "text", "x": 237.5, "y": 31, "text": "{cal.w6}", "size": 13, "color": "$text", "align": "center", "hideIf": "{cal.w6Today}", "font": "$mono"},
+    {"type": "text", "x": 237.5, "y": 31, "text": "{cal.w6}", "size": 13, "color": "$onAccent", "weight": "semibold", "align": "center", "showIf": "{cal.w6Today}", "font": "$mono"},
+    {"type": "text", "x": 267, "y": 11, "text": "{cal.w7Name}", "size": 11, "color": "$dim", "align": "center", "font": "$mono"},
+    {"type": "circle", "x": 267, "y": 40, "radius": 12, "color": "$accent", "showIf": "{cal.w7Today}"},
+    {"type": "text", "x": 267, "y": 31, "text": "{cal.w7}", "size": 13, "color": "$text", "align": "center", "hideIf": "{cal.w7Today}", "font": "$mono"},
+    {"type": "text", "x": 267, "y": 31, "text": "{cal.w7}", "size": 13, "color": "$onAccent", "weight": "semibold", "align": "center", "showIf": "{cal.w7Today}", "font": "$mono"}
+  ]
+}

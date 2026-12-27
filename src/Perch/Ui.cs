@@ -19,7 +19,7 @@ static class Ui
 
     public static void Apply(IReadOnlyDictionary<string, string> vars)
     {
-        light = vars.TryGetValue("glassMode", out var m) && m == "light";
+        light = Accent.IsLight(vars);
         void Set(string key, string dark, string bright) => Res[key] = Palette.Brush(Palette.Parse(light ? bright : dark, key));
         Set("Bg", "#16181D", "#F4F5F8");
         Set("Side", "#1B1E24", "#E9ECF1");

@@ -1,0 +1,18 @@
+{
+  // Wave: a flowing line. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "Visualizer",
+  "look": "Wave", "order": 5,
+  "x": -936, "y": 392,
+  "width": 300, "height": 140,
+  "updateMs": 33,
+  "background": {"color": "$panel", "radius": 18, "border": "$accent", "borderWidth": 1.5, "glow": "$accent"},
+
+  "measures": {
+    "audio": {"type": "audio"},
+    "np": {"type": "media", "interval": 1000, "emptyText": "Visualizer"}
+  },
+
+  "elements": [
+    {"type": "spectrum", "x": 12, "y": 30, "w": 276, "h": 96, "measure": "audio", "bars": 24, "gap": 3, "color": "$accent", "shape": "wave", "glow": "$accent"}
+  ]
+}

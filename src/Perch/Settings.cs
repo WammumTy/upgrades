@@ -36,6 +36,18 @@ public sealed class AppSettings
     public string Accent { get; set; } = Perch.Accent.Default;
     /// <summary>The same for the Terminal theme ("theme" = its green).</summary>
     public string TerminalAccent { get; set; } = Perch.Accent.FromTheme;
+    /// <summary>The same for the other themes that come with a color of their own, by theme.</summary>
+    public Dictionary<string, string> ThemeColors { get; set; } = new(StringComparer.OrdinalIgnoreCase);
+    public FocusState Focus { get; set; } = new();
+
+    internal string ColorOf(ThemeInfo? t) => Perch.Accent.IsMono(t) ? TerminalAccent : Perch.Accent.HasOwn(t) ? ThemeColors.GetValueOrDefault(t!.Id, Perch.Accent.FromTheme) : Accent;
+    internal void SetColor(ThemeInfo? t, string choice)
+    {
+        if (Perch.Accent.IsMono(t)) TerminalAccent = choice;
+        else if (Perch.Accent.HasOwn(t)) ThemeColors[t!.Id] = choice;
+        else Accent = choice;
+    }
+
     /// <summary>Settings from before this number are carried over once (see Upgrade.cs).</summary>
     public int Version { get; set; }
     public const int CurrentVersion = 2;
@@ -66,6 +78,8 @@ public sealed class AppSettings
                 var s = JsonSerializer.Deserialize<AppSettings>(text, Options);
                 if (s != null)
                 {
+                    s.ThemeColors = new Dictionary<string, string>(s.ThemeColors ?? new(), StringComparer.OrdinalIgnoreCase);
+                    s.Focus ??= new();
                     s.Skins = new Dictionary<string, SkinState>(s.Skins ?? new(), StringComparer.OrdinalIgnoreCase);
                     foreach (var st in s.Skins.Values)
                         st.Looks = new Dictionary<string, string>(st.Looks ?? new(), StringComparer.OrdinalIgnoreCase);

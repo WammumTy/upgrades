@@ -1,0 +1,28 @@
+{
+  // Large: rings and history. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "Graphics",
+  "look": "Large", "order": 3,
+  "x": -1248, "y": 544,
+  "width": 300, "height": 292,
+  "background": {"color": "$panel", "radius": 28, "border": "$border"},
+
+  "measures": {
+    "gpu": {"type": "gpu"},
+    "vram": {"type": "gpu", "what": "memory"}
+  },
+
+  "elements": [
+    {"type": "text", "x": 27, "y": 19, "text": "\uE7F4", "size": 14, "color": "$accent", "align": "center", "font": "$icons"},
+    {"type": "text", "x": 42, "y": 17, "text": "{gpu.name}", "size": 13, "color": "$text", "weight": "semibold", "w": 130},
+    {"type": "text", "x": 280, "y": 19, "text": "{gpu.temp}", "size": 11, "color": "$dim", "align": "right"},
+    {"type": "ticks", "dots": true, "length": 0, "thickness": 6, "count": 30, "color": "$faint", "activeColor": "$accent", "x": 82, "y": 100, "radius": 44, "measure": "gpu"},
+    {"type": "text", "x": 82, "y": 81.0, "text": "{gpu:0}%", "size": 28, "color": "$text", "align": "center", "font": "dots"},
+    {"type": "text", "x": 82, "y": 152, "text": "Usage", "size": 13, "color": "$text", "weight": "semibold", "align": "center"},
+    {"type": "text", "x": 82, "y": 171, "text": "{gpu.temp}", "size": 11, "color": "$dim", "align": "center"},
+    {"type": "ticks", "dots": true, "length": 0, "thickness": 6, "count": 30, "color": "$faint", "activeColor": "$accent2", "x": 218, "y": 100, "radius": 44, "measure": "vram"},
+    {"type": "text", "x": 218, "y": 81.0, "text": "{vram:0}%", "size": 28, "color": "$text", "align": "center", "font": "dots"},
+    {"type": "text", "x": 218, "y": 152, "text": "Memory", "size": 13, "color": "$text", "weight": "semibold", "align": "center"},
+    {"type": "text", "x": 218, "y": 171, "text": "{vram.used:bytes} of {vram.total:bytes}", "size": 11, "color": "$dim", "align": "center"},
+    {"type": "graph", "x": 20, "y": 196, "w": 260, "h": 76, "measures": ["gpu", "vram"], "colors": ["$accent", "$accent2"], "fill": true, "thickness": 1.6, "points": 60, "bg": "#00000000", "radius": 8, "min": 0, "max": 100, "dots": 6.5}
+  ]
+}

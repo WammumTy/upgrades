@@ -1,0 +1,23 @@
+{
+  // Dots: big dot-matrix letters and rows of little lights on black, with one bright color.
+  "name": "Dots",
+  "description": "Dot-matrix letters and little lights on black.",
+  "order": 5,
+  "variables": {
+    "ownColor": "Dots red",    // this theme starts with its own color; what you pick for it is remembered for it
+    "accent": "#FF4B3E",
+    "text": "#F7F7F5",
+    "dim": "#A8A8A6",
+    "faint": "#2EFFFFFF",
+    "fill": "#17FFFFFF",
+    "hover": "#3DFFFFFF",
+    "warn": "#FFB020",
+    "panel": "#F50A0A0B",
+    "border": "#24FFFFFF",
+    "flip": "#1D1D1F",         // the cards of the Flip clock
+    "flipText": "#F7F7F5",
+    "wallText": "#FFFFFFFF",   // lettering straight on the wallpaper
+    "wallShadow": "#99000000",
+    "radius": "28"
+  }
+}

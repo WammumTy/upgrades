@@ -1,0 +1,21 @@
+{
+  // Slim: a slider in one line. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "Volume",
+  "look": "Slim", "order": 2,
+  "x": -1248, "y": 696,
+  "width": 300, "height": 64,
+  "updateMs": 250,
+  "background": {"color": "$term", "radius": 6, "border": "$border"},
+
+  "measures": {
+    "vol": {"type": "volume"}
+  },
+
+  "elements": [
+    {"type": "circle", "x": 32, "y": 32, "radius": 18, "color": "$fill"},
+    {"type": "circle", "x": 32, "y": 32, "radius": 18, "hoverColor": "$hover", "onClick": "volume:mute", "tooltip": "Mute"},
+    {"type": "text", "x": 32, "y": 24, "text": "{vol.icon}", "size": 16, "color": "$text", "align": "center", "font": "$icons"},
+    {"type": "bar", "x": 64, "y": 27.5, "w": 154, "h": 9, "measure": "vol", "color": "$text", "bg": "$faint", "onClick": "volume:set", "tooltip": "Click to set, or scroll the mouse wheel", "field": "shown", "min": 0, "max": 100, "segments": 17, "gap": 2, "radius": 0},
+    {"type": "text", "x": 280, "y": 22, "text": "{vol.text}", "size": 16, "color": "$text", "weight": "semibold", "align": "right", "font": "$mono"}
+  ]
+}

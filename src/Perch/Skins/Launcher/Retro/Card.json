@@ -1,0 +1,37 @@
+{
+  // Card: a grid of shortcuts. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "Launcher",
+  "look": "Card", "order": 1,
+  "x": -936, "y": 12,
+  "width": 300, "height": 216,
+  "background": {"color": "$panel", "radius": 14, "border": "$border", "borderWidth": 1.5, "stripes": ["$accent", "$accent2", "$text"], "stripeWidth": 3},
+
+  "elements": [
+    {"type": "text", "x": 27, "y": 19, "text": "\uE8FC", "size": 14, "color": "$accent", "align": "center", "font": "$icons"},
+    {"type": "text", "x": 42, "y": 17, "text": "Launcher", "size": 13, "color": "$text", "weight": "semibold", "w": 200},
+    {"type": "rect", "x": 20, "y": 46, "w": 59, "h": 70, "radius": 7, "color": "$fill", "hoverColor": "$hover", "onClick": "shell:Personal"},
+    {"type": "text", "x": 49.5, "y": 63, "text": "\uE8A5", "size": 18, "color": "$accent", "align": "center", "font": "$icons"},
+    {"type": "text", "x": 49.5, "y": 92, "text": "Documents", "size": 11, "color": "$text", "align": "center"},
+    {"type": "rect", "x": 87, "y": 46, "w": 59, "h": 70, "radius": 7, "color": "$fill", "hoverColor": "$hover", "onClick": "shell:Downloads"},
+    {"type": "text", "x": 116.5, "y": 63, "text": "\uE896", "size": 18, "color": "$accent", "align": "center", "font": "$icons"},
+    {"type": "text", "x": 116.5, "y": 92, "text": "Downloads", "size": 11, "color": "$text", "align": "center"},
+    {"type": "rect", "x": 154, "y": 46, "w": 59, "h": 70, "radius": 7, "color": "$fill", "hoverColor": "$hover", "onClick": "shell:My Pictures"},
+    {"type": "text", "x": 183.5, "y": 63, "text": "\uE91B", "size": 18, "color": "$accent", "align": "center", "font": "$icons"},
+    {"type": "text", "x": 183.5, "y": 92, "text": "Pictures", "size": 11, "color": "$text", "align": "center"},
+    {"type": "rect", "x": 221, "y": 46, "w": 59, "h": 70, "radius": 7, "color": "$fill", "hoverColor": "$hover", "onClick": "shell:MyComputerFolder"},
+    {"type": "text", "x": 250.5, "y": 63, "text": "\uE7F8", "size": 18, "color": "$accent", "align": "center", "font": "$icons"},
+    {"type": "text", "x": 250.5, "y": 92, "text": "This PC", "size": 11, "color": "$text", "align": "center"},
+    {"type": "rect", "x": 20, "y": 124, "w": 59, "h": 70, "radius": 7, "color": "$fill", "hoverColor": "$hover", "onClick": "calc.exe"},
+    {"type": "text", "x": 49.5, "y": 141, "text": "\uE8EF", "size": 18, "color": "$accent", "align": "center", "font": "$icons"},
+    {"type": "text", "x": 49.5, "y": 170, "text": "Calculator", "size": 11, "color": "$text", "align": "center"},
+    {"type": "rect", "x": 87, "y": 124, "w": 59, "h": 70, "radius": 7, "color": "$fill", "hoverColor": "$hover", "onClick": "wt.exe"},
+    {"type": "text", "x": 116.5, "y": 141, "text": "\uE756", "size": 18, "color": "$accent", "align": "center", "font": "$icons"},
+    {"type": "text", "x": 116.5, "y": 170, "text": "Terminal", "size": 11, "color": "$text", "align": "center"},
+    {"type": "rect", "x": 154, "y": 124, "w": 59, "h": 70, "radius": 7, "color": "$fill", "hoverColor": "$hover", "onClick": "ms-settings:"},
+    {"type": "text", "x": 183.5, "y": 141, "text": "\uE713", "size": 18, "color": "$accent", "align": "center", "font": "$icons"},
+    {"type": "text", "x": 183.5, "y": 170, "text": "Settings", "size": 11, "color": "$text", "align": "center"},
+    {"type": "rect", "x": 221, "y": 124, "w": 59, "h": 70, "radius": 7, "color": "$fill", "hoverColor": "$hover", "onClick": "shell:RecycleBinFolder"},
+    {"type": "text", "x": 250.5, "y": 141, "text": "\uE74D", "size": 18, "color": "$accent", "align": "center", "font": "$icons"},
+    {"type": "text", "x": 250.5, "y": 170, "text": "Recycle Bin", "size": 11, "color": "$text", "align": "center"}
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  // Card: days left, large. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "Countdown",
+  "look": "Card", "order": 1,
+  "x": -936, "y": 772,
+  "width": 300, "height": 140,
+  "background": {"color": "$term", "radius": 6, "border": "$border"},
+
+  "measures": {
+    "cd": {"type": "countdown", "event": "$event", "date": "$date", "since": "$since"}
+  },
+
+  "elements": [
+    {"type": "text", "x": 16, "y": 14, "text": "user@desktop:~$ until {cd.name}", "size": 13, "color": "$dim", "font": "$mono", "w": 226},
+    {"type": "rect", "x": 82, "y": 68, "w": 136, "h": 32, "radius": 2, "color": "$accent", "hoverColor": "$text", "onClick": "countdown:pick", "tooltip": "Choose what to count down to", "showIf": "{cd.setup}"},
+    {"type": "text", "x": 150, "y": 75, "text": "Pick a date", "size": 13, "color": "$onAccent", "weight": "semibold", "align": "center", "showIf": "{cd.setup}", "font": "$mono"},
+    {"type": "text", "x": 17, "y": 46.1, "text": "{cd.days}", "size": 53.8, "color": "$text", "weight": "bold", "font": "$mono"},
+    {"type": "text", "x": 280, "y": 64, "text": "{cd.until}", "size": 13, "color": "$text", "weight": "semibold", "align": "right", "font": "$mono"},
+    {"type": "text", "x": 280, "y": 84, "text": "{cd.clock}", "size": 13, "color": "$accent", "weight": "semibold", "align": "right", "font": "$mono"}
+  ]
+}

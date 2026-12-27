@@ -1,0 +1,18 @@
+{
+  // Slim: a moving line of sound. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "Visualizer",
+  "look": "Slim", "order": 2,
+  "x": -936, "y": 392,
+  "width": 300, "height": 64,
+  "updateMs": 33,
+  "background": {"material": "glass", "radius": 32, "bezel": 18, "refraction": 12},
+
+  "measures": {
+    "audio": {"type": "audio"},
+    "np": {"type": "media", "interval": 1000, "emptyText": "Visualizer"}
+  },
+
+  "elements": [
+    {"type": "spectrum", "x": 22, "y": 12, "w": 256, "h": 40, "measure": "audio", "bars": 40, "gap": 2.5, "color": "$accent", "shape": "mirror"}
+  ]
+}

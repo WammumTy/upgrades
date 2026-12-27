@@ -341,7 +341,7 @@ sealed class Backdrop(BackdropSource source, int x, int y, double scale)
 sealed class GlassStyle
 {
     public bool Clear, Light;
-    public double Edge, Blur, Saturation, Lift, Dim, Adaptive, Refraction, Bezel, Highlight, LightAngle, Dispersion, TintAmount, Opacity;
+    public double Edge, Blur, Saturation, Lift, Dim, Adaptive, Refraction, Bezel, Highlight, LightAngle, Dispersion, TintAmount, Paper, Opacity;
     public Color Tint = Colors.White;
 
     public static GlassStyle From(Props p, bool text, double size)
@@ -377,7 +377,7 @@ sealed class GlassStyle
         g.Edge = Num(p, "edge", "glassEdge", light ? 0.16 : 0.06);
         g.Opacity = Math.Clamp(Num(p, "opacity", "glassOpacity", 1), 0, 1);
         var tint = p.GetColor("tint") ?? (p.Theme(text ? "glassTextTint" : "glassTint", "") is { Length: > 0 } t && Palette.TryParse(t, out var tc) ? tc : (Color?)null);
-        if (tint is Color c) { g.Tint = Color.FromRgb(c.R, c.G, c.B); g.TintAmount = Num(p, "tintAmount", "glassTintAmount", c.A / 255.0 * 0.5); }
+        if (tint is Color c) { g.Tint = Color.FromRgb(c.R, c.G, c.B); g.TintAmount = Num(p, "tintAmount", "glassTintAmount", c.A / 255.0 * 0.5); g.Paper = Math.Clamp(p.Num("paper", 0), 0, 1); }
         return g;
     }
 
@@ -544,7 +544,7 @@ static class GlassMath
             lum = lum + (1 - lum) * g.Lift;
             dim = Math.Clamp(g.Dim + g.Adaptive * Math.Max(0, lum - 0.42) * 1.05, 0, 0.6);
         }
-        float keep = (float)(1 - dim), lift = (float)liftD, tintA = (float)g.TintAmount;
+        float keep = (float)(1 - dim), lift = (float)liftD, tintA = (float)g.TintAmount, paper = (float)g.Paper;
         float edge = (float)g.Edge;
         float tr = g.Tint.R / 255f, tg = g.Tint.G / 255f, tb = g.Tint.B / 255f;
         double disp = g.Dispersion;
@@ -577,7 +577,12 @@ static class GlassMath
 
                 // frost: wash toward white, colored tint, adaptive dim
                 r += (1 - r) * lift; gr += (1 - gr) * lift; b += (1 - b) * lift;
-                if (tintA > 0) { r += (tr * Lum(r, gr, b) * 1.6f - r) * tintA; gr += (tg * Lum(r, gr, b) * 1.6f - gr) * tintA; b += (tb * Lum(r, gr, b) * 1.6f - b) * tintA; }
+                if (tintA > 0)
+                {
+                    // Tinted glass follows the brightness behind it; "paper" holds its own color, so text on it stays readable.
+                    float l = Lum(r, gr, b) * 1.6f, s = l + (1 - l) * paper;
+                    r += (tr * s - r) * tintA; gr += (tg * s - gr) * tintA; b += (tb * s - b) * tintA;
+                }
                 r *= keep; gr *= keep; b *= keep;
 
                 // specular rim: bright on the side facing the light, a softer reflection on the opposite side,

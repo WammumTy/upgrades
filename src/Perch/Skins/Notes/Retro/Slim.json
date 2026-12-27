@@ -1,0 +1,21 @@
+{
+  // Slim: the first line of your notes. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "Notes",
+  "look": "Slim", "order": 2,
+  "x": -624, "y": 544,
+  "width": 300, "height": 64,
+  "background": {"color": "$panel", "radius": 14, "border": "$border", "borderWidth": 1.5, "stripes": ["$accent", "$accent2", "$text"], "stripeWidth": 3},
+
+  "measures": {
+    "notes": {"type": "file", "path": "notes.txt", "emptyText": "Click to write a note."}
+  },
+
+  "elements": [
+    {"type": "circle", "x": 32, "y": 32, "radius": 18, "color": "$fill"},
+    {"type": "text", "x": 32, "y": 25, "text": "\uE70B", "size": 14, "color": "$accent", "align": "center", "font": "$icons"},
+    {"type": "text", "x": 62, "y": 12, "text": "Notes", "size": 13, "color": "$text", "weight": "semibold"},
+    {"type": "text", "x": 62, "y": 33, "text": "{notes}", "size": 11, "color": "$dim", "w": 176, "h": 15},
+    {"type": "circle", "x": 266, "y": 32, "radius": 14, "hoverColor": "$hover", "onClick": "notes.txt", "tooltip": "Edit notes.txt"},
+    {"type": "text", "x": 266, "y": 25.5, "text": "\uE70F", "size": 13, "color": "$text", "align": "center", "font": "$icons"}
+  ]
+}

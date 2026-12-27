@@ -18,6 +18,8 @@
     "shadow": "#99000000",
     "wallText": "#FFFFFFFF",   // lettering straight on the wallpaper
     "wallShadow": "#99000000",
+    "flip": "#23252B",         // the cards of the Flip clock
+    "flipText": "#FFFFFF",
     "radius": "18"
   }
 }

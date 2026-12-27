@@ -1,0 +1,25 @@
+{
+  // Retro: cream panels with stripes, needles on dials and square lights, like a hi-fi from the seventies.
+  "name": "Retro",
+  "description": "Cream panels, dials with needles, and stripes.",
+  "order": 6,
+  "variables": {
+    "ownColor": "Retro orange",
+    "light": "true",           // dark text on a bright panel
+    "accent": "#C24A17",
+    "text": "#35261B",
+    "dim": "#B035261B",
+    "faint": "#2635261B",
+    "fill": "#1635261B",
+    "hover": "#3335261B",
+    "warn": "#B3261E",
+    "panel": "#F3E7CE",
+    "border": "#7035261B",
+    "font": "Bahnschrift, Segoe UI",
+    "flip": "#35261B",
+    "flipText": "#F6ECD8",
+    "wallText": "#FFFFF4DC",
+    "wallShadow": "#B0000000",
+    "radius": "14"
+  }
+}

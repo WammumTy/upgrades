@@ -1,0 +1,22 @@
+{
+  // Slim: the next thing to do. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "To Do",
+  "look": "Slim", "order": 2,
+  "x": -1560, "y": 12,
+  "width": 300, "height": 64,
+  "background": {"material": "glass", "radius": 32, "bezel": 18, "refraction": 12},
+
+  "measures": {
+    "todo": {"type": "todo", "rows": 1}
+  },
+
+  "elements": [
+    {"type": "ring", "x": 32, "y": 32, "radius": 17, "thickness": 4, "measure": "todo", "color": "$accent", "bg": "$faint"},
+    {"type": "text", "x": 32, "y": 26, "text": "\uE9D5", "size": 12, "color": "$text", "align": "center", "font": "$icons"},
+    {"type": "text", "x": 62, "y": 12, "text": "{todo.next}", "size": 13, "color": "$text", "weight": "semibold", "w": 176, "tooltip": "{todo.next}"},
+    {"type": "text", "x": 62, "y": 33, "text": "To do", "size": 11, "color": "$dim", "showIf": "{todo.empty}"},
+    {"type": "text", "x": 62, "y": 33, "text": "{todo.count}", "size": 11, "color": "$dim"},
+    {"type": "circle", "x": 266, "y": 32, "radius": 14, "hoverColor": "$hover", "onClick": "todo:add", "tooltip": "Add something to do"},
+    {"type": "text", "x": 266, "y": 25.5, "text": "\uE710", "size": 13, "color": "$text", "align": "center", "font": "$icons"}
+  ]
+}

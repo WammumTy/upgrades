@@ -1,0 +1,20 @@
+{
+  // Words: spells the time. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "Clock",
+  "look": "Words", "order": 8,
+  "autoLoad": true,
+  "x": -312, "y": 12,
+  "width": 300, "height": 216,
+  "background": {"color": "$panel", "radius": 4, "border": "$border", "grid": "$grid", "gridSize": 12, "tape": "$accent2"},
+
+  "measures": {
+    "time": {"type": "time"}
+  },
+
+  "elements": [
+    {"type": "text", "x": 20, "y": 24, "text": "{time.hourWord}", "size": 42, "color": "$accent", "weight": "bold"},
+    {"type": "text", "x": 20, "y": 76, "text": "{time.minuteWord}", "size": 42, "color": "$text", "weight": "light"},
+    {"type": "text", "x": 20, "y": 141, "text": "{time.partWord}", "size": 18.7, "color": "$text", "weight": "semibold"},
+    {"type": "text", "x": 20, "y": 171, "text": "{time:dddd, MMMM d}", "size": 15.2, "color": "$dim"}
+  ]
+}

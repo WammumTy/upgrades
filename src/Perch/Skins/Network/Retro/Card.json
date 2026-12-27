@@ -1,0 +1,27 @@
+{
+  // Card: download and upload bars. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "Network",
+  "look": "Card", "order": 1,
+  "autoLoad": true,
+  "x": -312, "y": 316,
+  "width": 300, "height": 140,
+  "background": {"color": "$panel", "radius": 14, "border": "$border", "borderWidth": 1.5, "stripes": ["$accent", "$accent2", "$text"], "stripeWidth": 3},
+
+  "measures": {
+    "down": {"type": "network", "direction": "in"},
+    "up": {"type": "network", "direction": "out"},
+    "net": {"type": "network"}
+  },
+
+  "elements": [
+    {"type": "text", "x": 27, "y": 19, "text": "\uE968", "size": 14, "color": "$accent", "align": "center", "font": "$icons"},
+    {"type": "text", "x": 42, "y": 17, "text": "Network", "size": 13, "color": "$text", "weight": "semibold", "w": 130},
+    {"type": "text", "x": 280, "y": 19, "text": "{net.receivedTotal:bytes} since start", "size": 11, "color": "$dim", "align": "right"},
+    {"type": "text", "x": 20, "y": 47, "text": "Download", "size": 13, "color": "$text"},
+    {"type": "text", "x": 280, "y": 47, "text": "{down}", "size": 13, "color": "$text", "weight": "semibold", "align": "right"},
+    {"type": "bar", "x": 20, "y": 69, "w": 260, "h": 8, "measure": "down", "color": "$accent", "bg": "$faint", "segments": 26, "gap": 2, "radius": 1},
+    {"type": "text", "x": 20, "y": 91, "text": "Upload", "size": 13, "color": "$text"},
+    {"type": "text", "x": 280, "y": 91, "text": "{up}", "size": 13, "color": "$text", "weight": "semibold", "align": "right"},
+    {"type": "bar", "x": 20, "y": 113, "w": 260, "h": 8, "measure": "up", "color": "$accent2", "bg": "$faint", "segments": 26, "gap": 2, "radius": 1}
+  ]
+}

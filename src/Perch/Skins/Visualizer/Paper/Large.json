@@ -1,0 +1,21 @@
+{
+  // Large: a ring of sound around the cover. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "Visualizer",
+  "look": "Large", "order": 3,
+  "x": -936, "y": 392,
+  "width": 300, "height": 292,
+  "updateMs": 33,
+  "background": {"color": "$panel", "radius": 4, "border": "$border", "grid": "$grid", "gridSize": 12, "tape": "$accent2"},
+
+  "measures": {
+    "audio": {"type": "audio"},
+    "np": {"type": "media", "interval": 1000, "emptyText": "Visualizer"}
+  },
+
+  "elements": [
+    {"type": "spectrum", "x": 150, "y": 146, "w": 0, "h": 0, "measure": "audio", "bars": 72, "gap": 2.4, "color": "$accent", "shape": "ring", "radius": 74, "length": 58},
+    {"type": "circle", "x": 150, "y": 146, "radius": 56, "color": "$fill", "onClick": "media:open", "tooltip": "{np.title}  {np.artist}"},
+    {"type": "text", "x": 150, "y": 129, "text": "{np.icon}", "size": 34, "color": "$accent", "align": "center", "font": "$icons", "hideIf": "{np.cover}"},
+    {"type": "image", "x": 94, "y": 90, "w": 112, "h": 112, "measure": "np", "radius": 56, "fit": "cover", "onClick": "media:open", "tooltip": "{np.title}  {np.artist}"}
+  ]
+}

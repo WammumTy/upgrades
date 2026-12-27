@@ -1,0 +1,23 @@
+{
+  // Card: days left, large. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "Countdown",
+  "look": "Card", "order": 1,
+  "x": -936, "y": 772,
+  "width": 300, "height": 140,
+  "background": {"color": "$panel", "radius": 14, "border": "$border", "borderWidth": 1.5, "stripes": ["$accent", "$accent2", "$text"], "stripeWidth": 3},
+
+  "measures": {
+    "cd": {"type": "countdown", "event": "$event", "date": "$date", "since": "$since"}
+  },
+
+  "elements": [
+    {"type": "text", "x": 27, "y": 19, "text": "\uE81C", "size": 14, "color": "$accent", "align": "center", "font": "$icons"},
+    {"type": "text", "x": 42, "y": 17, "text": "{cd.name}", "size": 13, "color": "$text", "weight": "semibold", "w": 130},
+    {"type": "text", "x": 280, "y": 19, "text": "{cd.short}", "size": 11, "color": "$dim", "align": "right"},
+    {"type": "rect", "x": 82, "y": 68, "w": 136, "h": 32, "radius": 7, "color": "$accent", "hoverColor": "$text", "onClick": "countdown:pick", "tooltip": "Choose what to count down to", "showIf": "{cd.setup}"},
+    {"type": "text", "x": 150, "y": 75, "text": "Pick a date", "size": 13, "color": "$onAccent", "weight": "semibold", "align": "center", "showIf": "{cd.setup}"},
+    {"type": "text", "x": 17, "y": 41, "text": "{cd.days}", "size": 64, "color": "$text", "weight": "semibold"},
+    {"type": "text", "x": 280, "y": 64, "text": "{cd.until}", "size": 13, "color": "$text", "weight": "semibold", "align": "right"},
+    {"type": "text", "x": 280, "y": 84, "text": "{cd.clock}", "size": 13, "color": "$accent", "weight": "semibold", "align": "right"}
+  ]
+}

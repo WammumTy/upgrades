@@ -20,6 +20,8 @@
     "termFaint": "#2639FF14",
     "panel": "#F20A0F0B",
     "border": "#4439FF14",
+    "flip": "#101410",         // the cards of the Flip clock
+    "flipText": "$text",
     "radius": "6"
   }
 }

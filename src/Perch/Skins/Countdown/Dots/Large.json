@@ -1,0 +1,24 @@
+{
+  // Large: a ring that fills up until the day. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "Countdown",
+  "look": "Large", "order": 3,
+  "x": -936, "y": 772,
+  "width": 300, "height": 292,
+  "background": {"color": "$panel", "radius": 28, "border": "$border"},
+
+  "measures": {
+    "cd": {"type": "countdown", "event": "$event", "date": "$date", "since": "$since"}
+  },
+
+  "elements": [
+    {"type": "text", "x": 27, "y": 19, "text": "\uE81C", "size": 14, "color": "$accent", "align": "center", "font": "$icons"},
+    {"type": "text", "x": 42, "y": 17, "text": "{cd.name}", "size": 13, "color": "$text", "weight": "semibold", "w": 130},
+    {"type": "text", "x": 280, "y": 19, "text": "{cd.short}", "size": 11, "color": "$dim", "align": "right"},
+    {"type": "ticks", "dots": true, "length": 0, "thickness": 9, "count": 41, "color": "$faint", "activeColor": "$accent", "x": 150, "y": 160, "radius": 92, "measure": "cd", "showIf": "{cd.loaded}"},
+    {"type": "text", "x": 150, "y": 106, "text": "{cd.days}", "size": 64, "color": "$text", "align": "center", "font": "dots", "offColor": "$fill"},
+    {"type": "text", "x": 150, "y": 190, "text": "{cd.until}", "size": 13, "color": "$dim", "align": "center"},
+    {"type": "text", "x": 150, "y": 210, "text": "{cd.clock}", "size": 11, "color": "$dim", "align": "center"},
+    {"type": "rect", "x": 82, "y": 134, "w": 136, "h": 32, "radius": 16, "color": "$accent", "hoverColor": "$text", "onClick": "countdown:pick", "tooltip": "Choose what to count down to", "showIf": "{cd.setup}"},
+    {"type": "text", "x": 150, "y": 141, "text": "Pick a date", "size": 13, "color": "$onAccent", "weight": "semibold", "align": "center", "showIf": "{cd.setup}"}
+  ]
+}

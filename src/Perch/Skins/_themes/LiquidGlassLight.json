@@ -30,6 +30,8 @@
     "shadow": "#00000000",
     "wallText": "#FFFFFFFF",
     "wallShadow": "#80000000",
+    "flip": "#23252B",         // the cards of the Flip clock
+    "flipText": "#FFFFFF",
     "radius": "28",
     "innerRadius": "16"
   }

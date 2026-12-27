@@ -1,0 +1,23 @@
+{
+  // Slim: the time left in one line. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "Focus Timer",
+  "look": "Slim", "order": 2,
+  "x": -1248, "y": 12,
+  "width": 300, "height": 64,
+  "updateMs": 500,
+  "background": {"color": "$panel", "radius": 32, "border": "$border"},
+
+  "measures": {
+    "fo": {"type": "focus"}
+  },
+
+  "elements": [
+    {"type": "ticks", "dots": true, "length": 0, "thickness": 3, "count": 23, "color": "$faint", "activeColor": "$accent", "x": 32, "y": 32, "radius": 17, "measure": "fo"},
+    {"type": "text", "x": 32, "y": 25.5, "text": "\uE916", "size": 13, "color": "$text", "align": "center", "font": "$icons"},
+    {"type": "text", "x": 60, "y": 12, "text": "{fo.left}", "size": 28, "color": "$text", "font": "dots"},
+    {"type": "text", "x": 236, "y": 12, "text": "{fo.phase}", "size": 13, "color": "$text", "weight": "semibold", "align": "right"},
+    {"type": "text", "x": 236, "y": 33, "text": "{fo.done}", "size": 11, "color": "$dim", "align": "right"},
+    {"type": "circle", "x": 264, "y": 32, "radius": 17, "color": "$accent", "hoverColor": "$text", "onClick": "focus:toggle", "tooltip": "Start or pause"},
+    {"type": "text", "x": 264.5, "y": 25, "text": "{fo.icon}", "size": 14, "color": "$onAccent", "align": "center", "font": "$icons"}
+  ]
+}

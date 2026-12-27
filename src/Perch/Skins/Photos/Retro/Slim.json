@@ -1,0 +1,19 @@
+{
+  // Slim: a strip of a photo. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "Photos",
+  "look": "Slim", "order": 2,
+  "x": -1248, "y": 316,
+  "width": 300, "height": 64,
+  "background": {"color": "$panel", "radius": 14, "border": "$border", "borderWidth": 1.5, "stripes": ["$accent", "$accent2", "$text"], "stripeWidth": 3},
+
+  "measures": {
+    "ph": {"type": "photos", "folder": "$folder", "every": "$every"}
+  },
+
+  "elements": [
+    {"type": "image", "x": 18, "y": 8, "w": 274, "h": 48, "measure": "ph", "radius": 6, "fit": "cover", "onClick": "photos:next", "tooltip": "{ph.name}  (click for the next one)"},
+    {"type": "text", "x": 155, "y": 24, "text": "{ph.status}", "size": 13, "color": "$text", "hideIf": "{ph.setup}", "align": "center"},
+    {"type": "rect", "x": 82, "y": 16, "w": 136, "h": 32, "radius": 7, "color": "$accent", "hoverColor": "$text", "onClick": "photos:pick", "tooltip": "Pick a folder of photos to show", "showIf": "{ph.setup}"},
+    {"type": "text", "x": 150, "y": 23, "text": "Choose a folder", "size": 13, "color": "$onAccent", "weight": "semibold", "align": "center", "showIf": "{ph.setup}"}
+  ]
+}

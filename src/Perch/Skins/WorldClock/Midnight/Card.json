@@ -1,0 +1,33 @@
+{
+  // Card: four cities. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "World Clock",
+  "look": "Card", "order": 1,
+  "x": -1248, "y": 164,
+  "width": 300, "height": 140,
+  "background": {"color": "$panel", "radius": 22, "border": "$border"},
+
+  "measures": {
+    "z1": {"type": "time", "timezone": "$zone1"},
+    "z2": {"type": "time", "timezone": "$zone2"},
+    "z3": {"type": "time", "timezone": "$zone3"},
+    "z4": {"type": "time", "timezone": "$zone4"}
+  },
+
+  "elements": [
+    {"type": "rect", "x": 0, "y": 0, "w": 300, "h": 140, "radius": 0, "onClick": "worldclock:pick", "tooltip": "Change cities"},
+    {"type": "text", "x": 27, "y": 19, "text": "\uE774", "size": 14, "color": "$accent", "align": "center", "font": "$icons"},
+    {"type": "text", "x": 42, "y": 17, "text": "World Clock", "size": 13, "color": "$text", "weight": "semibold", "w": 200},
+    {"type": "text", "x": 20, "y": 46, "text": "$city1", "size": 11, "color": "$dim", "w": 84, "showIf": "$city1"},
+    {"type": "text", "x": 142, "y": 46, "text": "{z1.gap}", "size": 11, "color": "$accent", "align": "right", "showIf": "$city1"},
+    {"type": "text", "x": 20, "y": 60, "text": "{z1:h:mm tt}", "size": 16, "color": "$text", "weight": "semibold", "showIf": "$city1"},
+    {"type": "text", "x": 158, "y": 46, "text": "$city2", "size": 11, "color": "$dim", "w": 84, "showIf": "$city2"},
+    {"type": "text", "x": 280, "y": 46, "text": "{z2.gap}", "size": 11, "color": "$accent", "align": "right", "showIf": "$city2"},
+    {"type": "text", "x": 158, "y": 60, "text": "{z2:h:mm tt}", "size": 16, "color": "$text", "weight": "semibold", "showIf": "$city2"},
+    {"type": "text", "x": 20, "y": 90, "text": "$city3", "size": 11, "color": "$dim", "w": 84, "showIf": "$city3"},
+    {"type": "text", "x": 142, "y": 90, "text": "{z3.gap}", "size": 11, "color": "$accent", "align": "right", "showIf": "$city3"},
+    {"type": "text", "x": 20, "y": 104, "text": "{z3:h:mm tt}", "size": 16, "color": "$text", "weight": "semibold", "showIf": "$city3"},
+    {"type": "text", "x": 158, "y": 90, "text": "$city4", "size": 11, "color": "$dim", "w": 84, "showIf": "$city4"},
+    {"type": "text", "x": 280, "y": 90, "text": "{z4.gap}", "size": 11, "color": "$accent", "align": "right", "showIf": "$city4"},
+    {"type": "text", "x": 158, "y": 104, "text": "{z4:h:mm tt}", "size": 16, "color": "$text", "weight": "semibold", "showIf": "$city4"}
+  ]
+}

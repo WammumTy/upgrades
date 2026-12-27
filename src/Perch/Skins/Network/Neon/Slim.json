@@ -1,0 +1,26 @@
+{
+  // Slim: two small rings. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "Network",
+  "look": "Slim", "order": 2,
+  "autoLoad": true,
+  "x": -312, "y": 316,
+  "width": 300, "height": 64,
+  "background": {"color": "$panel", "radius": 25, "border": "$accent", "borderWidth": 1.5, "glow": "$accent"},
+
+  "measures": {
+    "down": {"type": "network", "direction": "in"},
+    "up": {"type": "network", "direction": "out"},
+    "net": {"type": "network"}
+  },
+
+  "elements": [
+    {"type": "ring", "x": 32, "y": 32, "radius": 17, "thickness": 2.2, "measure": "down", "color": "$accent", "bg": "$faint", "glow": "$accent"},
+    {"type": "text", "x": 32, "y": 26, "text": "\uE896", "size": 12, "color": "$text", "align": "center", "font": "$icons"},
+    {"type": "text", "x": 59, "y": 11, "text": "{down}", "size": 16, "color": "$text", "weight": "semibold"},
+    {"type": "text", "x": 59, "y": 34, "text": "Download", "size": 11, "color": "$dim"},
+    {"type": "ring", "x": 174, "y": 32, "radius": 17, "thickness": 2.2, "measure": "up", "color": "$accent2", "bg": "$faint", "glow": "$accent2"},
+    {"type": "text", "x": 174, "y": 26, "text": "\uE898", "size": 12, "color": "$text", "align": "center", "font": "$icons"},
+    {"type": "text", "x": 201, "y": 11, "text": "{up}", "size": 16, "color": "$text", "weight": "semibold"},
+    {"type": "text", "x": 201, "y": 34, "text": "Upload", "size": 11, "color": "$dim"}
+  ]
+}

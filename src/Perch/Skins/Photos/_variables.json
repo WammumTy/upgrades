@@ -1,0 +1,5 @@
+{
+  // Shared by every Photos look. Easiest way to fill this in: click the widget, or Perch > Photos > Choose folder.
+  "folder": "",
+  "every": 30   // seconds each photo stays
+}

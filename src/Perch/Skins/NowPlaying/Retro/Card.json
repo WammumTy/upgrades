@@ -1,0 +1,46 @@
+{
+  // Card: cover, song, timeline and controls. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "Now Playing",
+  "look": "Card", "order": 1,
+  "autoLoad": true,
+  "x": -624, "y": 12,
+  "width": 300, "height": 216,
+  "updateMs": 500,
+  "background": {"color": "$panel", "radius": 14, "border": "$border", "borderWidth": 1.5, "stripes": ["$accent", "$accent2", "$text"], "stripeWidth": 3},
+
+  "measures": {
+    "np": {"type": "media", "interval": 500, "emptyText": "Nothing playing"}
+  },
+
+  "elements": [
+    {"type": "text", "x": 27, "y": 19, "text": "{np.icon}", "size": 14, "color": "$accent", "align": "center", "font": "$icons"},
+    {"type": "text", "x": 42, "y": 17, "text": "{np.app}", "size": 13, "color": "$text", "weight": "semibold", "w": 200},
+    {"type": "text", "x": 42, "y": 17, "text": "Now Playing", "size": 13, "color": "$text", "weight": "semibold", "hideIf": "{np.app}"},
+    {"type": "rect", "x": 20, "y": 46, "w": 56, "h": 56, "radius": 6, "color": "$fill", "onClick": "media:open", "tooltip": "Open {np.app}"},
+    {"type": "text", "x": 48, "y": 64, "text": "{np.icon}", "size": 20, "color": "$accent", "align": "center", "font": "$icons", "hideIf": "{np.cover}"},
+    {"type": "image", "x": 20, "y": 46, "w": 56, "h": 56, "measure": "np", "radius": 6, "onClick": "media:open", "tooltip": "Open {np.app}"},
+    {"type": "text", "x": 88, "y": 50, "text": "{np.title}", "size": 16, "color": "$text", "weight": "semibold", "w": 192, "tooltip": "{np.title}  {np.artist}"},
+    {"type": "text", "x": 88, "y": 73.2, "text": "{np.artist}", "size": 13, "color": "$dim", "w": 192},
+    {"type": "text", "x": 88, "y": 73.2, "text": "Play something in any app", "size": 13, "color": "$dim", "w": 192, "hideIf": "{np.app}"},
+    {"type": "bar", "x": 20, "y": 117, "w": 260, "h": 8, "measure": "np", "color": "$accent", "bg": "$faint", "onClick": "media:seek", "tooltip": "Click to jump", "showIf": "{np.canSeek}", "segments": 26, "gap": 2, "radius": 1},
+    {"type": "bar", "x": 20, "y": 117, "w": 260, "h": 8, "measure": "np", "color": "$accent", "bg": "$faint", "showIf": "{np.duration}", "hideIf": "{np.canSeek}", "segments": 26, "gap": 2, "radius": 1},
+    {"type": "text", "x": 20, "y": 129, "text": "{np.position}", "size": 11, "color": "$dim"},
+    {"type": "text", "x": 280, "y": 129, "text": "{np.duration}", "size": 11, "color": "$dim", "align": "right"},
+    {"type": "circle", "x": 38, "y": 174, "radius": 16, "hoverColor": "$hover", "onClick": "media:shuffle", "tooltip": "Shuffle", "showIf": "{np.canShuffle}"},
+    {"type": "text", "x": 38, "y": 167, "text": "\uE8B1", "size": 14, "color": "$dim", "align": "center", "font": "$icons", "showIf": "{np.canShuffle}", "hideIf": "{np.shuffle}"},
+    {"type": "text", "x": 38, "y": 167, "text": "\uE8B1", "size": 14, "color": "$accent", "align": "center", "font": "$icons", "showIf": "{np.shuffle}"},
+    {"type": "circle", "x": 38, "y": 186, "radius": 1.5, "color": "$accent", "showIf": "{np.shuffle}"},
+    {"type": "circle", "x": 94, "y": 174, "radius": 18, "hoverColor": "$hover", "onClick": "media:prev", "tooltip": "Previous", "showIf": "{np.canPrev}"},
+    {"type": "text", "x": 94, "y": 166, "text": "\uE892", "size": 16, "color": "$text", "align": "center", "font": "$icons", "showIf": "{np.canPrev}"},
+    {"type": "circle", "x": 150, "y": 174, "radius": 20, "color": "$accent", "hoverColor": "$text", "onClick": "media:playpause", "tooltip": "Play / pause", "showIf": "{np.app}"},
+    {"type": "text", "x": 150.5, "y": 166, "text": "{np.playIcon}", "size": 16, "color": "$onAccent", "align": "center", "font": "$icons", "showIf": "{np.app}"},
+    {"type": "circle", "x": 206, "y": 174, "radius": 18, "hoverColor": "$hover", "onClick": "media:next", "tooltip": "Next", "showIf": "{np.canNext}"},
+    {"type": "text", "x": 206, "y": 166, "text": "\uE893", "size": 16, "color": "$text", "align": "center", "font": "$icons", "showIf": "{np.canNext}"},
+    {"type": "circle", "x": 262, "y": 174, "radius": 16, "hoverColor": "$hover", "onClick": "media:repeat", "tooltip": "Repeat: all, one, off", "showIf": "{np.canRepeat}"},
+    {"type": "text", "x": 262, "y": 167, "text": "{np.repeatIcon}", "size": 14, "color": "$dim", "align": "center", "font": "$icons", "showIf": "{np.canRepeat}", "hideIf": "{np.repeat}"},
+    {"type": "text", "x": 262, "y": 167, "text": "{np.repeatIcon}", "size": 14, "color": "$accent", "align": "center", "font": "$icons", "showIf": "{np.repeat}"},
+    {"type": "circle", "x": 262, "y": 186, "radius": 1.5, "color": "$accent", "showIf": "{np.repeat}"},
+    {"type": "rect", "x": 82, "y": 158, "w": 136, "h": 32, "radius": 7, "color": "$accent", "hoverColor": "$text", "onClick": "media:open", "tooltip": "Open Spotify", "showIf": "{np.hasSpotify}", "hideIf": "{np.app}"},
+    {"type": "text", "x": 150, "y": 165, "text": "Open Spotify", "size": 13, "color": "$onAccent", "weight": "semibold", "align": "center", "showIf": "{np.hasSpotify}", "hideIf": "{np.app}"}
+  ]
+}

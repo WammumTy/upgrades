@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Input;
@@ -31,7 +32,7 @@ sealed class SkinWindow : Window
 {
     readonly PerchHost host;
     SkinSurface surface;
-    readonly DispatcherTimer timer;
+    readonly DispatcherTimer timer, moving = new(DispatcherPriority.Render) { Interval = TimeSpan.FromMilliseconds(16) };
     IntPtr hwnd, originalOwner;
     bool mouseDown, dragging, closingOnPurpose, userClosed;
     Native.POINT downPx;
@@ -65,6 +66,14 @@ sealed class SkinWindow : Window
 
         timer = new DispatcherTimer(DispatcherPriority.Background) { Interval = TimeSpan.FromMilliseconds(skin.UpdateMs) };
         timer.Tick += (_, _) => Tick(false);
+        moving.Tick += (_, _) => { if (Skin.Animating) surface.InvalidateVisual(); else { surface.InvalidateVisual(); moving.Stop(); } };
+        MouseWheel += (_, e) =>
+        {
+            if (Skin.Measures.Values.OfType<VolumeMeasure>().FirstOrDefault() is not { } v) return;
+            v.Command(e.Delta > 0 ? "up" : "down", 0);
+            surface.InvalidateVisual();
+            e.Handled = true;
+        };
 
         SourceInitialized += OnSourceInitialized;
         Loaded += (_, _) => { Tick(true); timer.Start(); };
@@ -134,8 +143,10 @@ sealed class SkinWindow : Window
 
     void Tick(bool force)
     {
-        Skin.Update(force);
+        if (!Skin.Update(force)) return;
         surface.InvalidateVisual();
+        // Something started to move (a card flips, a photo fades): draw quickly until it is done.
+        if (!moving.IsEnabled) Dispatcher.BeginInvoke(DispatcherPriority.Loaded, () => { if (Skin.Animating) moving.Start(); });
     }
 
     public void CloseQuietly()
@@ -147,6 +158,7 @@ sealed class SkinWindow : Window
     void OnClosed(object? sender, EventArgs e)
     {
         timer.Stop();
+        moving.Stop();
         Skin.Dispose();
         if (!closingOnPurpose) host.OnWindowLost(this, userClosed);
     }
@@ -254,9 +266,13 @@ sealed class SkinWindow : Window
         }
         var at = e.GetPosition(surface);
         if (Skin.HitTest(at) is { OnClick: string action } hit)
+        {
             host.RunAction(action, Skin, hit.Bounds.Width > 0 ? (at.X - hit.Bounds.X) / hit.Bounds.Width : 0);
+            surface.InvalidateVisual();
+        }
         else if (Skin.NeedsLocation) host.SetWeatherLocation();
         else if (Skin.NeedsServer) host.SetDiscordServer();
+        else if (Skin.SetupAction is string setup) host.RunAction(setup, Skin);
     }
 
     void SetHover(Element? el)

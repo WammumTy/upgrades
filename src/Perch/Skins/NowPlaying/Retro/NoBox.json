@@ -1,0 +1,28 @@
+{
+  // No Box: the cover and song, straight on the wallpaper. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "Now Playing",
+  "look": "No Box", "order": 4,
+  "autoLoad": true,
+  "x": -624, "y": 12,
+  "width": 300, "height": 140,
+  "updateMs": 500,
+
+  "measures": {
+    "np": {"type": "media", "interval": 500, "emptyText": "Nothing playing"}
+  },
+
+  "elements": [
+    {"type": "rect", "x": 12, "y": 16, "w": 108, "h": 108, "radius": 7, "color": "#38000000", "onClick": "media:open", "tooltip": "Open {np.app}"},
+    {"type": "text", "x": 66, "y": 54, "text": "{np.icon}", "size": 32, "color": "$wallText", "shadow": "$wallShadow", "align": "center", "font": "$icons", "hideIf": "{np.cover}"},
+    {"type": "image", "x": 12, "y": 16, "w": 108, "h": 108, "measure": "np", "radius": 10, "onClick": "media:open", "tooltip": "Open {np.app}"},
+    {"type": "text", "x": 134, "y": 18, "text": "{np.title}", "size": 18, "color": "$wallText", "shadow": "$wallShadow", "weight": "semibold", "w": 154},
+    {"type": "text", "x": 134, "y": 45, "text": "{np.artist}", "size": 13, "color": "$wallText", "shadow": "$wallShadow", "w": 154},
+    {"type": "bar", "x": 134, "y": 74, "w": 152, "h": 3, "measure": "np", "color": "$wallText", "bg": "#50FFFFFF", "onClick": "media:seek", "tooltip": "Click to jump", "showIf": "{np.canSeek}"},
+    {"type": "circle", "x": 150, "y": 104, "radius": 17, "hoverColor": "#40FFFFFF", "onClick": "media:prev", "tooltip": "Previous", "showIf": "{np.canPrev}"},
+    {"type": "text", "x": 150, "y": 96.5, "text": "\uE892", "size": 15, "color": "$wallText", "shadow": "$wallShadow", "align": "center", "font": "$icons", "showIf": "{np.canPrev}"},
+    {"type": "circle", "x": 190, "y": 104, "radius": 17, "hoverColor": "#40FFFFFF", "onClick": "media:playpause", "tooltip": "Play / pause", "showIf": "{np.app}"},
+    {"type": "text", "x": 190, "y": 94, "text": "{np.playIcon}", "size": 20, "color": "$wallText", "shadow": "$wallShadow", "align": "center", "font": "$icons", "showIf": "{np.app}"},
+    {"type": "circle", "x": 230, "y": 104, "radius": 17, "hoverColor": "#40FFFFFF", "onClick": "media:next", "tooltip": "Next", "showIf": "{np.canNext}"},
+    {"type": "text", "x": 230, "y": 96.5, "text": "\uE893", "size": 15, "color": "$wallText", "shadow": "$wallShadow", "align": "center", "font": "$icons", "showIf": "{np.canNext}"}
+  ]
+}

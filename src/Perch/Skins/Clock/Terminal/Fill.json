@@ -1,0 +1,20 @@
+{
+  // Fill: the minutes fill up with color, once a minute. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "Clock",
+  "look": "Fill", "order": 6,
+  "autoLoad": true,
+  "x": -312, "y": 12,
+  "width": 300, "height": 140,
+  "updateMs": 250,
+  "background": {"color": "$term", "radius": 6, "border": "$border"},
+
+  "measures": {
+    "time": {"type": "time"}
+  },
+
+  "elements": [
+    {"type": "text", "x": 140, "y": 0.3, "text": "{time:%h}", "size": 87.4, "color": "$text", "weight": "bold", "align": "right", "font": "$mono"},
+    {"type": "text", "x": 160, "y": 0.3, "text": "{time:mm}", "size": 87.4, "color": "$faint", "weight": "bold", "fillColor": "$accent", "measure": "time", "field": "secondf", "max": 60, "font": "$mono"},
+    {"type": "text", "x": 150, "y": 114, "text": "{time:dddd, MMMM d}", "size": 11, "color": "$dim", "align": "center", "font": "$mono"}
+  ]
+}

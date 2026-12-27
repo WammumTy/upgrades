@@ -1,0 +1,23 @@
+{
+  // No Box: only the numbers, straight on the wallpaper. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "Network",
+  "look": "No Box", "order": 5,
+  "autoLoad": true,
+  "x": -312, "y": 316,
+  "width": 300, "height": 140,
+
+  "measures": {
+    "down": {"type": "network", "direction": "in"},
+    "up": {"type": "network", "direction": "out"},
+    "net": {"type": "network"}
+  },
+
+  "elements": [
+    {"type": "text", "x": 19, "y": 44, "text": "{down}", "size": 28, "color": "$wallText", "shadow": "$wallShadow", "weight": "light"},
+    {"type": "text", "x": 20, "y": 88, "text": "Download", "size": 13, "color": "$wallText", "shadow": "$wallShadow", "weight": "semibold"},
+    {"type": "bar", "x": 20, "y": 112, "w": 120, "h": 3, "measure": "down", "color": "$wallText", "bg": "#50FFFFFF"},
+    {"type": "text", "x": 159, "y": 44, "text": "{up}", "size": 28, "color": "$wallText", "shadow": "$wallShadow", "weight": "light"},
+    {"type": "text", "x": 160, "y": 88, "text": "Upload", "size": 13, "color": "$wallText", "shadow": "$wallShadow", "weight": "semibold"},
+    {"type": "bar", "x": 160, "y": 112, "w": 120, "h": 3, "measure": "up", "color": "$wallText", "bg": "#50FFFFFF"}
+  ]
+}

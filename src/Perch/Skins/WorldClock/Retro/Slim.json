@@ -1,0 +1,24 @@
+{
+  // Slim: three cities in one line. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "World Clock",
+  "look": "Slim", "order": 2,
+  "x": -1248, "y": 164,
+  "width": 300, "height": 64,
+  "background": {"color": "$panel", "radius": 14, "border": "$border", "borderWidth": 1.5, "stripes": ["$accent", "$accent2", "$text"], "stripeWidth": 3},
+
+  "measures": {
+    "z1": {"type": "time", "timezone": "$zone1"},
+    "z2": {"type": "time", "timezone": "$zone2"},
+    "z3": {"type": "time", "timezone": "$zone3"}
+  },
+
+  "elements": [
+    {"type": "rect", "x": 0, "y": 0, "w": 300, "h": 64, "radius": 0, "onClick": "worldclock:pick", "tooltip": "Change cities"},
+    {"type": "text", "x": 20, "y": 11, "text": "{z1:h:mm tt}", "size": 16, "color": "$text", "weight": "semibold", "showIf": "$city1"},
+    {"type": "text", "x": 20, "y": 35, "text": "$city1", "size": 11, "color": "$dim", "w": 84, "showIf": "$city1"},
+    {"type": "text", "x": 111, "y": 11, "text": "{z2:h:mm tt}", "size": 16, "color": "$text", "weight": "semibold", "showIf": "$city2"},
+    {"type": "text", "x": 111, "y": 35, "text": "$city2", "size": 11, "color": "$dim", "w": 84, "showIf": "$city2"},
+    {"type": "text", "x": 202, "y": 11, "text": "{z3:h:mm tt}", "size": 16, "color": "$text", "weight": "semibold", "showIf": "$city3"},
+    {"type": "text", "x": 202, "y": 35, "text": "$city3", "size": 11, "color": "$dim", "w": 84, "showIf": "$city3"}
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  // Year: a dot for every day of the year. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "Calendar",
+  "look": "Year", "order": 4,
+  "x": -936, "y": 544,
+  "width": 300, "height": 216,
+  "background": {"color": "$term", "radius": 6, "border": "$border"},
+
+  "measures": {
+    "cal": {"type": "calendar"}
+  },
+
+  "elements": [
+    {"type": "text", "x": 16, "y": 14, "text": "user@desktop:~$ cal", "size": 13, "color": "$dim", "font": "$mono", "w": 226},
+    {"type": "year", "x": 18, "y": 46, "w": 264, "h": 152, "measure": "cal", "font": "$mono", "shape": "square"}
+  ]
+}

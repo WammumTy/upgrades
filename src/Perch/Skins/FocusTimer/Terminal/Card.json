@@ -1,0 +1,22 @@
+{
+  // Card: a timer for work and breaks. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "Focus Timer",
+  "look": "Card", "order": 1,
+  "x": -1248, "y": 12,
+  "width": 300, "height": 140,
+  "updateMs": 500,
+  "background": {"color": "$term", "radius": 6, "border": "$border"},
+
+  "measures": {
+    "fo": {"type": "focus"}
+  },
+
+  "elements": [
+    {"type": "text", "x": 16, "y": 14, "text": "user@desktop:~$ sleep {fo.left}", "size": 13, "color": "$dim", "font": "$mono", "w": 226},
+    {"type": "text", "x": 17, "y": 46.1, "text": "{fo.left}", "size": 53.8, "color": "$text", "weight": "bold", "font": "$mono"},
+    {"type": "circle", "x": 208, "y": 84, "radius": 16, "hoverColor": "$hover", "onClick": "focus:reset", "tooltip": "Start this part again", "showIf": "{fo.started}"},
+    {"type": "text", "x": 208, "y": 77.5, "text": "\uE72C", "size": 13, "color": "$text", "align": "center", "font": "$icons", "showIf": "{fo.started}"},
+    {"type": "circle", "x": 256, "y": 84, "radius": 22, "color": "$accent", "hoverColor": "$text", "onClick": "focus:toggle", "tooltip": "Start or pause"},
+    {"type": "text", "x": 256.5, "y": 75, "text": "{fo.icon}", "size": 18, "color": "$onAccent", "align": "center", "font": "$icons"}
+  ]
+}

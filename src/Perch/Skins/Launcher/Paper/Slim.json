@@ -1,0 +1,27 @@
+{
+  // Slim: a dock of icons. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "Launcher",
+  "look": "Slim", "order": 2,
+  "x": -936, "y": 12,
+  "width": 300, "height": 64,
+  "background": {"color": "$panel", "radius": 4, "border": "$border", "grid": "$grid", "gridSize": 12, "tape": "$accent2"},
+
+  "elements": [
+    {"type": "circle", "x": 29, "y": 32, "radius": 15, "color": "$fill", "hoverColor": "$hover", "onClick": "shell:Personal", "tooltip": "Documents"},
+    {"type": "text", "x": 29, "y": 25, "text": "\uE8A5", "size": 14, "color": "$accent", "align": "center", "font": "$icons"},
+    {"type": "circle", "x": 63.6, "y": 32, "radius": 15, "color": "$fill", "hoverColor": "$hover", "onClick": "shell:Downloads", "tooltip": "Downloads"},
+    {"type": "text", "x": 63.6, "y": 25, "text": "\uE896", "size": 14, "color": "$accent", "align": "center", "font": "$icons"},
+    {"type": "circle", "x": 98.2, "y": 32, "radius": 15, "color": "$fill", "hoverColor": "$hover", "onClick": "shell:My Pictures", "tooltip": "Pictures"},
+    {"type": "text", "x": 98.2, "y": 25, "text": "\uE91B", "size": 14, "color": "$accent", "align": "center", "font": "$icons"},
+    {"type": "circle", "x": 132.8, "y": 32, "radius": 15, "color": "$fill", "hoverColor": "$hover", "onClick": "shell:MyComputerFolder", "tooltip": "This PC"},
+    {"type": "text", "x": 132.8, "y": 25, "text": "\uE7F8", "size": 14, "color": "$accent", "align": "center", "font": "$icons"},
+    {"type": "circle", "x": 167.4, "y": 32, "radius": 15, "color": "$fill", "hoverColor": "$hover", "onClick": "calc.exe", "tooltip": "Calculator"},
+    {"type": "text", "x": 167.4, "y": 25, "text": "\uE8EF", "size": 14, "color": "$accent", "align": "center", "font": "$icons"},
+    {"type": "circle", "x": 202, "y": 32, "radius": 15, "color": "$fill", "hoverColor": "$hover", "onClick": "wt.exe", "tooltip": "Terminal"},
+    {"type": "text", "x": 202, "y": 25, "text": "\uE756", "size": 14, "color": "$accent", "align": "center", "font": "$icons"},
+    {"type": "circle", "x": 236.6, "y": 32, "radius": 15, "color": "$fill", "hoverColor": "$hover", "onClick": "ms-settings:", "tooltip": "Settings"},
+    {"type": "text", "x": 236.6, "y": 25, "text": "\uE713", "size": 14, "color": "$accent", "align": "center", "font": "$icons"},
+    {"type": "circle", "x": 271.2, "y": 32, "radius": 15, "color": "$fill", "hoverColor": "$hover", "onClick": "shell:RecycleBinFolder", "tooltip": "Recycle Bin"},
+    {"type": "text", "x": 271.2, "y": 25, "text": "\uE74D", "size": 14, "color": "$accent", "align": "center", "font": "$icons"}
+  ]
+}

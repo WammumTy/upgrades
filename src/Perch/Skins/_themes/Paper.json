@@ -1,0 +1,26 @@
+{
+  // Paper: a page from a squared notebook, written by hand and held up with a bit of tape.
+  "name": "Paper",
+  "description": "A squared notebook page, written by hand.",
+  "order": 7,
+  "variables": {
+    "ownColor": "Ink blue",
+    "light": "true",
+    "accent": "#2B5FB0",
+    "text": "#262A33",
+    "dim": "#B8262A33",
+    "faint": "#24262A33",
+    "fill": "#12262A33",
+    "hover": "#2B262A33",
+    "warn": "#C0392B",
+    "panel": "#FBF8EE",
+    "grid": "#1F4A78B8",
+    "border": "#26000000",
+    "font": "Ink Free, Segoe Print, Segoe UI",
+    "flip": "#FFFFFF",
+    "flipText": "#262A33",
+    "wallText": "#FFFFFFFF",
+    "wallShadow": "#B0000000",
+    "radius": "4"
+  }
+}

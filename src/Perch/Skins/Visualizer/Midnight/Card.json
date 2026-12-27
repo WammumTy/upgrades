@@ -1,0 +1,20 @@
+{
+  // Card: bars that move with what is playing. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "Visualizer",
+  "look": "Card", "order": 1,
+  "x": -936, "y": 392,
+  "width": 300, "height": 140,
+  "updateMs": 33,
+  "background": {"color": "$panel", "radius": 22, "border": "$border"},
+
+  "measures": {
+    "audio": {"type": "audio"},
+    "np": {"type": "media", "interval": 1000, "emptyText": "Visualizer"}
+  },
+
+  "elements": [
+    {"type": "text", "x": 27, "y": 19, "text": "\uE9D9", "size": 14, "color": "$accent", "align": "center", "font": "$icons"},
+    {"type": "text", "x": 42, "y": 17, "text": "{np.title}", "size": 13, "color": "$text", "weight": "semibold", "w": 238},
+    {"type": "spectrum", "x": 20, "y": 46, "w": 260, "h": 76, "measure": "audio", "bars": 32, "gap": 3, "color": "$accent"}
+  ]
+}

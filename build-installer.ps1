@@ -20,6 +20,15 @@ if ($weather -notmatch '"latitude":\s*""' -or $weather -notmatch '"longitude":\s
 if ((Get-Content (Join-Path $app 'Skins\Discord\_variables.json') -Raw) -notmatch '"server":\s*""') {
     throw 'src\Perch\Skins\Discord\_variables.json contains a server. Blank it out before building a public installer.'
 }
+if ((Get-Content (Join-Path $app 'Skins\Photos\_variables.json') -Raw) -notmatch '"folder":\s*""') {
+    throw 'src\Perch\Skins\Photos\_variables.json contains a folder. Blank it out before building a public installer.'
+}
+if ((Get-Content (Join-Path $app 'Skins\Countdown\_variables.json') -Raw) -notmatch '"event":\s*""') {
+    throw 'src\Perch\Skins\Countdown\_variables.json contains your countdown. Blank it out before building a public installer.'
+}
+if (Test-Path (Join-Path $app 'Skins\ToDo\todo.txt')) {
+    throw 'src\Perch\Skins\ToDo\todo.txt is your own to-do list. Move it out before building a public installer.'
+}
 
 if ($ReuseApp -and -not (Test-Path (Join-Path $published 'Perch.exe'))) { throw 'Nothing to reuse yet. Run without -ReuseApp first.' }
 $old = if ($ReuseApp) { $payload } else { $work }

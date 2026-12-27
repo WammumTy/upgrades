@@ -1,0 +1,26 @@
+{
+  // Slim: two small rings. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "Drives",
+  "look": "Slim", "order": 2,
+  "x": -624, "y": 392,
+  "width": 300, "height": 64,
+  "background": {"color": "$panel", "radius": 14, "border": "$border", "borderWidth": 1.5, "stripes": ["$accent", "$accent2", "$text"], "stripeWidth": 3},
+
+  "measures": {
+    "c": {"type": "disk", "drive": "C:"},
+    "d": {"type": "disk", "drive": "D:"}
+  },
+
+  "elements": [
+    {"type": "rect", "x": 8, "y": 8, "w": 134, "h": 48, "radius": 7, "hoverColor": "$fill", "onClick": "C:\\", "tooltip": "Open C:"},
+    {"type": "ring", "x": 32, "y": 32, "radius": 17, "thickness": 4, "measure": "c", "color": "$accent", "bg": "$faint", "round": false},
+    {"type": "text", "x": 32, "y": 23, "text": "C", "size": 13, "color": "$text", "weight": "semibold", "align": "center"},
+    {"type": "text", "x": 59, "y": 11, "text": "{c:0}%", "size": 16, "color": "$text", "weight": "semibold"},
+    {"type": "text", "x": 59, "y": 34, "text": "{c.free:bytes} free", "size": 11, "color": "$dim"},
+    {"type": "rect", "x": 150, "y": 8, "w": 134, "h": 48, "radius": 7, "hoverColor": "$fill", "onClick": "D:\\", "tooltip": "Open D:", "showIf": "{d.present}"},
+    {"type": "ring", "x": 174, "y": 32, "radius": 17, "thickness": 4, "measure": "d", "color": "$accent2", "bg": "$faint", "showIf": "{d.present}", "round": false},
+    {"type": "text", "x": 174, "y": 23, "text": "D", "size": 13, "color": "$text", "weight": "semibold", "align": "center", "showIf": "{d.present}"},
+    {"type": "text", "x": 201, "y": 11, "text": "{d:0}%", "size": 16, "color": "$text", "weight": "semibold", "showIf": "{d.present}"},
+    {"type": "text", "x": 201, "y": 34, "text": "{d.free:bytes} free", "size": 11, "color": "$dim", "showIf": "{d.present}"}
+  ]
+}

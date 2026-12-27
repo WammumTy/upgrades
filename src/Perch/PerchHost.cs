@@ -62,6 +62,7 @@ sealed class PerchHost(Application app)
         bool firstRun = !AppSettings.Exists;
         Settings = AppSettings.Load();
         Settings.Version = AppSettings.CurrentVersion;
+        FocusTimer.Attach(Settings.Focus, SaveSoon, (title, text) => Notify(title, text));
         LoadTheme();
         CreateTray();
         WallpaperBackdrop.Changed += () =>
@@ -164,7 +165,7 @@ sealed class PerchHost(Application app)
         var d = new Dictionary<string, string>(baseVars, StringComparer.OrdinalIgnoreCase);
         if (t != null) foreach (var kv in t.Vars) d[kv.Key] = kv.Value;
         if (settings.ClearGlass) d["glassVariant"] = "clear";
-        Accent.Apply(d, t, Accent.IsMono(t) ? settings.TerminalAccent : settings.Accent);
+        Accent.Apply(d, t, settings.ColorOf(t));
         return d;
     }
 
@@ -303,7 +304,7 @@ sealed class PerchHost(Application app)
     public int OnCount => windows.Count;
     public IReadOnlyList<ThemeInfo> ThemeList => themes;
     public ThemeInfo? CurrentTheme => FindTheme(Settings.Theme) ?? themes.FirstOrDefault();
-    public string AccentChoice => Accent.IsMono(CurrentTheme) ? Settings.TerminalAccent : Settings.Accent;
+    public string AccentChoice => Settings.ColorOf(CurrentTheme);
     public Color AccentColor => Accent.Resolve(AccentChoice, CurrentTheme, CurrentTheme?.Vars ?? baseVars);
 
     public void OpenPerch(string? widget = null, SD.Point? near = null)
@@ -364,7 +365,7 @@ sealed class PerchHost(Application app)
 
     public void SetAccent(string choice)
     {
-        if (Accent.IsMono(CurrentTheme)) Settings.TerminalAccent = choice; else Settings.Accent = choice;
+        Settings.SetColor(CurrentTheme, choice);
         SaveSoon();
         ReloadAll();
     }
@@ -616,6 +617,28 @@ sealed class PerchHost(Application app)
             return;
         }
         if (a.Equals("discord:pick", StringComparison.OrdinalIgnoreCase)) { SetDiscordServer(); return; }
+        int colon = a.IndexOf(':');
+        var rest = a[(colon + 1)..].Trim().ToLowerInvariant();
+        switch (colon < 0 ? "" : a[..colon].ToLowerInvariant())
+        {
+            case "volume": skin.Measures.Values.OfType<VolumeMeasure>().FirstOrDefault()?.Command(rest, at); return;
+            case "calendar": skin.Measures.Values.OfType<CalendarMeasure>().FirstOrDefault()?.Command(rest); return;
+            case "focus":
+                FocusTimer.Command(rest);
+                foreach (var m in skin.Measures.Values.OfType<FocusMeasure>()) m.Tick(0, true);
+                return;
+            case "todo":
+                if (rest == "add") AddTodo(); else skin.Measures.Values.OfType<TodoMeasure>().FirstOrDefault()?.Command(rest);
+                return;
+            case "countdown": SetCountdown(); return;
+            case "worldclock": SetWorldClock(); return;
+            case "photos":
+                var photos = skin.Measures.Values.OfType<PhotosMeasure>().FirstOrDefault();
+                if (rest == "pick") PickPhotos();
+                else if (rest == "open") { if (photos?.Shown is string photo) Shell(photo); }
+                else photos?.Command(rest);
+                return;
+        }
         if (a.StartsWith("perch:", StringComparison.OrdinalIgnoreCase))
         {
             var cmd = a[6..].Trim();
@@ -671,6 +694,41 @@ sealed class PerchHost(Application app)
         {
             Shell("notepad.exe", $"\"{path}\"");
         }
+    }
+
+    readonly Dictionary<string, Window> dialogs = new();
+
+    /// <summary>Opens a small window, or brings it to the front if it is already open.</summary>
+    void Show(string id, Func<Window> make)
+    {
+        if (dialogs.TryGetValue(id, out var open)) { open.Activate(); return; }
+        var w = dialogs[id] = make();
+        w.Closed += (_, _) => { dialogs.Remove(id); Changed?.Invoke(); };
+        w.Show();
+        w.Activate();
+    }
+
+    public void SetCountdown() => Show("Countdown", () => new CountdownDialog());
+    public void SetWorldClock() => Show("WorldClock", () => new WorldClockDialog());
+    public void AddTodo() => Show("ToDo", () => new TodoDialog(TodoFile));
+    public static string TodoFile => Path.Combine(Paths.Skins, "ToDo", "todo.txt");
+
+    /// <summary>Opens the to-do list as text, making the file first if there isn't one yet.</summary>
+    public void EditTodo()
+    {
+        if (!File.Exists(TodoFile)) TodoMeasure.Write(TodoFile, []);
+        Shell(TodoFile);
+    }
+
+    public void PickPhotos()
+    {
+        var d = new Microsoft.Win32.OpenFolderDialog { Title = "Choose a folder of photos" };
+        if (WidgetSettings.Get("Photos", "folder") is { Length: > 0 } now && Directory.Exists(now)) d.InitialDirectory = now;
+        else d.InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyPictures);
+        if (d.ShowDialog() != true) return;
+        try { WidgetSettings.Set("Photos", ("folder", d.FolderName)); }
+        catch (Exception ex) { Log.Error(ex, "saving the photo folder"); Notify("Couldn't save the folder", ex.Message, warning: true); }
+        Changed?.Invoke();
     }
 
     DiscordDialog? discordDialog;

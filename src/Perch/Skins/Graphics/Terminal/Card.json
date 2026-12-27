@@ -1,0 +1,23 @@
+{
+  // Card: usage and memory bars. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "Graphics",
+  "look": "Card", "order": 1,
+  "x": -1248, "y": 544,
+  "width": 300, "height": 140,
+  "background": {"color": "$term", "radius": 6, "border": "$border"},
+
+  "measures": {
+    "gpu": {"type": "gpu"},
+    "vram": {"type": "gpu", "what": "memory"}
+  },
+
+  "elements": [
+    {"type": "text", "x": 16, "y": 14, "text": "user@desktop:~$ gpu {gpu.temp}", "size": 13, "color": "$dim", "font": "$mono", "w": 226},
+    {"type": "text", "x": 20, "y": 47, "text": "Usage", "size": 13, "color": "$text", "font": "$mono"},
+    {"type": "text", "x": 280, "y": 47, "text": "{gpu:0}%", "size": 13, "color": "$text", "weight": "semibold", "align": "right", "font": "$mono"},
+    {"type": "bar", "x": 20, "y": 68.5, "w": 260, "h": 9, "measure": "gpu", "color": "$text", "bg": "$faint", "segments": 29, "gap": 2, "radius": 0},
+    {"type": "text", "x": 20, "y": 91, "text": "Memory", "size": 13, "color": "$text", "warnAt": 95, "font": "$mono"},
+    {"type": "text", "x": 280, "y": 91, "text": "{vram.used:bytes}  \u00B7  {vram:0}%", "size": 13, "color": "$text", "weight": "semibold", "align": "right", "warnAt": 95, "font": "$mono"},
+    {"type": "bar", "x": 20, "y": 112.5, "w": 260, "h": 9, "measure": "vram", "color": "$text", "bg": "$faint", "warnAt": 95, "segments": 29, "gap": 2, "radius": 0}
+  ]
+}

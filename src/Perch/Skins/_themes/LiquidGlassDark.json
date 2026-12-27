@@ -33,6 +33,8 @@
     "shadow": "#40000000",     // text shadow for lettering on the glass
     "wallText": "#FFFFFFFF",   // lettering straight on the wallpaper (no glass behind it)
     "wallShadow": "#80000000",
+    "flip": "#23252B",         // the cards of the Flip clock
+    "flipText": "#FFFFFF",
     "radius": "28",            // outer corners; inner shapes use radius - padding (concentric)
     "innerRadius": "16"
   }

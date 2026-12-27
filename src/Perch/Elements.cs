@@ -136,8 +136,12 @@ abstract class Element
             "circle" or "dot" => new CircleElement(p),
             "hand" or "needle" => new HandElement(p),
             "ticks" or "dial" => new TicksElement(p),
+            "spectrum" or "visualizer" => new SpectrumElement(p),
+            "month" => new MonthElement(p),
+            "year" => new YearElement(p),
+            "flip" => new FlipElement(p),
             "" => throw new SkinException($"{p.Where}: missing \"type\""),
-            _ => throw new SkinException($"{p.Where}: unknown type \"{type}\". Available: text, rect, circle, bar, ring, graph, hand, ticks, image, line"),
+            _ => throw new SkinException($"{p.Where}: unknown type \"{type}\". Available: text, rect, circle, bar, ring, graph, hand, ticks, image, line, spectrum, month, year, flip"),
         };
     }
 
@@ -147,6 +151,9 @@ abstract class Element
 
     /// <summary>True for elements drawn as glass, which need to see the wallpaper behind the widget.</summary>
     public virtual bool IsGlass => false;
+
+    /// <summary>In the middle of a movement: draw again right away.</summary>
+    public virtual bool Animating => false;
 
     public virtual IEnumerable<string> MeasureRefs
     {
@@ -173,6 +180,10 @@ sealed class TextElement : Element
     readonly bool wrap;
     readonly string? transform;
     readonly GlassShape? glass;
+    readonly bool dots, strike;
+    readonly Brush? fill, off;
+    readonly Color? glow;
+    (string text, double x, double dpi, Geometry geo)? shape;
 
     public override bool IsGlass => glass != null;
 
@@ -185,11 +196,20 @@ sealed class TextElement : Element
         h = p.NumOpt("h") ?? p.NumOpt("height");
         size = Math.Max(1, p.Num("size", 14));
         brush = Palette.Brush(p.GetColor("color") ?? p.ThemeColor("text", Colors.White));
-        var family = new FontFamily(p.Str("font") ?? p.Theme("font", "Segoe UI"));
+        // "font": "dots" draws the letters as a grid of dots; "offColor" shows the unlit ones too.
+        var font = p.Str("font") ?? p.Theme("font", "Segoe UI");
+        dots = font.Trim().Equals("dots", StringComparison.OrdinalIgnoreCase);
+        off = p.GetBrush("offColor");
+        // "fillColor" pours a color into the letters from the bottom up, as far as "measure" says.
+        fill = p.GetBrush("fillColor");
+        if (fill != null) Src = ValueSource.From(p);
+        glow = p.GetColor("glow");
+        var family = new FontFamily(dots ? "Segoe UI" : font);
         var weight = ParseWeight(p.Str("weight") ?? (p.Bool("bold", false) ? "bold" : "normal"));
         face = new Typeface(family, p.Bool("italic", false) ? FontStyles.Italic : FontStyles.Normal, weight, FontStretches.Normal);
         align = (p.Str("align", "left") ?? "left").Trim().ToLowerInvariant();
         wrap = p.Bool("wrap", false);
+        strike = p.Bool("strike", false);
         transform = p.Str("transform")?.Trim().ToLowerInvariant();
         lineHeight = p.NumOpt("lineHeight");
         var sh = p.Str("shadow");
@@ -226,8 +246,10 @@ sealed class TextElement : Element
         if (s.Length == 0) { Bounds = Rect.Empty; return; }
 
         var fg = hovered && HoverBrush != null ? HoverBrush : brush;
+        if (dots && DotFont.Has(s)) { RenderDots(dc, rc, s, fg); return; }
         var ft = new FormattedText(s, CultureInfo.CurrentUICulture, FlowDirection.LeftToRight, face, size, fg, rc.PixelsPerDip);
         if (lineHeight is double lh) ft.LineHeight = lh;
+        if (strike) ft.SetTextDecorations(TextDecorations.Strikethrough);
         double ox = x;
         if (w is double ww)
         {
@@ -252,6 +274,7 @@ sealed class TextElement : Element
             return;
         }
 
+        if (glow is Color gc) Glow.Shape(dc, Outline(ft, s, ox, rc.PixelsPerDip), gc, k: Math.Clamp(size / 40, .5, 1.2));
         if (shadow != null)
         {
             ft.SetForegroundBrush(shadow);
@@ -259,6 +282,45 @@ sealed class TextElement : Element
             ft.SetForegroundBrush(fg);
         }
         dc.DrawText(ft, new Point(ox, y));
+        if (fill != null)
+        {
+            ft.SetForegroundBrush(fill);
+            Pour(dc, rc, Outline(ft, s, ox, rc.PixelsPerDip).Bounds, () => dc.DrawText(ft, new Point(ox, y)));
+        }
+    }
+
+    Geometry Outline(FormattedText ft, string s, double ox, double dpi)
+    {
+        if (shape is { } h && h.text == s && h.x == ox && h.dpi == dpi) return h.geo;
+        var g = ft.BuildGeometry(new Point(ox, y));
+        g.Freeze();
+        shape = (s, ox, dpi, g);
+        return g;
+    }
+
+    void Pour(DrawingContext dc, RenderContext rc, Rect letters, Action draw)
+    {
+        double f = Src!.Fraction(rc.Skin);
+        if (f <= 0 || letters.IsEmpty) return;
+        dc.PushClip(new RectangleGeometry(new Rect(letters.X - 2, letters.Bottom - letters.Height * f, letters.Width + 4, letters.Height * f + 2)));
+        draw();
+        dc.Pop();
+    }
+
+    void RenderDots(DrawingContext dc, RenderContext rc, string s, Brush fg)
+    {
+        double tw = DotFont.Width(s, size), th = DotFont.Pitch(size) * 7;
+        double ox = w is double ww ? align switch { "center" => x + (ww - tw) / 2, "right" => x + ww - tw, _ => x } : align switch { "center" => x - tw / 2, "right" => x - tw, _ => x };
+        double top = y + size * 0.37; // where the capitals of an ordinary font would start
+        Bounds = new Rect(ox, y, tw, h ?? size * 1.33);
+        dc.PushTransform(new TranslateTransform(ox, top));
+        var g = DotFont.Build(s, size);
+        if (shadow != null) { dc.PushTransform(new TranslateTransform(1, 1.5)); dc.DrawGeometry(shadow, null, g); dc.Pop(); }
+        if (off != null) dc.DrawGeometry(off, null, DotFont.Build(s, size, unlit: true));
+        if (glow is Color gc) Glow.Shape(dc, g, gc, k: .5);
+        dc.DrawGeometry(fg, null, g);
+        if (fill != null) Pour(dc, rc, new Rect(0, 0, tw, th), () => dc.DrawGeometry(fill, null, g));
+        dc.Pop();
     }
 }
 
@@ -300,6 +362,8 @@ sealed class BarElement : Element
     readonly double? warnAt;
     readonly bool vertical;
     readonly int segments;
+    readonly Pen? outline;
+    readonly Color? glow;
 
     public BarElement(Props p) : base(p)
     {
@@ -314,6 +378,8 @@ sealed class BarElement : Element
         warnBrush = Palette.Brush(p.GetColor("warnColor") ?? p.ThemeColor("warn", Colors.OrangeRed));
         segments = (int)Math.Clamp(p.Num("segments", 0), 0, 200);
         gap = p.Num("gap", 2);
+        if (p.GetColor("stroke") is Color sc) { outline = new Pen(Palette.Brush(sc), p.Num("strokeWidth", 1)); outline.Freeze(); }
+        glow = p.GetColor("glow");
         if (segments > 1)
         {
             // Each segment gets its own color along the color -> color2 blend.
@@ -333,13 +399,14 @@ sealed class BarElement : Element
         Bounds = OnClick == null ? r : Rect.Inflate(r, vertical ? 6 : 0, vertical ? 0 : 6);
         double f = Src!.Fraction(rc.Skin);
         if (segments > 1) { RenderSegments(dc, f); return; }
-        if (bg != null) dc.DrawRoundedRectangle(bg, null, r, radius, radius);
+        if (bg != null || outline != null) dc.DrawRoundedRectangle(bg, outline, r, radius, radius);
         if (f <= 0.002) return;
         var b = warnAt is double wa && f * 100 >= wa ? warnBrush : fillBrush;
         var fr = vertical
             ? new Rect(r.X, r.Bottom - r.Height * f, r.Width, r.Height * f)
             : new Rect(r.X, r.Y, r.Width * f, r.Height);
         double rr = Math.Min(radius, Math.Min(fr.Width, fr.Height) / 2);
+        if (glow is Color g) Glow.Box(dc, fr, rr, g);
         dc.DrawRoundedRectangle(b, null, fr, rr, rr);
     }
 
@@ -507,9 +574,11 @@ sealed class RingElement : Element
     readonly double cx, cy, radius, thickness, start, sweep;
     readonly Pen bgPen, fgPen, warnPen;
     readonly double? warnAt;
+    readonly Color? glow;
 
     public RingElement(Props p) : base(p)
     {
+        glow = p.GetColor("glow");
         cx = p.Num("x", 0);
         cy = p.Num("y", 0);
         radius = Math.Max(1, p.Num("radius", 40));
@@ -555,12 +624,22 @@ sealed class RingElement : Element
         Bounds = new Rect(cx - outer, cy - outer, outer * 2, outer * 2);
         Arc(dc, bgPen, sweep);
         double f = Src!.Fraction(rc.Skin);
+        if (f > 0.002 && glow is Color g)
+        {
+            if (sweep * f >= 359.9) Glow.Shape(dc, new EllipseGeometry(new Point(cx, cy), radius, radius), g, thickness);
+            else Glow.Shape(dc, ArcShape(sweep * f), g, thickness);
+        }
         if (f > 0.002) Arc(dc, warnAt is double wa && f * 100 >= wa ? warnPen : fgPen, sweep * f);
     }
 
     void Arc(DrawingContext dc, Pen pen, double angle)
     {
         if (angle >= 359.9) { dc.DrawEllipse(null, pen, new Point(cx, cy), radius, radius); return; }
+        dc.DrawGeometry(null, pen, ArcShape(angle));
+    }
+
+    StreamGeometry ArcShape(double angle)
+    {
         var g = new StreamGeometry();
         using (var ctx = g.Open())
         {
@@ -568,7 +647,7 @@ sealed class RingElement : Element
             ctx.ArcTo(At(start + angle), new Size(radius, radius), 0, angle > 180, SweepDirection.Clockwise, true, false);
         }
         g.Freeze();
-        dc.DrawGeometry(null, pen, g);
+        return g;
     }
 
     Point At(double deg)
@@ -623,7 +702,12 @@ sealed class GraphElement : Element
         bg = p.GetBrush("bg") ?? p.GetBrush("background");
         gridPen = new Pen(Palette.Brush(p.GetColor("gridColor") ?? Color.FromArgb(0x18, 255, 255, 255)), 1);
         gridPen.Freeze();
+        dotPitch = p.Num("dots", 0);
+        glow = p.Has("glow");
     }
+
+    readonly double dotPitch;
+    readonly bool glow;
 
     public override IEnumerable<string> MeasureRefs => measures;
 
@@ -654,6 +738,7 @@ sealed class GraphElement : Element
             else hi = ms[0].Max;
             if (hi <= lo) hi = lo + 1;
 
+            if (dotPitch >= 3) { Dots(dc, ms, lo, hi); return; }
             double step = r.Width / (points - 1);
             double top = r.Y + thickness, bottom = r.Bottom - thickness / 2, span = bottom - top;
             for (int i = 0; i < ms.Count; i++)
@@ -686,10 +771,29 @@ sealed class GraphElement : Element
                     ctx.PolyLineTo(pts.Skip(1).ToList(), true, true);
                 }
                 line.Freeze();
+                if (glow) Glow.Shape(dc, line, ((SolidColorBrush)pens[Math.Min(i, pens.Count - 1)].Brush).Color, thickness, .6);
                 dc.DrawGeometry(null, pens[Math.Min(i, pens.Count - 1)], line);
             }
         }
         finally { dc.Pop(); }
+    }
+
+    /// <summary>"dots": 6 draws the history as columns of lights, that many units apart.</summary>
+    void Dots(DrawingContext dc, List<Measure> ms, double lo, double hi)
+    {
+        int cols = (int)((r.Width - 8) / dotPitch), rows = (int)((r.Height - 8) / dotPitch);
+        double left = r.X + (r.Width - cols * dotPitch) / 2, bottom = r.Bottom - (r.Height - rows * dotPitch) / 2, size = dotPitch * .34;
+        var off = Palette.Brush(Color.FromArgb(0x16, 0x80, 0x80, 0x80));
+        for (int c = 0; c < cols; c++)
+        {
+            var lit = ms.Select(m => { int k = m.History.Count - cols + c; return k < 0 ? 0 : (int)Math.Round(Math.Clamp((m.History[k] - lo) / (hi - lo), 0, 1) * rows); }).ToArray();
+            for (int y = 0; y < rows; y++)
+            {
+                var b = off;
+                for (int i = 0; i < lit.Length; i++) if (y < Math.Max(1, lit[i]) && ms[i].History.Count >= cols - c) { b = (SolidColorBrush)pens[Math.Min(i, pens.Count - 1)].Brush; if (lit[i] <= lit.Where((_, j) => j != i && y < lit[j]).DefaultIfEmpty(99).Min()) break; }
+                dc.DrawEllipse(b, null, new Point(left + (c + .5) * dotPitch, bottom - (y + .5) * dotPitch), size, size);
+            }
+        }
     }
 }
 
@@ -699,6 +803,12 @@ sealed class ImageElement : Element
     readonly ImageSource? img;
     readonly string? measure;
     readonly double opacity, radius;
+    readonly bool cover;
+    ImageSource? shown, before;
+    long changed = -10_000;
+    const double FadeMs = 700;
+
+    public override bool Animating => before != null && Environment.TickCount64 - changed < FadeMs;
 
     public override IEnumerable<string> MeasureRefs => measure == null ? [] : [measure];
 
@@ -707,7 +817,8 @@ sealed class ImageElement : Element
         opacity = Math.Clamp(p.Num("opacity", 1), 0, 1);
         radius = Math.Max(0, p.Num("radius", 0));
         measure = p.Str("measure");
-        if (measure != null) { r = ReadRect(p); return; } // cover art from a media measure
+        cover = (p.Str("fit") ?? "").Equals("cover", StringComparison.OrdinalIgnoreCase);
+        if (measure != null) { r = ReadRect(p); return; } // cover art or a photo
         var path = p.Str("path") ?? p.Str("src") ?? throw new SkinException($"{p.Where}: image needs \"path\"");
         path = Environment.ExpandEnvironmentVariables(path);
         var full = Path.IsPathRooted(path) ? path : Path.Combine(p.Folder, path);
@@ -728,8 +839,9 @@ sealed class ImageElement : Element
     public override void Render(DrawingContext dc, RenderContext rc, bool hovered)
     {
         Bounds = r;
-        var pic = measure == null ? img : (rc.Skin.Measure(measure) as MediaMeasure)?.Cover;
+        var pic = measure == null ? img : (rc.Skin.Measure(measure) as IPicture)?.Picture;
         if (pic == null) return;
+        if (cover) { Filled(dc, pic); return; }
         var to = r;
         if (measure != null)
         {
@@ -743,6 +855,29 @@ sealed class ImageElement : Element
         dc.DrawImage(pic, to);
         if (radius > 0) dc.Pop();
         if (fade) dc.Pop();
+    }
+
+    /// <summary>"fit": "cover" fills the box, cutting off what sticks out, and fades from one picture to the next.</summary>
+    void Filled(DrawingContext dc, ImageSource pic)
+    {
+        if (!ReferenceEquals(pic, shown))
+        {
+            before = SystemParameters.ClientAreaAnimation ? shown : null;
+            shown = pic;
+            changed = Environment.TickCount64;
+        }
+        double t = before == null ? 1 : Math.Clamp((Environment.TickCount64 - changed) / FadeMs, 0, 1);
+        void Put(ImageSource p)
+        {
+            double k = Math.Max(r.Width / Math.Max(1, p.Width), r.Height / Math.Max(1, p.Height));
+            dc.DrawImage(p, new Rect(r.X + (r.Width - p.Width * k) / 2, r.Y + (r.Height - p.Height * k) * .4, p.Width * k, p.Height * k)); // a little above the middle: that is where faces are
+        }
+        dc.PushClip(new RectangleGeometry(r, radius, radius));
+        if (t < 1) Put(before!);
+        if (t < 1) dc.PushOpacity(t);
+        Put(pic);
+        if (t < 1) dc.Pop(); else before = null;
+        dc.Pop();
     }
 }
 

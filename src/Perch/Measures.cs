@@ -74,9 +74,17 @@ abstract class Measure
             "file" or "textfile" => new FileMeasure(),
             "weather" => new WeatherMeasure(),
             "discord" => new DiscordMeasure(),
+            "audio" or "sound" => new AudioMeasure(),
+            "volume" => new VolumeMeasure(),
+            "gpu" or "graphics" => new GpuMeasure(),
+            "calendar" => new CalendarMeasure(),
+            "countdown" => new CountdownMeasure(),
+            "focus" or "timer" => new FocusMeasure(),
+            "todo" => new TodoMeasure(),
+            "photos" => new PhotosMeasure(),
             "media" or "nowplaying" => new MediaMeasure(),
             "" => throw new SkinException($"measure \"{name}\" is missing \"type\""),
-            _ => throw new SkinException($"measure \"{name}\": unknown type \"{type}\". Available: cpu, memory, disk, network, battery, uptime, time, file, weather, media"),
+            _ => throw new SkinException($"measure \"{name}\": unknown type \"{type}\". Available: cpu, memory, disk, network, battery, uptime, time, file, weather, media, discord, audio, volume, gpu, calendar, countdown, focus, todo, photos"),
         };
     }
 
@@ -117,9 +125,16 @@ abstract class Measure
         }
     }
 
-    public void Tick(long nowMs, bool force)
+    /// <summary>What a click anywhere on the widget should do while this still has to be set up.</summary>
+    public virtual string? SetupAction => null;
+
+    /// <summary>Nothing changed in the last update, so there is no need to draw again.</summary>
+    protected bool Still;
+
+    /// <summary>Returns true if there may be something new to draw.</summary>
+    public bool Tick(long nowMs, bool force)
     {
-        if (!force && nowMs < nextDue) return;
+        if (!force && nowMs < nextDue) return false;
         nextDue = nowMs + IntervalMs;
         try
         {
@@ -131,6 +146,7 @@ abstract class Measure
             if (ex.Message != lastLoggedError) { lastLoggedError = ex.Message; Log.Error($"{Skin.Name}/{Name}: {ex.Message}"); }
         }
         History.Push(Value);
+        return !Still;
     }
 
     public object? Get(string? field)
@@ -392,6 +408,17 @@ sealed class TimeMeasure : Measure
         Fields["secondf"] = now.Second + now.Millisecond / 1000.0;
         Fields["dayProgress"] = now.TimeOfDay.TotalSeconds / 864.0;
         Fields["dayOfYear"] = (double)now.DayOfYear;
+        Fields["hourWord"] = Words.Hour(now);
+        Fields["minuteWord"] = Words.Minute(now);
+        Fields["partWord"] = Words.Part(now);
+        if (zone == null) return;
+        // How far ahead or behind this PC's own time the place is.
+        var gap = zone.GetUtcOffset(DateTime.UtcNow) - TimeZoneInfo.Local.GetUtcOffset(DateTime.UtcNow);
+        var by = Math.Abs(gap.TotalHours).ToString("0.##") + "h";
+        Fields["gap"] = gap == TimeSpan.Zero ? "same time" : gap > TimeSpan.Zero ? "+" + by : "\u2212" + by;
+        int day = (now.Date - DateTime.Now.Date).Days;
+        Fields["when"] = day == 0 ? "Today" : day > 0 ? "Tomorrow" : "Yesterday";
+        Fields["sky"] = now.Hour is >= 6 and < 19 ? "\uE706" : "\uE708"; // sun or moon
     }
 }
 
@@ -582,7 +609,7 @@ sealed class WeatherMeasure : Measure
 /// Whatever is playing in Spotify, a browser, Media Player, etc. (Windows media session).
 /// With several players it follows the one that started last. "app": "spotify" makes it follow only that app.
 /// </summary>
-sealed class MediaMeasure : Measure
+sealed class MediaMeasure : Measure, IPicture
 {
     static GlobalSystemMediaTransportControlsSessionManager? manager;
     static Task<GlobalSystemMediaTransportControlsSessionManager>? managerTask;
@@ -603,6 +630,7 @@ sealed class MediaMeasure : Measure
 
     /// <summary>The current track's cover art, if the player provides one.</summary>
     public ImageSource? Cover { get; private set; }
+    public ImageSource? Picture => Cover;
 
     protected override void Init()
     {

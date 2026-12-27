@@ -1,0 +1,24 @@
+{
+  // Card: a timer for work and breaks. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "Focus Timer",
+  "look": "Card", "order": 1,
+  "x": -1248, "y": 12,
+  "width": 300, "height": 140,
+  "updateMs": 500,
+  "background": {"color": "$panel", "radius": 4, "border": "$border", "grid": "$grid", "gridSize": 12, "tape": "$accent2"},
+
+  "measures": {
+    "fo": {"type": "focus"}
+  },
+
+  "elements": [
+    {"type": "text", "x": 27, "y": 19, "text": "\uE916", "size": 14, "color": "$accent", "align": "center", "font": "$icons"},
+    {"type": "text", "x": 42, "y": 16, "text": "{fo.phase}", "size": 15.2, "color": "$text", "weight": "semibold", "w": 130},
+    {"type": "text", "x": 280, "y": 18, "text": "{fo.done}", "size": 12.9, "color": "$dim", "align": "right"},
+    {"type": "text", "x": 17, "y": 50, "text": "{fo.left}", "size": 54, "color": "$text", "weight": "semibold"},
+    {"type": "circle", "x": 208, "y": 84, "radius": 16, "hoverColor": "$hover", "onClick": "focus:reset", "tooltip": "Start this part again", "showIf": "{fo.started}"},
+    {"type": "text", "x": 208, "y": 77.5, "text": "\uE72C", "size": 13, "color": "$text", "align": "center", "font": "$icons", "showIf": "{fo.started}"},
+    {"type": "circle", "x": 256, "y": 84, "radius": 22, "color": "$accent", "hoverColor": "$text", "onClick": "focus:toggle", "tooltip": "Start or pause"},
+    {"type": "text", "x": 256.5, "y": 75, "text": "{fo.icon}", "size": 18, "color": "$onAccent", "align": "center", "font": "$icons"}
+  ]
+}

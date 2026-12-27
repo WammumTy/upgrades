@@ -1,0 +1,21 @@
+{
+  // Slim: a slider in one line. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "Volume",
+  "look": "Slim", "order": 2,
+  "x": -1248, "y": 696,
+  "width": 300, "height": 64,
+  "updateMs": 250,
+  "background": {"material": "glass", "radius": 32, "bezel": 18, "refraction": 12},
+
+  "measures": {
+    "vol": {"type": "volume"}
+  },
+
+  "elements": [
+    {"type": "circle", "x": 32, "y": 32, "radius": 18, "color": "$fill"},
+    {"type": "circle", "x": 32, "y": 32, "radius": 18, "hoverColor": "$hover", "onClick": "volume:mute", "tooltip": "Mute"},
+    {"type": "text", "x": 32, "y": 24, "text": "{vol.icon}", "size": 16, "color": "$text", "align": "center", "font": "$icons"},
+    {"type": "bar", "x": 64, "y": 29, "w": 154, "h": 6, "measure": "vol", "color": "$accent", "bg": "$faint", "onClick": "volume:set", "tooltip": "Click to set, or scroll the mouse wheel", "field": "shown", "min": 0, "max": 100},
+    {"type": "text", "x": 280, "y": 22, "text": "{vol.text}", "size": 16, "color": "$text", "weight": "semibold", "align": "right"}
+  ]
+}

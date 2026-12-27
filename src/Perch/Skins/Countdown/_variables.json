@@ -1,0 +1,6 @@
+{
+  // Shared by every Countdown look. Easiest way to fill this in: click the widget, or Perch > Countdown > Change date.
+  "event": "",
+  "date": "",
+  "since": ""
+}

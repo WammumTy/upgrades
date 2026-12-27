@@ -1,0 +1,18 @@
+{
+  // Minimal: only the temperature, straight on the wallpaper. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "Weather",
+  "look": "Minimal", "order": 4,
+  "autoLoad": true,
+  "x": -624, "y": 240,
+  "width": 300, "height": 140,
+
+  "measures": {
+    "weather": {"type": "weather", "latitude": "$latitude", "longitude": "$longitude", "units": "$units"}
+  },
+
+  "elements": [
+    {"type": "text", "x": 10, "y": -5, "text": "{weather:0}\u00B0", "size": 104, "weight": "light", "color": "$wallText", "shadow": "$wallShadow"},
+    {"type": "text", "x": 286, "y": 18, "text": "{weather.glyph}", "size": 40, "color": "$wallText", "shadow": "$wallShadow", "align": "right", "font": "Segoe UI Symbol, Segoe Fluent Icons, Segoe MDL2 Assets"},
+    {"type": "text", "x": 16, "y": 114, "text": "$place  \u00B7  {weather.desc}  \u00B7  H {weather.high:0}\u00B0  L {weather.low:0}\u00B0", "size": 13, "color": "$wallText", "shadow": "$wallShadow", "weight": "semibold", "w": 270}
+  ]
+}

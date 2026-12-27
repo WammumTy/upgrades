@@ -1,0 +1,17 @@
+{
+  // Minimal: only the time, straight on the wallpaper. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "Clock",
+  "look": "Minimal", "order": 5,
+  "autoLoad": true,
+  "x": -312, "y": 12,
+  "width": 300, "height": 140,
+
+  "measures": {
+    "time": {"type": "time"}
+  },
+
+  "elements": [
+    {"type": "text", "x": 150, "y": 1, "text": "{time:dddd, MMMM d}", "size": 18.7, "color": "$wallText", "shadow": "$wallShadow", "weight": "semibold", "align": "center"},
+    {"type": "text", "x": 150, "y": 4, "text": "{time:h:mm}", "size": 108, "weight": "light", "align": "center", "color": "$wallText", "shadow": "$wallShadow"}
+  ]
+}

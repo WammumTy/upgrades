@@ -34,6 +34,8 @@ sealed class PerchWindow : Window
     {
         ["Clock"] = "\uE823", ["System"] = "\uE950", ["Network"] = "\uE968", ["NowPlaying"] = "\uE8D6", ["Weather"] = "\uE707",
         ["Drives"] = "\uEDA2", ["Notes"] = "\uE70B", ["Launcher"] = "\uE8FC", ["Discord"] = "\uE8F2",
+        ["Visualizer"] = "\uE9D9", ["Calendar"] = "\uE787", ["Countdown"] = "\uE81C", ["FocusTimer"] = "\uE916", ["WorldClock"] = "\uE774",
+        ["Photos"] = "\uE91B", ["Graphics"] = "\uE7F4", ["Volume"] = "\uE767", ["ToDo"] = "\uE9D5",
     };
 
     const double Wide = 420, Tall = 676, Shadow = 16, Gap = 12;
@@ -311,9 +313,38 @@ sealed class PerchWindow : Window
         if (name.Equals("Weather", StringComparison.OrdinalIgnoreCase)) files.Children.Add(Ui.Button("Change city…", host.SetWeatherLocation));
         if (name.Equals("Discord", StringComparison.OrdinalIgnoreCase)) files.Children.Add(Ui.Button("Change server…", host.SetDiscordServer));
         if (name.Equals("Notes", StringComparison.OrdinalIgnoreCase)) files.Children.Add(Ui.Button("Edit notes…", () => host.Shell(Path.Combine(Paths.Skins, name, "notes.txt"))));
+        switch (name.ToLowerInvariant())
+        {
+            case "countdown": files.Children.Add(Ui.Button("Change date…", host.SetCountdown)); break;
+            case "worldclock": files.Children.Add(Ui.Button("Change cities…", host.SetWorldClock)); break;
+            case "photos": files.Children.Add(Ui.Button("Choose folder…", host.PickPhotos)); break;
+            case "todo":
+                files.Children.Add(Ui.Button("Add a task…", host.AddTodo));
+                files.Children.Add(Ui.Button("Edit list…", host.EditTodo));
+                break;
+        }
         files.Children.Add(Ui.Button("Edit this look's file…", () => host.OpenInEditor(Path.Combine(Paths.Skins, name, look.RelPath))));
         foreach (FrameworkElement f in files.Children) f.Margin = new Thickness(0, 0, 8, 8);
         files.Margin = new Thickness(0, 16, 0, -8);
+
+        var extra = new StackPanel { Margin = new Thickness(0, 0, 0, 14) };
+        if (name.Equals("FocusTimer", StringComparison.OrdinalIgnoreCase))
+        {
+            StackPanel Lengths(string what, int[] list, Func<int> now, Action<int> set, bool first)
+            {
+                var w = new WrapPanel();
+                foreach (var n in list)
+                {
+                    var c = Ui.Choice("Choice", n.ToString(), what, n == now(), () => Quietly(() => set(n)));
+                    AutomationProperties.SetName(c, $"{what} {n} minutes");
+                    w.Children.Add(c);
+                }
+                return Block(what + " minutes", null, w, first);
+            }
+            extra.Children.Add(Lengths("Focus", [15, 25, 45, 60], () => FocusTimer.State.Minutes, n => FocusTimer.SetLengths(n, FocusTimer.State.Break), true));
+            extra.Children.Add(Lengths("Break", [5, 10, 15], () => FocusTimer.State.Break, n => FocusTimer.SetLengths(FocusTimer.State.Minutes, n), false));
+        }
+        else extra.Visibility = Visibility.Collapsed;
 
         return new StackPanel
         {
@@ -321,6 +352,7 @@ sealed class PerchWindow : Window
             Children =
             {
                 tiles,
+                extra,
                 Ui.Line("Lock position", "Stop it from being dragged by accident", Ui.Switch(title + " lock position", st.Locked, v => Quietly(() => { st.Locked = v; host.ApplyState(name); })), first: true),
                 Ui.Line("Ignore the mouse", "Clicks go through to whatever is behind it", Ui.Switch(title + " ignore the mouse", st.ClickThrough, v => Quietly(() => { st.ClickThrough = v; host.ApplyState(name); }))),
                 Block("Layer", null, layer),
@@ -360,7 +392,7 @@ sealed class PerchWindow : Window
 
     StackPanel ColorCard()
     {
-        bool mono = Accent.IsMono(host.CurrentTheme);
+        bool own = Accent.HasOwn(host.CurrentTheme), mono = Accent.IsMono(host.CurrentTheme);
         var now = host.AccentChoice;
         bool preset = Accent.Presets.Any(p => p.Hex.Equals(now, StringComparison.OrdinalIgnoreCase));
         bool special = now is Accent.Wallpaper or Accent.FromTheme;
@@ -376,7 +408,7 @@ sealed class PerchWindow : Window
             dots.Children.Add(d);
         }
 
-        if (mono) Dot("Terminal green", Palette.Brush(Accent.Resolve(Accent.FromTheme, host.CurrentTheme, host.CurrentTheme!.Vars)), now == Accent.FromTheme && !customColor, () => PickColor(Accent.FromTheme));
+        if (own) Dot(Accent.OwnName(host.CurrentTheme!), Palette.Brush(Accent.Resolve(Accent.FromTheme, host.CurrentTheme, host.CurrentTheme!.Vars)), now == Accent.FromTheme && !customColor, () => PickColor(Accent.FromTheme));
         foreach (var (name, hex) in Accent.Presets)
             Dot(name, Palette.Brush(Palette.Parse(hex, name)), now.Equals(hex, StringComparison.OrdinalIgnoreCase) && !customColor, () => PickColor(hex));
 
@@ -384,8 +416,8 @@ sealed class PerchWindow : Window
         more.Children.Add(Ui.Choice("Choice", "Match wallpaper", "color", now == Accent.Wallpaper && !customColor, () => PickColor(Accent.Wallpaper)));
         more.Children.Add(Ui.Choice("Choice", "Custom", "color", customColor || (!preset && !special), () => { customColor = true; Build(); }));
 
-        var card = new StackPanel { Children = { Ui.Text(mono ? "Color for Terminal" : "Color", bold: true),
-            Ui.Text(mono ? "Terminal is drawn in one color of its own" : "One color for every widget; pairs like download and upload use two shades of it", 12.5, dim: true, margin: new Thickness(0, 0, 0, 10)), dots, more } };
+        var card = new StackPanel { Children = { Ui.Text(own ? $"Color for {host.CurrentTheme!.Name}" : "Color", bold: true),
+            Ui.Text(mono ? "Terminal is drawn in one color of its own" : own ? "This theme comes with its own color. Pick another and it is remembered for this theme" : "One color for every widget; pairs like download and upload use two shades of it", 12.5, dim: true, margin: new Thickness(0, 0, 0, 10)), dots, more } };
         if (customColor || (!preset && !special)) card.Children.Add(CustomColor());
         return card;
     }

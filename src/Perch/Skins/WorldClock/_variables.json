@@ -1,0 +1,7 @@
+{
+  // Shared by every World Clock look. Easiest way to change this: click the widget. A zone is a name like "Europe/London".
+  "city1": "London", "zone1": "Europe/London",
+  "city2": "New York", "zone2": "America/New_York",
+  "city3": "Tokyo", "zone3": "Asia/Tokyo",
+  "city4": "Sydney", "zone4": "Australia/Sydney"
+}

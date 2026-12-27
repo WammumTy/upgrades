@@ -28,6 +28,7 @@ sealed class Skin
     Brush? bgFill;
     Pen? bgPen;
     double bgRadius;
+    PanelTrim? trim;
     static readonly Brush HitBrush = Palette.Brush(Color.FromArgb(1, 0, 0, 0));
 
     Skin(string name, string folder, string file) { Name = name; Folder = folder; File = file; }
@@ -55,6 +56,9 @@ sealed class Skin
     /// <summary>Shows weather but no location has been picked yet.</summary>
     public bool NeedsLocation => Measures.Values.Any(m => m is WeatherMeasure { NeedsLocation: true });
     /// <summary>Shows a Discord server but none has been picked yet, or it shares nothing.</summary>
+    /// <summary>What a click does while the widget still has to be set up (a date, a folder…), or null.</summary>
+    public string? SetupAction => Measures.Values.Select(m => m.SetupAction).FirstOrDefault(a => a != null);
+    public bool Animating => Elements.Any(e => e.Animating);
     public bool NeedsServer => Measures.Values.Any(m => m is DiscordMeasure { NeedsServer: true });
 
     /// <summary>Loads one look. <paramref name="relPath"/> is relative to the skin folder, e.g. "LiquidGlass\Analog.json".</summary>
@@ -130,6 +134,7 @@ sealed class Skin
         if (p.Child("background") is Props bg)
         {
             bgRadius = bg.Num("radius", 12);
+            trim = PanelTrim.From(bg);
             if ((bg.Str("material") ?? "").Equals("glass", StringComparison.OrdinalIgnoreCase))
             {
                 GlassBackground = new GlassPanel(GlassStyle.From(bg, false, 0), bgRadius);
@@ -187,10 +192,13 @@ sealed class Skin
         }
     }
 
-    public void Update(bool force)
+    /// <summary>Returns true if there may be something new to draw.</summary>
+    public bool Update(bool force)
     {
         long now = Environment.TickCount64;
-        foreach (var m in Measures.Values) m.Tick(now, force);
+        bool news = force || UpdateMs >= 200; // only the fast widgets are worth skipping
+        foreach (var m in Measures.Values) news |= m.Tick(now, force);
+        return news;
     }
 
     public void Render(DrawingContext dc, RenderContext rc, Element? hovered)
@@ -200,8 +208,11 @@ sealed class Skin
         GlassBackground?.Render(dc, Width, Height, Backdrop);
         if (bgFill != null || bgPen != null)
         {
-            double half = (bgPen?.Thickness ?? 0) / 2;
-            dc.DrawRoundedRectangle(bgFill, bgPen, new Rect(half, half, Width - 2 * half, Height - 2 * half), bgRadius, bgRadius);
+            double half = (bgPen?.Thickness ?? 0) / 2 + (trim?.Inset ?? 0);
+            var r = new Rect(half, half, Width - 2 * half, Height - 2 * half);
+            trim?.Below(dc, r, bgRadius);
+            dc.DrawRoundedRectangle(bgFill, bgPen, r, bgRadius, bgRadius);
+            trim?.Above(dc, r, bgRadius);
         }
         foreach (var el in Elements)
         {

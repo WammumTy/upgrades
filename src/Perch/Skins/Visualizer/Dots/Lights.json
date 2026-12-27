@@ -1,0 +1,18 @@
+{
+  // Lights: columns of little lights. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "Visualizer",
+  "look": "Lights", "order": 6,
+  "x": -936, "y": 392,
+  "width": 300, "height": 140,
+  "updateMs": 33,
+  "background": {"color": "$panel", "radius": 28, "border": "$border"},
+
+  "measures": {
+    "audio": {"type": "audio"},
+    "np": {"type": "media", "interval": 1000, "emptyText": "Visualizer"}
+  },
+
+  "elements": [
+    {"type": "spectrum", "x": 20, "y": 20, "w": 260, "h": 100, "measure": "audio", "bars": 26, "gap": 3.4, "color": "$accent", "shape": "lights"}
+  ]
+}

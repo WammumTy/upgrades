@@ -1,0 +1,24 @@
+{
+  // Slim: days left in one line. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "Countdown",
+  "look": "Slim", "order": 2,
+  "x": -936, "y": 772,
+  "width": 300, "height": 64,
+  "background": {"color": "$panel", "radius": 4, "border": "$border", "grid": "$grid", "gridSize": 12, "tape": "$accent2"},
+
+  "measures": {
+    "cd": {"type": "countdown", "event": "$event", "date": "$date", "since": "$since"}
+  },
+
+  "elements": [
+    {"type": "ring", "x": 32, "y": 32, "radius": 17, "thickness": 4, "measure": "cd", "color": "$accent", "bg": "$faint"},
+    {"type": "text", "x": 32, "y": 26, "text": "\uE81C", "size": 12, "color": "$text", "align": "center", "font": "$icons"},
+    {"type": "text", "x": 60, "y": 11, "text": "{cd.name}", "size": 15.2, "color": "$text", "weight": "semibold", "w": 120, "hideIf": "{cd.setup}"},
+    {"type": "text", "x": 60, "y": 32, "text": "{cd.short}", "size": 12.9, "color": "$dim"},
+    {"type": "text", "x": 60, "y": 21, "text": "Countdown", "size": 15.2, "color": "$text", "weight": "semibold", "showIf": "{cd.setup}"},
+    {"type": "text", "x": 244, "y": 12, "text": "{cd.days}", "size": 28, "color": "$text", "weight": "semibold", "align": "right"},
+    {"type": "text", "x": 249, "y": 27, "text": "{cd.unit}", "size": 12.9, "color": "$dim"},
+    {"type": "rect", "x": 214, "y": 16, "w": 70, "h": 32, "radius": 8, "color": "$accent", "hoverColor": "$text", "onClick": "countdown:pick", "tooltip": "Choose what to count down to", "showIf": "{cd.setup}"},
+    {"type": "text", "x": 249, "y": 22, "text": "Pick", "size": 15.2, "color": "$onAccent", "weight": "semibold", "align": "center", "showIf": "{cd.setup}"}
+  ]
+}

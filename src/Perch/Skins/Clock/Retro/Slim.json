@@ -1,0 +1,23 @@
+{
+  // Slim: time and date in one line. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "Clock",
+  "look": "Slim", "order": 2,
+  "autoLoad": true,
+  "x": -312, "y": 12,
+  "width": 300, "height": 64,
+  "background": {"color": "$panel", "radius": 14, "border": "$border", "borderWidth": 1.5, "stripes": ["$accent", "$accent2", "$text"], "stripeWidth": 3},
+
+  "measures": {
+    "time": {"type": "time"}
+  },
+
+  "elements": [
+    {"type": "circle", "x": 32, "y": 32, "radius": 17, "color": "$fill"},
+    {"type": "ring", "x": 32, "y": 32, "radius": 17, "thickness": 3, "measure": "time", "field": "second", "max": 60, "color": "$accent", "bg": "$faint", "round": false},
+    {"type": "hand", "x": 32, "y": 32, "measure": "time", "field": "hourf", "max": 12, "length": 7, "tail": 0, "thickness": 2, "color": "$text", "round": true},
+    {"type": "hand", "x": 32, "y": 32, "measure": "time", "field": "minutef", "max": 60, "length": 11, "tail": 0, "thickness": 2, "color": "$text", "round": true},
+    {"type": "text", "x": 60, "y": 12, "text": "{time:h:mm}", "size": 28, "color": "$text", "weight": "semibold"},
+    {"type": "text", "x": 280, "y": 12, "text": "{time:dddd}", "size": 13, "color": "$text", "weight": "semibold", "align": "right"},
+    {"type": "text", "x": 280, "y": 34, "text": "{time:MMMM d}", "size": 11, "color": "$dim", "align": "right"}
+  ]
+}

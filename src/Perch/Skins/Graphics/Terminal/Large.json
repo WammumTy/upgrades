@@ -1,0 +1,26 @@
+{
+  // Large: rings and history. Drawn by tools/make-looks.py; edit freely, your changes are kept when Perch updates.
+  "title": "Graphics",
+  "look": "Large", "order": 3,
+  "x": -1248, "y": 544,
+  "width": 300, "height": 292,
+  "background": {"color": "$term", "radius": 6, "border": "$border"},
+
+  "measures": {
+    "gpu": {"type": "gpu"},
+    "vram": {"type": "gpu", "what": "memory"}
+  },
+
+  "elements": [
+    {"type": "text", "x": 16, "y": 14, "text": "user@desktop:~$ gpu {gpu.temp}", "size": 13, "color": "$dim", "font": "$mono", "w": 226},
+    {"type": "ring", "x": 82, "y": 100, "radius": 44, "thickness": 8, "measure": "gpu", "color": "$accent", "bg": "$faint"},
+    {"type": "text", "x": 82, "y": 83.2, "text": "{gpu:0}%", "size": 23.5, "color": "$text", "weight": "bold", "align": "center", "font": "$mono"},
+    {"type": "text", "x": 82, "y": 152, "text": "Usage", "size": 13, "color": "$text", "weight": "semibold", "align": "center", "font": "$mono"},
+    {"type": "text", "x": 82, "y": 171, "text": "{gpu.temp}", "size": 11, "color": "$dim", "align": "center", "font": "$mono"},
+    {"type": "ring", "x": 218, "y": 100, "radius": 44, "thickness": 8, "measure": "vram", "color": "$accent2", "bg": "$faint"},
+    {"type": "text", "x": 218, "y": 83.2, "text": "{vram:0}%", "size": 23.5, "color": "$text", "weight": "bold", "align": "center", "font": "$mono"},
+    {"type": "text", "x": 218, "y": 152, "text": "Memory", "size": 13, "color": "$text", "weight": "semibold", "align": "center", "font": "$mono"},
+    {"type": "text", "x": 218, "y": 171, "text": "{vram.used:bytes} of {vram.total:bytes}", "size": 11, "color": "$dim", "align": "center", "font": "$mono"},
+    {"type": "graph", "x": 20, "y": 196, "w": 260, "h": 76, "measures": ["gpu", "vram"], "colors": ["$accent", "$accent2"], "fill": true, "thickness": 1.6, "points": 60, "bg": "$fill", "radius": 0, "min": 0, "max": 100}
+  ]
+}

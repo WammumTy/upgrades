@@ -34,6 +34,7 @@ static class Snapshot
             settings.ClearGlass = clear;
             if (accent != null) settings.Accent = settings.TerminalAccent = accent;
             var themes = Themes.Load();
+            if (accent != null) foreach (var t in themes) settings.SetColor(t, accent);
             var sections = new List<Section>();
             var skinNames = PerchHost.SkinFolders().Where(n => All(onlySkin) || n.Equals(onlySkin, StringComparison.OrdinalIgnoreCase)).ToList();
 
